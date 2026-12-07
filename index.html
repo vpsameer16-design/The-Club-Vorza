@@ -97,6 +97,7 @@
   .hour-cell { border-radius:8px; padding:12px 6px; text-align:center; font-weight:600; font-size:14px; border:1px solid; }
   .hour-cell.free { background:rgba(34,197,94,.14); border-color:rgba(34,197,94,.5); color:#bbf7d0; cursor:pointer; } .hour-cell.free:hover { background:rgba(34,197,94,.26); }
   .hour-cell.booked { background:rgba(239,68,68,.14); border-color:rgba(239,68,68,.5); color:#fecaca; cursor:not-allowed; }
+  .hour-cell.past { background:rgba(148,163,184,.08); border-color:#334155; color:#64748b; cursor:not-allowed; }
   .legend { display:flex; gap:14px; font-size:13px; color:var(--muted); margin-bottom:10px; }
   .legend span { display:inline-flex; align-items:center; }
   .legend span::before { content:""; display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; }
@@ -178,7 +179,7 @@
       <button class="card hov navtab" data-view="billing">
         <svg class="ico" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6v2H9zm0 4h6v2H9z"/></svg>Billing</button>
       <button class="card hov navtab" data-view="store">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zm9 4v9m0-9L5 7.6M12 11l7-3.4"/></svg>Store &amp; Inventory</button>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zm9 4v9m0-9L5 7.6M12 11l7-3.4"/></svg>Store</button>
       <button class="card hov navtab" data-view="accounts">
         <svg class="ico" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>Accounts</button>
       <button class="card hov navtab need-owner" data-view="backup">
@@ -243,7 +244,6 @@
     <!-- ============ PLAY GROUND ============ -->
     <div id="view-playground" class="hidden">
 
-      <!-- 1. BOOKINGS -->
       <div class="card need-entry">
         <h2>New Booking</h2>
         <div class="row4">
@@ -261,31 +261,33 @@
         <select id="bkCategory"><option>New</option><option>Regular</option><option>Valuable</option><option>VIP</option><option>Corporate</option></select>
         <div id="bkCheck" class="msg"></div>
         <button id="bkSave">Save Booking</button>
+        <button id="bkClear" class="secondary">Clear</button>
         <div id="bkMsg" class="msg"></div>
       </div>
 
       <div class="card">
-        <h2>Stations for <span id="bkDayLabel"></span></h2>
+        <div class="panel-title" style="margin-bottom:6px;">
+          <h2 style="margin:0;">Play Ground</h2>
+          <button id="refreshPgBtn" class="secondary" style="margin-top:0;">Refresh</button>
+        </div>
+        <div id="pgMsg" class="msg"></div>
+
+        <h2 style="margin-top:14px;">Stations for <span id="bkDayLabel"></span></h2>
         <div class="hint" style="margin-bottom:10px;">Green: free time on this date. Red: fully booked. Select a station to see its hours.</div>
         <div class="station-tiles" id="stationTiles"></div>
-      </div>
 
-      <div class="card">
-        <div class="panel-title"><h2>Upcoming Bookings</h2><button id="bkRefresh" class="secondary" style="margin-top:0;">Refresh</button></div>
+        <h2 style="margin-top:18px;">Live Stations</h2>
+        <div class="grid-cards" id="stationCards"></div>
+
+        <div class="panel-title" style="margin-top:18px;"><h2 style="margin:0;">Booking History</h2><button id="bkRefresh" class="secondary" style="margin-top:0;">Refresh</button></div>
         <div class="scroll-x">
           <table>
-            <thead><tr><th>Time</th><th>Station</th><th>Customer</th><th>Category</th><th></th></tr></thead>
+            <thead><tr><th>Time</th><th>Station</th><th>Customer</th><th>Category</th><th>Status</th><th></th></tr></thead>
             <tbody id="bookingRows"></tbody>
           </table>
         </div>
         <div id="bookingMsg" class="msg"></div>
-      </div>
 
-      <!-- 2. WALK-IN AND STATIONS -->
-      <div class="card">
-        <h2>Walk-in and Stations</h2>
-        <div class="grid-cards" id="stationCards"></div>
-        <div id="pgMsg" class="msg"></div>
         <h2 style="margin-top:18px;">Today's Entries</h2>
         <div class="scroll-x">
           <table>
@@ -295,7 +297,6 @@
         </div>
       </div>
 
-      <!-- 3. CUSTOMER TRACKING (by mobile number) -->
       <div class="card">
         <div class="panel-title" style="margin-bottom:12px;">
           <h2 style="margin:0;">Customer Tracking</h2>
@@ -318,23 +319,15 @@
         <div class="card hov tile" data-detail="receivedToday"><div class="lbl">Received Today</div><div class="val" id="payReceived">₹0.00</div><div class="sub">Tap for details</div></div>
         <div class="card hov tile" data-detail="outstanding"><div class="lbl">Outstanding</div><div class="val" id="payOutstanding">₹0.00</div><div class="sub">Tap for details</div></div>
       </div>
-      <div class="segs">
-        <button class="segbtn hov" data-sg="bill" data-k="open"><svg class="ico" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6v2H9zm0 4h6v2H9z"/></svg>Open Bills</button>
-        <button class="segbtn hov" data-sg="bill" data-k="paid"><svg class="ico" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Paid Bills</button>
-        <button class="segbtn hov" data-sg="bill" data-k="cancelled"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 13.6L15.6 17 12 13.4 8.4 17 7 15.6 10.6 12 7 8.4 8.4 7 12 10.6 15.6 7 17 8.4 13.4 12z"/></svg>Cancelled Bills</button>
-      </div>
-      <div class="card" data-g="bill" data-k="open">
-        <h2>Open Bills</h2>
-        <div class="list-scroll"><table><thead><tr><th>Bill</th><th>Customer</th><th>Status</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Balance</th><th></th></tr></thead><tbody id="openRows"></tbody></table></div>
+      <div class="card">
+        <div class="panel-title"><h2>Payment History</h2><button id="refreshPayBtn" class="secondary" style="margin-top:0;">Refresh</button></div>
+        <div class="list-scroll">
+          <table>
+            <thead><tr><th>Bill</th><th>Customer</th><th>Date</th><th>Status</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Balance</th><th></th></tr></thead>
+            <tbody id="histRows"></tbody>
+          </table>
+        </div>
         <div id="billMsg" class="msg"></div>
-      </div>
-      <div class="card hidden" data-g="bill" data-k="paid">
-        <h2>Paid Bills</h2>
-        <div class="list-scroll"><table><thead><tr><th>Bill</th><th>Customer</th><th>Date</th><th class="num">Total</th><th>Last Payment</th><th></th></tr></thead><tbody id="paidRows"></tbody></table></div>
-      </div>
-      <div class="card hidden" data-g="bill" data-k="cancelled">
-        <h2>Cancelled Bills</h2>
-        <div class="list-scroll"><table><thead><tr><th>Bill</th><th>Cancelled On</th><th class="num">Original</th><th class="num">Paid Before Cancel</th><th>Reason</th><th>Reissued</th><th class="num">Variance</th><th></th></tr></thead><tbody id="cancelRows"></tbody></table></div>
       </div>
     </div>
 
@@ -342,7 +335,6 @@
     <div id="view-store" class="hidden">
       <div class="segs">
         <button class="segbtn hov" data-sg="store" data-k="products"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zm9 4v9m0-9L5 7.6M12 11l7-3.4"/></svg>Products for Sale</button>
-        <button class="segbtn hov" data-sg="store" data-k="inventory"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16v4H4zm0 6h16v10H4zm4 2v2h8v-2z"/></svg>Inventory Items</button>
       </div>
       <div class="tiles" id="stTiles"></div>
       <div class="card" data-g="store" data-k="products">
@@ -357,16 +349,6 @@
           <table>
             <thead><tr><th>Product</th><th>Category</th><th class="num">Purchase</th><th class="num">Selling</th><th class="num">Stock</th><th>Status</th><th></th></tr></thead>
             <tbody id="stRows"></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="card hidden" data-g="store" data-k="inventory">
-        <div class="panel-title"><h2>Inventory Items (raw materials and consumables)</h2><button id="ivAddBtn" class="need-owner" style="margin-top:0;">Add Item</button></div>
-        <div id="ivMsg" class="msg"></div>
-        <div class="list-scroll">
-          <table>
-            <thead><tr><th>Item</th><th>Unit</th><th class="num">Quantity</th><th class="num">Reorder At</th><th class="num">Unit Cost</th><th>Status</th><th></th></tr></thead>
-            <tbody id="ivRows"></tbody>
           </table>
         </div>
       </div>
@@ -417,6 +399,19 @@
 </div>
 
 <!-- ================= DIALOGS ================= -->
+<div id="finPassModal" class="overlay hidden"><div class="dialog" style="max-width:440px;">
+  <h2>Protected Finance</h2>
+  <p class="muted" style="margin:0 0 8px;">Enter the finance password to open total revenue and profit.</p>
+  <label for="fpPass">Finance password</label><input id="fpPass" type="password">
+  <div id="fpMsg" class="msg"></div>
+  <div class="actions"><button id="fpCancel" class="secondary">Cancel</button><button id="fpOk">Open</button></div>
+</div></div>
+<div id="finModal" class="overlay hidden"><div class="dialog" style="max-width:980px;">
+  <h2>Total Revenue and Profit (from start to date)</h2>
+  <div id="finBody"></div>
+  <div class="actions"><button id="finClose" class="secondary">Close</button></div>
+</div></div>
+
 <div id="detailModal" class="overlay hidden"><div class="dialog" style="max-width:840px;"><h2 id="dtTitle">Details</h2><div id="dtBody"></div><div class="actions"><button id="dtClose" class="secondary">Close</button></div></div></div>
 
 <div id="noticeModal" class="overlay hidden"><div class="dialog" style="max-width:440px;"><h2 id="ntTitle">Message</h2><p id="ntText" style="margin:6px 0 0;white-space:pre-line;"></p><div class="actions"><button id="ntOk">OK</button></div></div></div>
@@ -572,6 +567,8 @@
 
 <div id="receiptModal" class="overlay hidden"><div class="dialog" style="max-width:440px;"><div id="receiptBody" class="receipt"></div><div class="actions no-print"><button id="rcClose" class="secondary">Close</button><button id="rcWhats">Send on WhatsApp</button><button id="rcPrint">Print Receipt</button></div></div></div>
 
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
   const SUPABASE_URL = "https://jqkoowulqdoetmebnqui.supabase.co";
   const SUPABASE_KEY = "sb_publishable_BSeDmr_1cGayaksxq_5GSw_18JyaqPC";
@@ -587,7 +584,7 @@
   const TIME_IST = (iso) => new Date(iso).toLocaleTimeString("en-IN", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
   const DATETIME_IST = (iso) => DATE_IST(iso) + ", " + TIME_IST(iso);
   const STATION_TYPE = { snooker: "Snooker", ps5: "PlayStation 5", vr: "Virtual Reality", xbox: "Xbox", simulator: "Simulator", other: "Other" };
-  const STATUS_LABEL = { booked: "Booked", checked_in: "Checked in", completed: "Completed", cancelled: "Cancelled" };
+  const STATUS_LABEL = { booked: "Booked", checked_in: "Session started", completed: "Completed", cancelled: "Cancelled" };
   const PAY_LABEL = { unpaid: "Unpaid", partial: "Part paid", paid: "Paid" };
   const METHOD_LABEL = { cash: "Cash", upi: "UPI", card: "Card", bank_transfer: "Bank transfer", other: "Other" };
   const METHODS = ["cash", "upi", "card", "bank_transfer", "other"];
@@ -666,21 +663,31 @@
   ["bkPhone", "ssPhone", "cePhone"].forEach(id => $(id).addEventListener("input", e => { e.target.value = e.target.value.replace(/[^0-9+]/g, ""); }));
 
   // Find an existing customer by mobile number or name and fill the form
-  async function lookupCustomer(nameId, phoneId, catId) {
+  // Fills customer details only from a full 10-digit mobile number (phone typed) or an exact name (name typed).
+  // Partial typing never overwrites what is already in the boxes.
+  async function lookupCustomer(nameId, phoneId, catId, source) {
     const nameV = $(nameId).value.trim(), phoneV = $(phoneId).value.replace(/\D/g, "");
-    if (phoneV.length < 4 && nameV.length < 2) return;
-    const query = phoneV.length >= 4 ? "phone=like." + phoneV + "*" : "full_name=ilike." + nameV.replace(/[,()]/g, "") + "*";
+    if (source === "phone") {
+      if (phoneV.length < 10) return;
+      let rows = [];
+      try { rows = await api("customers?select=id,full_name,phone,category&phone=eq." + phoneV + "&limit=1") || []; } catch (e) { return; }
+      if (rows.length) {
+        $(nameId).value = (rows[0].full_name || "").toUpperCase();
+        $(catId).value = await autoCategoryFor(rows[0].id);
+      } else {
+        $(catId).value = "New";
+      }
+      return;
+    }
+    if (nameV.length < 2) return;
     let rows = [];
-    try { rows = await api("customers?select=id,full_name,phone,category&" + query + "&limit=8") || []; } catch (e) { return; }
+    try { rows = await api("customers?select=id,full_name,phone,category&full_name=ilike." + nameV.replace(/[,()*%]/g, "") + "*&limit=8") || []; } catch (e) { return; }
     const dl = $("custList"); dl.innerHTML = "";
     rows.forEach(r => { const o = document.createElement("option"); o.value = r.full_name; o.label = r.phone || ""; dl.appendChild(o); });
-    const exact = rows.length === 1 ? rows[0] : rows.find(r => r.phone === phoneV);
+    const exact = rows.find(r => (r.full_name || "").toUpperCase() === nameV.toUpperCase());
     if (exact) {
-      $(nameId).value = (exact.full_name || "").toUpperCase();
       $(phoneId).value = exact.phone || "";
       $(catId).value = await autoCategoryFor(exact.id);
-    } else if (phoneV.length >= 10) {
-      $(catId).value = "New";
     }
   }
   // Category decided automatically from visits and spending (VIP and Corporate are set by the owner)
@@ -688,15 +695,21 @@
     const rec = await api("customers?select=id,category&id=eq." + customerId);
     const stored = rec && rec[0] ? rec[0].category : "New";
     if (stored === "VIP" || stored === "Corporate") return stored;
-    const sess = await api("sessions?select=id&customer_id=eq." + customerId) || [];
+    const sessCount = (await api("sessions?select=id&customer_id=eq." + customerId) || []).length;
+    const bookCount = (await api("bookings?select=id&customer_id=eq." + customerId + "&status=neq.cancelled") || []).length;
+    const visits = Math.max(sessCount, bookCount);
     const bills = await api("bills?select=total_amount&customer_id=eq." + customerId + "&status=neq.cancelled") || [];
     const spent = bills.reduce((t, b) => t + Number(b.total_amount), 0);
-    if (sess.length >= 10 || spent >= 10000) return "Valuable";
-    if (sess.length >= 2) return "Regular";
+    if (visits >= 10 || spent >= 10000) return "Valuable";
+    if (visits >= 2) return "Regular";
     return "New";
   }
   [["bkName", "bkPhone", "bkCategory"], ["ssName", "ssPhone", "ssCategory"]].forEach(([n, p, c]) => {
-    [n, p].forEach(id => $(id).addEventListener("input", () => { clearTimeout(lookupTimer); lookupTimer = setTimeout(() => lookupCustomer(n, p, c), 350); }));
+    [n, p].forEach(id => {
+      const src = id === n ? "name" : "phone";
+      $(id).addEventListener("input", () => { clearTimeout(lookupTimer); lookupTimer = setTimeout(() => lookupCustomer(n, p, c, src), 350); });
+      $(id).addEventListener("change", () => lookupCustomer(n, p, c, src));
+    });
   });
 
   // Booking form: end time is one hour after start, and can still be changed
@@ -797,7 +810,7 @@
     if (m.includes("Not enough stock")) return m.slice(m.indexOf("Not enough stock"));
     if (m.includes("Payment exceeds")) return "The payment is more than the outstanding balance.";
     if (m.includes("row-level security") || m.includes("Not allowed") || m.includes("Only the owner")) return "Only the owner can make changes. Your account can view only.";
-    if (m.includes("check-in is allowed")) return "Check-in is allowed only from 30 minutes before the start time up to 15 minutes after it.";
+    if (m.includes("This booking has already ended")) return "This booking has already ended, so it cannot be checked in.";
     return m;
   }
 
@@ -835,7 +848,8 @@
   function enterApp() {
     $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden");
     if (!$("bkDate").value) $("bkDate").value = istDate();
-    showView("dashboard");
+    loadCustomers();
+    showView("playground");
   }
   function signOut() {
     auth = null; staff = null; role = null; isOwner = false; document.body.dataset.role = "";
@@ -876,7 +890,7 @@
   // Sub-tabs: buttons with data-sg, sections with data-g and data-k
   const SEG_LOAD = {
     bill: k => loadPayments(),
-    store: k => (k === "products" ? loadStore() : loadInventory()),
+    store: k => loadStore(),
     acc: k => (k === "expenses" ? loadExpenses() : loadAssets())
   };
   function setSeg(g, k) {
@@ -903,11 +917,11 @@
   async function loadPlayground() {
     setMsg($("pgMsg"), "");
     try {
-      await rpc("auto_cancel_expired_bookings", {});
-      await loadStations();
       const today = istDate();
-      runningCache = await api("sessions?select=id,station_id,customer_name,customer_id,booking_id,started_at,hourly_rate_snapshot,minimum_charge_minutes,customers(category)&status=eq.running&order=started_at.asc") || [];
-      todayBookCache = await api("bookings?select=id,station_id,customer_name,customer_phone,starts_at,ends_at,status,customers(category)&status=eq.booked&ends_at=gte." + encodeURIComponent(new Date().toISOString()) + "&starts_at=lt." + encodeURIComponent(istStartIso(addDays(today, 1))) + "&order=starts_at.asc") || [];
+      // All requests start together, so the screen loads in one round trip
+      const [, running, booked] = await Promise.all([loadStations(), api("sessions?select=id,station_id,customer_name,customer_id,booking_id,started_at,hourly_rate_snapshot,minimum_charge_minutes,customers(category)&status=eq.running&order=started_at.asc"), api("bookings?select=id,station_id,customer_name,customer_phone,starts_at,ends_at,status,customers(category)&status=eq.booked&ends_at=gte." + encodeURIComponent(new Date().toISOString()) + "&starts_at=lt." + encodeURIComponent(istStartIso(addDays(today, 1))) + "&order=starts_at.asc")]);
+      runningCache = running || [];
+      todayBookCache = booked || [];
       dayBookings = todayBookCache;
       const ids = runningCache.map(s => s.id);
       let bills = [], items = [], pays = [];
@@ -915,8 +929,11 @@
         bills = await api("bills?select=id,bill_number,session_id,status&session_id=in.(" + ids.join(",") + ")&status=eq.draft") || [];
         const bIds = bills.map(b => b.id);
         if (bIds.length) {
-          items = await api("bill_items?select=bill_id,item_type,line_total&bill_id=in.(" + bIds.join(",") + ")") || [];
-          pays = await api("payments?select=bill_id,amount&bill_id=in.(" + bIds.join(",") + ")") || [];
+          const both = await Promise.all([
+            api("bill_items?select=bill_id,item_type,line_total&bill_id=in.(" + bIds.join(",") + ")"),
+            api("payments?select=bill_id,amount&bill_id=in.(" + bIds.join(",") + ")")
+          ]);
+          items = both[0] || []; pays = both[1] || [];
         }
       }
       runningCache.forEach(s => {
@@ -926,9 +943,7 @@
         s._paid = b ? pays.filter(p => p.bill_id === b.id).reduce((t, p) => t + Number(p.amount), 0) : 0;
       });
       renderStationCards();
-      renderEntries(istStartIso(today));
-      loadCustomers();
-      if ($("bkSec") && !$("bkSec").classList.contains("hidden")) loadBookingSub();
+      await Promise.all([renderEntries(istStartIso(today)), loadBookingSub()]);
     } catch (e) { setMsg($("pgMsg"), "Could not load play ground: " + e.message); }
   }
 
@@ -972,7 +987,7 @@
           "<div class='kv'><span>Booked for</span><span>" + esc(b.customer_name) + " · " + categoryBadge(b.customers && b.customers.category) + "</span></div>" +
           "<div class='kv'><span>Time</span><span>" + TIME_IST(b.starts_at) + " to " + TIME_IST(b.ends_at) + "</span></div>");
         row.appendChild(btn("Check In & Start", () => checkInBooking(b, st), "", "need-entry"));
-        row.appendChild(btn("Start Walk-in", () => openStartDialog(st, null), "secondary", "need-entry"));
+        card.insertAdjacentHTML("beforeend", "<div class='hint'>Walk-in is locked until this booking ends.</div>");
       } else {
         row.appendChild(btn("Start Session", () => openStartDialog(st, null), "", "need-entry"));
       }
@@ -1048,6 +1063,14 @@
   $("ssSave").addEventListener("click", saveStart);
 
   const checkInBooking = guard("checkin", async (b, st) => {
+    try { await rpc("auto_cancel_expired_bookings", {}); } catch (e) { /* continue */ }
+    try {
+      const now = await api("bookings?select=status&id=eq." + b.id);
+      if (!now || !now[0] || now[0].status !== "booked") {
+        await loadPlayground();
+        return showNotice("Booking not active", "This booking is no longer active. It may have been cancelled or already checked in.", false);
+      }
+    } catch (e) { /* continue */ }
     try {
       await rpc("start_session_v3", { p_station_id: b.station_id, p_customer_name: b.customer_name, p_customer_phone: b.customer_phone || null, p_booking_id: b.id, p_category: null });
       setMsg($("pgMsg"), b.customer_name + " checked in on " + (st ? st.name : "the station") + ".", true);
@@ -1133,21 +1156,36 @@
     const out = [];
     dayBookings.forEach(b => {
       if (b.station_id !== stationId || !["booked", "checked_in"].includes(b.status)) return;
-      const bs = new Date(b.starts_at).getTime(), be = new Date(b.ends_at).getTime();
+      // A booking locks its time plus 30 minutes after it ends
+      const bs = new Date(b.starts_at).getTime(), be = new Date(b.ends_at).getTime() + 30 * 60000;
       if (be <= dayStart || bs >= dayEnd) return;
-      out.push([bs < dayStart ? 0 : minOfDay(b.starts_at), be > dayEnd ? 1440 : minOfDay(b.ends_at), b.customer_name]);
+      out.push([bs < dayStart ? 0 : minOfDay(b.starts_at), be > dayEnd ? 1440 : minOfDay(new Date(be).toISOString()), b.customer_name]);
     });
-    if (ds === istDate()) runningCache.filter(s => s.station_id === stationId).forEach(s => out.push([minOfDay(s.started_at), CLOSE_MIN, s.customer_name || "Walk-in"]));
+    // A running game blocks the hours after it starts: one hour first, then rolling 30-minute blocks
+    if (ds === istDate()) runningCache.filter(s => s.station_id === stationId).forEach(s => {
+      const startMs = new Date(s.started_at).getTime(), nowMs = Date.now();
+      const endMs = (nowMs - startMs) < 3600000 ? startMs + 3600000 : nowMs + 1800000;
+      const endMin = endMs >= dayEnd ? 1440 : minOfDay(new Date(endMs).toISOString());
+      out.push([minOfDay(s.started_at), endMin, s.customer_name || "Walk-in"]);
+    });
     return out.sort((a, b) => a[0] - b[0]);
   }
   function hourStates(stationId, ds) {
     const busy = busyIntervals(stationId, ds), out = [];
+    const nowMin = ds === istDate() ? minOfDay(new Date().toISOString()) : -1;
     for (let h = OPEN_MIN / 60; h < CLOSE_MIN / 60; h++) {
       const hs = h * 60, he = hs + 60;
+      const past = nowMin >= 0 && hs < nowMin;
       const taken = busy.find(b => b[0] < he && b[1] > hs);
-      out.push({ hour: h, free: !taken });
+      out.push({ hour: h, past, free: !taken && !past });
     }
     return out;
+  }
+  // Summary text for a station: free hours out of the hours still available on this date
+  function stationSummary(hours) {
+    const left = hours.filter(h => !h.past).length, free = hours.filter(h => h.free).length;
+    if (left === 0) return { text: "No hours left today", cls: "booked", free: 0, left: 0 };
+    return { text: free > 0 ? free + " of " + left + " hours free" : "Fully booked", cls: free > 0 ? "free" : "booked", free, left };
   }
 
   async function loadBookingSub() {
@@ -1167,18 +1205,18 @@
   function renderStationTiles(ds) {
     const box = $("stationTiles"); box.innerHTML = "";
     stationsCache.forEach(st => {
-      const hours = hourStates(st.id, ds), free = hours.filter(h => h.free).length;
+      const hours = hourStates(st.id, ds), sum = stationSummary(hours);
       const tile = document.createElement("div");
-      tile.className = "tile-st " + (free > 0 ? "free" : "booked");
-      tile.innerHTML = esc(st.name) + "<small>" + (free > 0 ? free + " of 12 hours free" : "Fully booked") + "</small>";
+      tile.className = "tile-st " + sum.cls;
+      tile.innerHTML = esc(st.name) + "<small>" + sum.text + "</small>";
       tile.addEventListener("click", () => openHours(st, ds));
-      tile.addEventListener("mouseenter", e => showHover(e, st, free));
+      tile.addEventListener("mouseenter", e => showHover(e, st, sum.text));
       tile.addEventListener("mousemove", e => moveHover(e));
       tile.addEventListener("mouseleave", () => $("hoverCard").classList.add("hidden"));
       box.appendChild(tile);
     });
   }
-  function showHover(e, st, free) { const c = $("hoverCard"); c.textContent = st.name + " · " + free + " of 12 hours free"; c.classList.remove("hidden"); moveHover(e); }
+  function showHover(e, st, text) { const c = $("hoverCard"); c.textContent = st.name + " · " + text; c.classList.remove("hidden"); moveHover(e); }
   function moveHover(e) { const c = $("hoverCard"); c.style.left = Math.min(e.clientX + 14, window.innerWidth - 260) + "px"; c.style.top = (e.clientY + 14) + "px"; }
   function openHours(st, ds) {
     const hours = hourStates(st.id, ds);
@@ -1187,7 +1225,11 @@
     for (let sec = 0; sec < 4; sec++) {
       const part = hours.slice(sec * 3, sec * 3 + 3);
       html += "<div class='hour-section'><h3>" + String(part[0].hour).padStart(2, "0") + ":00 to " + String(part[2].hour + 1).padStart(2, "0") + ":00</h3><div class='hour-grid'>";
-      part.forEach(h => { html += "<div class='hour-cell " + (h.free ? "free" : "booked") + "' data-hour='" + h.hour + "'>" + String(h.hour).padStart(2, "0") + ":00" + (h.free ? "" : "<div style='font-size:11px;font-weight:400'>Booked</div>") + "</div>"; });
+      part.forEach(h => {
+        const cls = h.free ? "free" : (h.past ? "past" : "booked");
+        const note = h.free ? "" : "<div style='font-size:11px;font-weight:400'>" + (h.past ? "Passed" : "Booked") + "</div>";
+        html += "<div class='hour-cell " + cls + "' data-hour='" + h.hour + "'>" + String(h.hour).padStart(2, "0") + ":00" + note + "</div>";
+      });
       html += "</div></div>";
     }
     $("hrBody").innerHTML = html;
@@ -1201,19 +1243,25 @@
   }
   $("hrClose").addEventListener("click", () => $("hourModal").classList.add("hidden"));
 
+  // All bookings for the selected day, in time order, with their status
   function renderBookingList(ds) {
     const tbody = $("bookingRows");
-    const rows = dayBookings.filter(b => b.status === "booked");
-    if (!rows.length) return emptyRow(tbody, 5, "No upcoming bookings for this date.");
+    const rows = dayBookings.slice().sort((x, y) => new Date(x.starts_at) - new Date(y.starts_at));
+    if (!rows.length) return emptyRow(tbody, 6, "No bookings for this date.");
     tbody.innerHTML = "";
     rows.forEach(b => {
       const st = stationsCache.find(s => s.id === b.station_id);
       const tr = document.createElement("tr");
       const act = document.createElement("td");
-      act.appendChild(btn("Check In", () => checkInBooking(b, st), "", "need-entry"));
-      act.appendChild(btn("Cancel", () => openReason("Cancel booking", "Cancel the booking for " + b.customer_name + " (" + TIME_IST(b.starts_at) + ")?", "booking", b.id, "cancel-booking"), "danger", "need-owner"));
+      if (b.status === "booked") {
+        act.appendChild(btn("Check In", () => checkInBooking(b, st), "", "need-entry"));
+        act.appendChild(btn("Cancel", () => openReason("Cancel booking", "Cancel the booking for " + b.customer_name + " (" + TIME_IST(b.starts_at) + ")?", "booking", b.id, "cancel-booking"), "danger", "need-owner"));
+      }
+      const statusTxt = { booked: "Booked", checked_in: "Session started", completed: "Completed", cancelled: "Cancelled" }[b.status] || b.status;
+      const statusCls = { booked: "b-info", checked_in: "b-ok", completed: "b-ok", cancelled: "b-danger" }[b.status] || "b-info";
+      const stTd = document.createElement("td"); stTd.appendChild(badge(statusTxt, statusCls));
       tr.append(cell(TIME_IST(b.starts_at) + " to " + TIME_IST(b.ends_at)), cell(st ? st.name : "-"),
-        cell((b.customer_name || "-") + (b.customer_phone ? " · " + b.customer_phone : "")), cellHtml(categoryBadge(b.customers && b.customers.category)), act);
+        cell((b.customer_name || "-") + (b.customer_phone ? " · " + b.customer_phone : "")), cellHtml(categoryBadge(b.customers && b.customers.category)), stTd, act);
       tbody.appendChild(tr);
     });
   }
@@ -1228,6 +1276,12 @@
   }
   ["bkStation", "bkDate", "bkEnd"].forEach(id => $(id).addEventListener("change", () => { if (id === "bkDate") loadBookingSub(); else updateBookingCheck(); }));
   $("bkRefresh").addEventListener("click", loadBookingSub);
+  $("refreshPgBtn").addEventListener("click", () => { loadPlayground(); loadCustomers(); });
+  $("bkClear").addEventListener("click", () => {
+    ["bkName", "bkPhone"].forEach(id => $(id).value = "");
+    $("bkCategory").value = "New"; $("bkCheck").textContent = ""; $("bkMsg").textContent = ""; $("custList").innerHTML = "";
+    updateBookingCheck();
+  });
 
   $("bkSave").addEventListener("click", guard("booking", async () => {
     setMsg($("bkMsg"), "");
@@ -1359,7 +1413,6 @@
       const todayStart = istStartIso(istDate());
       const open = await api("bills?select=id,bill_number,status,payment_status,session_id,customer_id,total_amount,discount_amount,carried_paid,created_at,replaces_bill_id,sessions(customer_name,hourly_rate_snapshot,minimum_charge_minutes,started_at,status)&status=in.(draft,issued)&order=created_at.desc&limit=300") || [];
       const paidList = await api("bills?select=id,bill_number,status,payment_status,customer_id,total_amount,discount_amount,carried_paid,created_at,sessions(customer_name)&status=eq.issued&payment_status=eq.paid&order=created_at.desc&limit=300") || [];
-      const cancelled = await api("bill_cancellations?select=id,bill_number,original_total,paid_amount,reason,cancelled_at,reissued_bill_id,reissued_total,variance,bill_id&order=cancelled_at.desc&limit=300") || [];
       const ids = open.map(b => b.id).concat(paidList.map(b => b.id));
       let items = [], pays = [];
       if (ids.length) {
@@ -1377,7 +1430,7 @@
         const bp = pays.filter(p => p.bill_id === b.id);
         const paid = bp.reduce((t, p) => t + Number(p.amount), 0) + Number(b.carried_paid || 0);
         const balance = Math.max(0, Math.round((total - paid) * 100) / 100);
-        return { ...b, customer: s ? s.customer_name : null, gaming, store, total, paid, balance, live, payRows: bp };
+        return { ...b, customer: s ? s.customer_name : null, started_at: s ? s.started_at : null, gaming, store, total, paid, balance, live, payRows: bp };
       }).filter(b => b.balance > 0 || b.live || b.replaces_bill_id);
 
       const billedToday = open.filter(b => b.created_at >= todayStart).reduce((t, b) => t + billTotal(b, items), 0)
@@ -1387,9 +1440,7 @@
       $("payReceived").textContent = INR(receivedToday);
       $("payOutstanding").textContent = INR(billCache.reduce((t, b) => t + b.balance, 0));
 
-      renderOpenBills();
-      renderPaidBills(paidList, items, pays);
-      renderCancelledBills(cancelled);
+      renderHistory(paidList, items, pays);
     } catch (e) { setMsg($("billMsg"), "Could not load bills: " + e.message); }
   }
   function billTotal(b, items) {
@@ -1397,51 +1448,31 @@
     return bi.reduce((t, i) => t + Number(i.line_total), 0) - Number(b.discount_amount || 0);
   }
 
-  function renderOpenBills() {
-    const tbody = $("openRows");
-    if (!billCache.length) return emptyRow(tbody, 7, "No open bills.");
+  // One list for open and paid bills, newest first
+  function renderHistory(paidList, items, pays) {
+    const rows = billCache.map(b => ({ ...b, _open: true }))
+      .concat(paidList.map(b => {
+        const sess = Array.isArray(b.sessions) ? b.sessions[0] : b.sessions;
+        return { ...b, _open: false, customer: sess ? sess.customer_name : null,
+          total: billTotal(b, items), paid: billTotal(b, items), balance: 0, live: false,
+          payRows: pays.filter(p => p.bill_id === b.id), gaming: 0, store: 0 };
+      }))
+      .sort((x, y) => new Date(y.created_at) - new Date(x.created_at));
+    const tbody = $("histRows");
+    if (!rows.length) return emptyRow(tbody, 8, "No bills yet.");
     tbody.innerHTML = "";
-    billCache.forEach(b => {
+    rows.forEach(b => {
       const tr = document.createElement("tr");
       const status = document.createElement("td");
-      status.appendChild(badge(b.live ? "Active session" : (b.replaces_bill_id ? "Reissued · " : "") + (PAY_LABEL[b.payment_status] || b.payment_status), b.live ? "b-info" : (b.payment_status === "partial" ? "b-warn" : "b-danger")));
+      const label = b._open ? (b.live ? "Active session" : (b.replaces_bill_id ? "Reissued · " : "") + (PAY_LABEL[b.payment_status] || b.payment_status)) : "Paid";
+      const cls = b._open ? (b.live ? "b-info" : (b.payment_status === "partial" ? "b-warn" : "b-danger")) : "b-ok";
+      status.appendChild(badge(label, cls));
       const act = document.createElement("td");
-      if (b.balance > 0 || b.live) act.appendChild(btn("Record Payment", () => openPayment(b), "danger", "need-entry"));
+      if (b._open && (b.balance > 0 || b.live)) act.appendChild(btn("Record Payment", () => openPayment(b), "danger", "need-entry"));
       act.appendChild(btn("Details", () => openBillDetail(b)));
       act.appendChild(btn("Receipt", () => openReceipt(b.id, "reprint")));
-      if (!b.live) act.appendChild(btn("Cancel Bill", () => openReason("Cancel bill #" + b.bill_number, "Stock will be returned. Money already paid (" + INR(b.paid) + ") stays in the cash record until refunded.", "bill", b.id, "cancel-bill"), "danger", "need-owner"));
-      tr.append(cell("#" + b.bill_number), cell(b.customer || "Walk-in"), status, cell(INR(b.total), "num"), cell(INR(b.paid), "num"), cell(INR(b.balance), "num"), act);
-      tbody.appendChild(tr);
-    });
-  }
-
-  function renderPaidBills(paidList, items, pays) {
-    const tbody = $("paidRows");
-    if (!paidList.length) return emptyRow(tbody, 6, "No paid bills yet.");
-    tbody.innerHTML = "";
-    paidList.forEach(b => {
-      const s = Array.isArray(b.sessions) ? b.sessions[0] : b.sessions;
-      const last = pays.filter(p => p.bill_id === b.id).map(p => p.paid_at).sort().pop();
-      const act = document.createElement("td");
-      act.appendChild(btn("Details", () => openBillDetail({ ...b, customer: s ? s.customer_name : null, total: billTotal(b, items), paid: billTotal(b, items), balance: 0, payRows: pays.filter(p => p.bill_id === b.id), gaming: 0, store: 0, live: false })));
-      act.appendChild(btn("Receipt", () => openReceipt(b.id, "reprint")));
-      const tr = document.createElement("tr");
-      tr.append(cell("#" + b.bill_number), cell(s && s.customer_name ? s.customer_name : "Walk-in"), cell(DATE_IST(b.created_at)), cell(INR(billTotal(b, items)), "num"), cell(last ? DATETIME_IST(last) : "-"), act);
-      tbody.appendChild(tr);
-    });
-  }
-
-  function renderCancelledBills(rows) {
-    const tbody = $("cancelRows");
-    if (!rows.length) return emptyRow(tbody, 8, "No cancelled bills.");
-    tbody.innerHTML = "";
-    rows.forEach(r => {
-      const act = document.createElement("td");
-      if (!r.reissued_bill_id) act.appendChild(btn("Reissue", () => openReissue(r), "", "need-owner"));
-      const tr = document.createElement("tr");
-      tr.append(cell("#" + r.bill_number), cell(DATETIME_IST(r.cancelled_at)), cell(INR(r.original_total), "num"), cell(INR(r.paid_amount), "num"),
-        cell(r.reason), cell(r.reissued_bill_id ? "Yes" : "No"),
-        cell(r.variance == null ? "-" : (Number(r.variance) > 0 ? "+" : "") + INR(r.variance), "num"), act);
+      tr.append(cell("#" + b.bill_number), cell(b.customer || "Walk-in"), cell(DATE_IST(b.created_at)), status,
+        cell(INR(b.total), "num"), cell(INR(b.paid), "num"), cell(INR(b.balance), "num"), act);
       tbody.appendChild(tr);
     });
   }
@@ -1462,6 +1493,9 @@
     loadPayments().then(() => { const c = billCache.find(x => x.session_id === s.id); if (c) openPayment(c); else setMsg($("pgMsg"), "No bill is open for this session yet."); });
   }
   function openPayment(b) {
+    if (b.live && b.started_at && (Date.now() - new Date(b.started_at).getTime()) < 3 * 60000) {
+      return showNotice("Payment not yet", "Payment can be taken 3 minutes after the game starts. Please allow the customer time to start.", false);
+    }
     payingBill = { id: b.id, number: b.bill_number, balance: b.balance, live: b.live };
     $("payTitle").textContent = "Record Payment · Bill #" + b.bill_number + " · Balance " + INR(b.balance);
     $("payAmount").value = b.balance > 0 ? b.balance.toFixed(2) : ""; $("payRef").value = "";
@@ -1574,7 +1608,6 @@
     try { productsCache = await api("products?select=id,name,category,sku,supplier,purchase_price,selling_price,stock_quantity,low_stock_threshold,is_active&order=name") || []; }
     catch (e) { return setMsg($("stMsg"), "Could not load products: " + e.message); }
     renderStore();
-    loadInventory(true);
   }
   function stockStatus(p) {
     if (Number(p.stock_quantity) <= 0) return ["Out of Stock", "b-danger"];
@@ -1600,8 +1633,6 @@
       const act = document.createElement("td");
       act.appendChild(btn("Edit", () => openProductDialog(p), "secondary", "need-owner"));
       act.appendChild(btn("Update Stock", () => openStockDialog(p), "secondary", "need-owner"));
-      if (p.is_active) act.appendChild(btn("Deactivate", () => deactivateProduct(p), "danger", "need-owner"));
-      else act.appendChild(btn("Reactivate", () => reactivateProduct(p), "", "need-owner"));
       const st = document.createElement("td"); st.appendChild(badge(label, cls));
       tr.append(cell(p.name + (p.sku ? " (" + p.sku + ")" : "")), cell(p.category), cell(INR(p.purchase_price), "num"), cell(INR(p.selling_price), "num"), cell(String(Number(p.stock_quantity)), "num"), st, act);
       tbody.appendChild(tr);
@@ -1734,7 +1765,6 @@
     try { await api("inventory_items?id=eq." + i.id, { method: "PATCH", headers: { "Prefer": "return=minimal" }, body: JSON.stringify({ is_active: active }) }); setMsg($("ivMsg"), i.name + (active ? " reactivated." : " deactivated."), true); loadInventory(); }
     catch (e) { setMsg($("ivMsg"), friendly(e.message)); }
   }
-  $("ivAddBtn").addEventListener("click", () => openInventoryDialog(null));
   $("imCancel").addEventListener("click", () => { $("invModal").classList.add("hidden"); editingItemId = null; });
   $("imSave").addEventListener("click", guard("inv", async () => {
     setMsg($("imMsg"), "");
@@ -1984,8 +2014,14 @@
         app: "The Club Vorza", generated_at: new Date().toISOString(), backup_type: r.mode,
         period_from: r.from, period_to: r.to, counts, tables
       };
-      const name = "Vorza-backup-" + r.label + ".json";
-      downloadFile(name, JSON.stringify(pack, null, 2), "application/json");
+      const name = "Vorza-backup-" + r.label + ".xlsx";
+      const wb = XLSX.utils.book_new();
+      Object.keys(tables).forEach(t => {
+        const rows = tables[t].map(row => { const o = {}; Object.keys(row).forEach(k => { const v = row[k]; o[k] = (v !== null && typeof v === "object") ? JSON.stringify(v) : v; }); return o; });
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{ info: "no records" }]), t.slice(0, 31));
+      });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.keys(counts).map(k => ({ table: k, records: counts[k] }))), "summary");
+      XLSX.writeFile(wb, name);
       const lines = Object.keys(counts).map(k => "<div class='kv'><span>" + k.replace(/_/g, " ").toUpperCase() + "</span><span>" + counts[k] + "</span></div>").join("");
       $("bkResult").innerHTML = "<div class='card' style='background:var(--panel);'><h2>Backup created: " + esc(name) + "</h2>" + lines + "</div>";
       setMsg($("bkMsg"), "Backup downloaded.", true);
@@ -2070,7 +2106,8 @@
         tile("activity", "Active Sessions", String(running.length), "Stations in use now"),
         tile("bookingsToday", "Bookings Today", String(bookings.length), "Booked, not yet checked in"),
         tile("lowStock", "Low Stock", String(lowList.length + lowInv.length), "Products and materials"),
-        tile("customers", "Customers", String(cust.length), "Saved customer records")
+        tile("customers", "Customers", String(cust.length), "Saved customer records"),
+        "<div class='card hov tile' data-finance='1'><div class='lbl'>Protected</div><div class='val'>Finance</div><div class='sub'>Password required. Tap to open.</div></div>"
       ].join("");
     } catch (e) { setMsg($("dMsg"), "Could not load dashboard: " + e.message); }
   }
@@ -2142,6 +2179,61 @@
   $("dRefresh").addEventListener("click", loadDashboard);
   $("dFrom").addEventListener("change", loadDashboard);
   $("dTo").addEventListener("change", loadDashboard);
+
+  // ---------- PROTECTED FINANCE ----------
+  $("fpCancel").addEventListener("click", () => $("finPassModal").classList.add("hidden"));
+  $("finClose").addEventListener("click", () => { $("finModal").classList.add("hidden"); $("finBody").innerHTML = ""; });
+  $("fpPass").addEventListener("keydown", e => { if (e.key === "Enter") $("fpOk").click(); });
+  document.addEventListener("click", e => { if (e.target.closest("[data-finance]")) openFinancePrompt(); });
+  function openFinancePrompt() {
+    if (!auth) return;
+    $("fpPass").value = ""; setMsg($("fpMsg"), ""); $("finPassModal").classList.remove("hidden"); $("fpPass").focus();
+  }
+  $("fpOk").addEventListener("click", guard("finpass", async () => {
+    const pw = $("fpPass").value;
+    if (!pw) return setMsg($("fpMsg"), "Please enter the password.");
+    $("fpOk").disabled = true;
+    try {
+      const data = await rpc("get_finance_summary", { p_password: pw });
+      $("fpPass").value = "";
+      $("finPassModal").classList.add("hidden");
+      renderFinance(data);
+    } catch (e) { setMsg($("fpMsg"), /Wrong password/.test(e.message) ? "Wrong password." : friendly(e.message)); }
+    finally { $("fpOk").disabled = false; }
+  }));
+  function renderFinance(d) {
+    const revenue = Number(d.revenue_gaming) + Number(d.revenue_store);
+    const expenses = Number(d.expenses_total);
+    const profit = revenue - expenses;
+    const cashBal = Number(d.pay_cash) - Number(d.exp_cash);
+    const bankBal = (Number(d.pay_upi) + Number(d.pay_bank) + Number(d.pay_card)) - (Number(d.exp_upi) + Number(d.exp_bank) + Number(d.exp_card));
+    const tile = (label, value, sub) => "<div class='card tile' style='min-height:110px;'><div class='lbl'>" + label + "</div><div class='val'>" + value + "</div><div class='sub'>" + sub + "</div></div>";
+    const months = d.months || [];
+    $("finBody").innerHTML =
+      "<div class='tiles'>" +
+        tile("Total Revenue", INR(revenue), "Gaming " + INR(d.revenue_gaming) + " · Store " + INR(d.revenue_store)) +
+        tile("Working Expenses", INR(expenses), "Excludes assets and investments") +
+        tile("Net Profit", INR(profit), profit >= 0 ? "Profit so far" : "Loss so far") +
+      "</div>" +
+      "<h2>Balances</h2><div class='tiles'>" +
+        tile("Cash Balance", INR(cashBal), "Cash received minus cash expenses") +
+        tile("Bank Balance", INR(bankBal), "UPI, bank and card") +
+      "</div>" +
+      "<h2 style='margin-top:14px'>Revenue and Expenses by Month</h2><div style='position:relative;height:260px'><canvas id='finChart'></canvas></div>" +
+      "<h2 style='margin-top:14px'>Working Expenses by Category</h2>" +
+      tableHtml("<th>Category</th><th class='num'>Amount</th>", (d.expense_categories || []).map(c => "<tr><td>" + esc(c.category) + "</td><td class='num'>" + INR(c.amount) + "</td></tr>"));
+    $("finModal").classList.remove("hidden");
+    setTimeout(() => {
+      if (typeof Chart === "undefined") return;
+      if (charts.fin) charts.fin.destroy();
+      charts.fin = new Chart($("finChart"), { type: "bar",
+        data: { labels: months.map(m => m.month), datasets: [
+          { label: "Revenue (₹)", data: months.map(m => Number(m.revenue)), backgroundColor: "#2f80ff" },
+          { label: "Expenses (₹)", data: months.map(m => Number(m.expenses)), backgroundColor: "#ef4444" } ] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: "#e8eefb" } } },
+          scales: { x: { ticks: { color: "#8fa3c4" }, grid: { color: "#23375c" } }, y: { ticks: { color: "#8fa3c4" }, grid: { color: "#23375c" } } } } });
+    }, 50);
+  }
 
   // ---------- live updates ----------
   setInterval(tickLive, 1000);
