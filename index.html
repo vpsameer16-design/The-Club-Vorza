@@ -179,9 +179,9 @@
       <button class="card hov navtab" data-view="billing">
         <svg class="ico" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6v2H9zm0 4h6v2H9z"/></svg>Billing</button>
       <button class="card hov navtab" data-view="store">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zm9 4v9m0-9L5 7.6M12 11l7-3.4"/></svg>Store</button>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zm9 4v9m0-9L5 7.6M12 11l7-3.4"/></svg>Inventory</button>
       <button class="card hov navtab" data-view="accounts">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>Accounts</button>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>Financial</button>
       <button class="card hov navtab need-owner" data-view="backup">
         <svg class="ico" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zm3 0v6h9V3zm1 10h8v6H8z"/></svg>Backup</button>
     </div>
@@ -207,7 +207,7 @@
           <div><label for="bkTo">To</label><input id="bkTo" type="date"></div>
         </div>
         <button id="bkRun">Create Backup (JSON)</button>
-        <div id="bkMsg" class="msg"></div>
+        <div id="bkBackupMsg" class="msg"></div>
         <div id="bkResult" style="margin-top:10px;"></div>
       </div>
       <div class="card">
@@ -224,20 +224,16 @@
       <div class="card">
         <div class="toolbar">
           <div>
-            <label for="dRange">Period</label>
-            <select id="dRange">
-              <option value="today">Today</option><option value="week">Last 7 days</option>
-              <option value="month">This month</option><option value="custom">Custom dates</option>
-            </select>
+            <label for="dRange">Quick period</label>
+            <select id="dRange"><option value="">Choose dates below</option><option value="today">Today</option><option value="month">This month</option><option value="year">This year</option><option value="all">All to date</option></select>
           </div>
-          <div id="dCustom" class="hidden" style="display:flex;gap:10px;flex:2;">
-            <div><label for="dFrom">From</label><input id="dFrom" type="date"></div>
-            <div><label for="dTo">To</label><input id="dTo" type="date"></div>
-          </div>
-          <div><button id="dRefresh" class="secondary" style="margin-top:0;">Refresh</button></div>
+          <div><label for="dFrom">Period from</label><input id="dFrom" type="date"></div>
+          <div><label for="dTo">Period to</label><input id="dTo" type="date"></div>
+          <div><button id="dRefresh" style="margin-top:0;">Show</button></div>
         </div>
         <div id="dMsg" class="msg"></div>
       </div>
+      <div class="card" id="dFin"></div>
       <div class="tiles" id="dTiles"></div>
     </div>
 
@@ -334,7 +330,8 @@
     <!-- ============ STORE & INVENTORY ============ -->
     <div id="view-store" class="hidden">
       <div class="segs">
-        <button class="segbtn hov" data-sg="store" data-k="products"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zm9 4v9m0-9L5 7.6M12 11l7-3.4"/></svg>Products for Sale</button>
+        <button class="segbtn hov" data-sg="store" data-k="products"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zm9 4v9"/></svg>Stock</button>
+        <button class="segbtn hov" data-sg="store" data-k="purchase"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4h10l3 6-8 10L4 10zm2 6h6"/></svg>Purchase</button>
       </div>
       <div class="tiles" id="stTiles"></div>
       <div class="card" data-g="store" data-k="products">
@@ -347,20 +344,71 @@
         <div id="stMsg" class="msg"></div>
         <div class="list-scroll">
           <table>
-            <thead><tr><th>Product</th><th>Category</th><th class="num">Purchase</th><th class="num">Selling</th><th class="num">Stock</th><th>Status</th><th></th></tr></thead>
+            <thead><tr><th>Item</th><th>Category</th><th class="num">Avg Cost</th><th class="num">Selling</th><th class="num">Purchased</th><th class="num">Sold</th><th class="num">In Stock</th><th class="num">Stock Value</th><th class="num">Profit/Unit</th><th>Status</th><th></th></tr></thead>
             <tbody id="stRows"></tbody>
           </table>
         </div>
+      </div>
+      <div class="card hidden" data-g="store" data-k="purchase">
+        <div class="panel-title"><h2>Daily Purchase Entry</h2><button id="puAddBtn" class="need-entry" style="margin-top:0;">New Purchase</button></div>
+        <div class="list-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Item</th><th>Supplier</th><th class="num">Qty</th><th class="num">Unit Cost</th><th class="num">Total</th><th>Paid By</th><th>Reference</th></tr></thead>
+            <tbody id="puRows"></tbody>
+          </table>
+        </div>
+        <div id="puMsg" class="msg"></div>
       </div>
     </div>
 
     <!-- ============ ACCOUNTS ============ -->
     <div id="view-accounts" class="hidden">
       <div class="segs">
-        <button class="segbtn hov" data-sg="acc" data-k="expenses"><svg class="ico" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>Expenses</button>
+        <button class="segbtn hov" data-sg="acc" data-k="tb"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16v16H4zm3 3v10h10V7z"/></svg>Trial Balance</button>
         <button class="segbtn hov" data-sg="acc" data-k="assets"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18v-2H3zm2-4h4V9H5zm6 0h4V5h-4zm6 0h4v-8h-4z"/></svg>Assets</button>
+        <button class="segbtn hov" data-sg="acc" data-k="liab"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16v4H4zm0 6h16v10H4zm4 2v2h8v-2z"/></svg>Liabilities</button>
+        <button class="segbtn hov" data-sg="acc" data-k="expenses"><svg class="ico" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>Working Expenses</button>
+        <button class="segbtn hov" data-sg="acc" data-k="pl"><svg class="ico" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8v4h2V5h-7v2h4l-6 6-4-4-8 8z"/></svg>Profit &amp; Loss</button>
+        <button class="segbtn hov" data-sg="acc" data-k="cf"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4v2h-3l-4 9-4-14-2 5H3z"/></svg>Cash Flow</button>
+        <button class="segbtn hov" data-sg="acc" data-k="bs"><svg class="ico" viewBox="0 0 24 24"><path d="M3 4h18v3H3zm2 5h14v12H5zm3 3v2h8v-2z"/></svg>Balance Sheet</button>
       </div>
-      <div data-g="acc" data-k="expenses">
+      <div class="card" style="padding:12px;">
+        <div class="toolbar">
+          <div><label for="finFrom">Books start / period from</label><input id="finFrom" type="date"></div>
+          <div><label for="finTo">As of / period to</label><input id="finTo" type="date"></div>
+          <div><label for="finPreset">Quick period</label><select id="finPreset"><option value="">Choose dates below</option><option value="today">Today</option><option value="month">This month</option><option value="year">This year</option><option value="all">All to date</option></select></div>
+          <div style="flex:0;min-width:auto;"><button id="finRefresh" style="margin-top:0;">Show</button></div>
+        </div>
+        <div class="hint">Balances are as of the "to" date. Profit and loss and cash flow cover the period between the two dates.</div>
+        <div id="finMsg" class="msg"></div>
+      </div>
+      <div data-g="acc" data-k="tb">
+        <div class="card"><h2>Trial Balance</h2><div class="scroll-x"><table><thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody id="finTbRows"></tbody></table></div><div id="tbCheck" class="msg"></div></div>
+        <div class="card">
+          <div class="panel-title"><h2>Transaction Detail</h2><button id="tbDetailBtn" class="secondary" style="margin-top:0;">Show Transactions</button></div>
+          <div class="list-scroll"><table><thead><tr><th>Date</th><th>Description</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Running</th></tr></thead><tbody id="tbLedgerRows"></tbody></table></div>
+          <div id="tbLedgerMsg" class="msg"></div>
+        </div>
+      </div>
+      <div data-g="acc" data-k="pl" class="hidden">
+        <div class="card"><h2>Profit &amp; Loss</h2><div class="scroll-x"><table><tbody id="finPlRows"></tbody></table></div></div>
+      </div>
+      <div data-g="acc" data-k="cf" class="hidden">
+        <div class="card"><h2>Cash Flow</h2><div class="scroll-x"><table><tbody id="finCfRows"></tbody></table></div><div id="cfCheck" class="msg"></div></div>
+      </div>
+      <div data-g="acc" data-k="bs" class="hidden">
+        <div class="card"><h2>Balance Sheet</h2><div class="scroll-x"><table><tbody id="finBsRows"></tbody></table></div><div id="bsCheck" class="msg"></div></div>
+      </div>
+      
+      <div data-g="acc" data-k="expenses" class="hidden">
+        <div class="card" style="padding:12px;">
+          <div class="toolbar">
+            <div><label for="exSearch">Search</label><input id="exSearch" type="search" placeholder="Description, category or reference"></div>
+            <div><label for="exFrom">From</label><input id="exFrom" type="date"></div>
+            <div><label for="exTo">To</label><input id="exTo" type="date"></div>
+            <div style="flex:0;min-width:auto;"><button id="exClear" class="secondary" style="margin-top:0;">Clear</button></div>
+          </div>
+        </div>
         <div class="tiles">
           <div class="card hov tile" data-detail="expToday"><div class="lbl">Today</div><div class="val" id="exToday">₹0.00</div><div class="sub">Tap for details</div></div>
           <div class="card hov tile" data-detail="expWeek"><div class="lbl">This Week</div><div class="val" id="exWeek">₹0.00</div><div class="sub">Tap for details</div></div>
@@ -370,14 +418,45 @@
           <div class="panel-title"><h2>Expense Records</h2><button id="exAddBtn" class="need-owner" style="margin-top:0;">Record Expense</button></div>
           <div class="list-scroll">
             <table>
-              <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Method</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
+              <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Method</th><th class="num">Amount</th><th>Spread</th><th>Status</th><th></th></tr></thead>
               <tbody id="exRows"></tbody>
             </table>
           </div>
           <div id="exListMsg" class="msg"></div>
         </div>
       </div>
+      <div data-g="acc" data-k="liab" class="hidden">
+        <div class="segs">
+          <button class="segbtn hov" data-sg="liab" data-k="capital"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.8 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg>Capital</button>
+          <button class="segbtn hov" data-sg="liab" data-k="credit"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18v12H3zm2 2v8h14V8z"/></svg>Central Credit</button>
+        </div>
+        <div data-g="liab" data-k="capital">
+          <div class="tiles" id="capTiles"></div>
+          <div class="card">
+            <div class="panel-title"><h2>Partner Investments</h2><button id="capAddBtn" class="need-owner" style="margin-top:0;">Add Capital Entry</button></div>
+            <div class="hint" style="margin-bottom:8px;">Select a partner to see every entry they have made.</div>
+            <div class="list-scroll"><table><thead><tr><th>Partner</th><th class="num">Entries</th><th class="num">Invested</th><th class="num">Withdrawn</th><th class="num">Net Investment</th><th></th></tr></thead><tbody id="capRows"></tbody></table></div>
+            <div id="capMsg" class="msg"></div>
+          </div>
+        </div>
+        <div data-g="liab" data-k="credit" class="hidden">
+          <div class="tiles" id="credTiles"></div>
+          <div class="card">
+            <div class="toolbar"><div><label for="credSearch">Search supplier or reference</label><input id="credSearch" type="search"></div></div>
+            <div class="panel-title"><h2>Central Credit (supplier-wise)</h2><button id="credAddBtn" class="need-owner" style="margin-top:0;">Add Credit</button></div>
+            <div class="list-scroll"><table><thead><tr><th>Date</th><th>Supplier</th><th>Description</th><th class="num">Amount</th><th class="num">Repaid</th><th class="num">Outstanding</th><th>Status</th><th></th></tr></thead><tbody id="credRows"></tbody></table></div>
+            <div id="credMsg" class="msg"></div>
+          </div>
+        </div>
+      </div>
+
       <div data-g="acc" data-k="assets" class="hidden">
+        <div class="card">
+          <div class="panel-title"><h2>Deposits (refundable, not depreciated)</h2><button id="depAddBtn" class="need-owner" style="margin-top:0;">Add Deposit</button></div>
+          <div class="hint" style="margin-bottom:8px;">Money paid and expected back, such as a room or rent advance. It is shown as an asset until refunded.</div>
+          <div class="list-scroll"><table><thead><tr><th>Date</th><th>Name</th><th>Paid To</th><th>Paid By</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead><tbody id="depRows"></tbody></table></div>
+          <div id="depMsg" class="msg"></div>
+        </div>
         <div class="tiles">
           <div class="card hov tile" data-detail="assetsAll"><div class="lbl">Active Assets</div><div class="val" id="asCount">0</div><div class="sub">Tap for details</div></div>
           <div class="card hov tile" data-detail="assetsAll"><div class="lbl">Total Cost</div><div class="val" id="asTotal">₹0.00</div><div class="sub">Tap for details</div></div>
@@ -388,7 +467,7 @@
           <div id="asMsg" class="msg"></div>
           <div class="list-scroll">
             <table>
-              <thead><tr><th>Asset</th><th>Category</th><th>Purchase Date</th><th class="num">Cost</th><th>Status</th><th></th></tr></thead>
+              <thead><tr><th>Asset</th><th>Purchase Date</th><th class="num">Cost</th><th class="num">Dep %</th><th class="num">Life (yrs)</th><th class="num">Accumulated</th><th class="num">Book Value</th><th>Paid By</th><th>Status</th><th></th></tr></thead>
               <tbody id="asRows"></tbody>
             </table>
           </div>
@@ -442,7 +521,7 @@
   <h2 id="payTitle">Record Payment</h2>
   <div class="row3">
     <div><label for="payAmount">Amount received (₹)</label><input id="payAmount" type="number" min="0" step="0.01"></div>
-    <div><label for="payMethod">Payment method</label><select id="payMethod"><option value="cash">Cash</option><option value="upi">UPI</option><option value="card">Card</option><option value="bank_transfer">Bank transfer</option><option value="other">Other</option></select></div>
+    <div><label for="payMethod">Payment method</label><select id="payMethod"><option value="cash">Cash</option><option value="upi">UPI</option></select></div>
     <div><label for="payRef">Reference (optional)</label><input id="payRef" type="text"></div>
   </div>
   <div class="hint" id="payHint"></div>
@@ -454,14 +533,16 @@
   <h2 id="exTitle">Record Expense</h2>
   <div class="row3">
     <div><label for="exDate">Date</label><input id="exDate" type="date"></div>
-    <div><label for="exCategory">Category</label><select id="exCategory"><option>Rent</option><option>Electricity</option><option>Wi-Fi</option><option>Salary</option><option>Maintenance</option><option>Equipment</option><option>Games/Subscriptions</option><option>Other</option></select></div>
+    <div><label for="exCategory">Category</label><select id="exCategory"><option>Rent</option><option>Electricity</option><option>Wi-Fi</option><option>Salary</option><option>Maintenance</option><option>Equipment</option><option>Games/Subscriptions</option><option>Snacks &amp; Drinks</option><option>Other</option></select></div>
     <div><label for="exAmount">Amount (₹)</label><input id="exAmount" type="number" min="0" step="0.01"></div>
   </div>
   <div class="row">
     <div><label for="exDesc">Description</label><input id="exDesc" type="text"></div>
-    <div><label for="exMethod">Payment method</label><select id="exMethod"><option value="cash">Cash</option><option value="upi">UPI</option><option value="card">Card</option><option value="bank_transfer">Bank transfer</option><option value="other">Other</option></select></div>
+    <div><label for="exMethod">Payment method</label><select id="exMethod"><option value="cash">Cash</option><option value="upi">UPI</option></select></div>
   </div>
-  <label for="exRef">Reference number (optional)</label><input id="exRef" type="text">
+  <div class="row"><div><label for="exSpread">Spread over (months)</label><input id="exSpread" type="number" min="1" max="120" step="1" value="1"></div><div><label for="exSpreadStart">Cover starts</label><input id="exSpreadStart" type="date"></div></div>
+    <div class="hint">Leave months as 1 for a normal expense. For something paid in advance, such as 6 months of Wi-Fi, enter 6. The money leaves now, and the cost is shared day by day across those months.</div>
+    <label for="exRef">Reference number (optional)</label><input id="exRef" type="text">
   <div id="exMsg" class="msg"></div>
   <div class="actions"><button id="exCancel" class="secondary">Cancel</button><button id="exSave">Save Expense</button></div>
 </div></div>
@@ -526,7 +607,8 @@
   <div class="kv"><span>Current stock</span><span id="smCurrent"></span></div>
   <div style="display:flex;gap:16px;margin-top:12px;"><label style="margin:0;color:var(--text);"><input type="radio" name="smType" value="add" checked> Add Stock</label><label style="margin:0;color:var(--text);"><input type="radio" name="smType" value="remove"> Remove Stock</label></div>
   <div class="row"><div><label for="smQty">Quantity</label><input id="smQty" type="number" min="1" step="1"></div><div><label for="smCost">Purchase price per unit (₹)</label><input id="smCost" type="number" min="0" step="0.01"></div></div>
-  <div class="row"><div><label for="smSupplier">Supplier (optional)</label><input id="smSupplier" type="text"></div><div><label for="smRef">Reference or remarks</label><input id="smRef" type="text"></div></div>
+  <div class="row"><div><label for="smMethod">Paid by</label><select id="smMethod"><option value="cash">Cash</option><option value="bank">UPI/BANK</option></select>
+    <label for="smSupplier">Supplier (optional)</label><input id="smSupplier" type="text"></div><div><label for="smRef">Reference or remarks</label><input id="smRef" type="text"></div></div>
   <div class="preview" id="smPreview">Enter a quantity to see the new stock.</div>
   <div id="smMsg" class="msg"></div>
   <div class="actions"><button id="smCancel" class="secondary">Cancel</button><button id="smSave">Save</button></div>
@@ -560,12 +642,92 @@
   <div class="row"><div><label for="amCategory">Category</label><input id="amCategory" type="text"></div><div><label for="amDate">Purchase date</label><input id="amDate" type="date"></div></div>
   <div class="row"><div><label for="amCost">Cost (₹)</label><input id="amCost" type="number" min="0" step="0.01"></div><div><label for="amSupplier">Supplier</label><input id="amSupplier" type="text"></div></div>
   <div class="row"><div><label for="amLocation">Location</label><input id="amLocation" type="text"></div><div><label for="amStatus">Status</label><select id="amStatus"><option value="active">Active</option><option value="disposed">Disposed</option></select></div></div>
-  <label for="amNotes">Notes</label><textarea id="amNotes"></textarea>
+  <div class="row3">
+      <div><label for="amDep">Depreciation % per year</label><input id="amDep" type="number" min="0" max="100" step="0.01" value="0"></div>
+      <div><label for="amResidual">Residual value (₹)</label><input id="amResidual" type="number" min="0" step="0.01" value="0"></div>
+      <div><label for="amLife">Useful life (years, optional)</label><input id="amLife" type="number" min="0" step="0.5"></div>
+      <div><label for="amMethod">Paid by</label><select id="amMethod"><option value="cash">Cash</option><option value="bank">UPI/BANK</option></select></div>
+    </div>
+    <label for="amNotes">Notes</label><textarea id="amNotes"></textarea>
   <div id="amMsg" class="msg"></div>
   <div class="actions"><button id="amCancel" class="secondary">Cancel</button><button id="amSave">Save</button></div>
 </div></div>
 
-<div id="receiptModal" class="overlay hidden"><div class="dialog" style="max-width:440px;"><div id="receiptBody" class="receipt"></div><div class="actions no-print"><button id="rcClose" class="secondary">Close</button><button id="rcWhats">Send on WhatsApp</button><button id="rcPrint">Print Receipt</button></div></div></div>
+<div id="puModal" class="overlay hidden"><div class="dialog">
+  <h2>New Purchase</h2>
+  <div class="row"><div><label for="puProduct">Item</label><select id="puProduct"></select></div><div><label for="puDate">Purchase date</label><input id="puDate" type="date"></div></div>
+  <div class="row3"><div><label for="puQty">Quantity</label><input id="puQty" type="number" min="0.001" step="0.001"></div><div><label for="puCost">Unit purchase price (₹)</label><input id="puCost" type="number" min="0" step="0.01"></div><div><label for="puSell">Selling price (₹)</label><input id="puSell" type="number" min="0" step="0.01"></div></div>
+  <div class="row3"><div><label for="puSupplier">Supplier name</label><input id="puSupplier" type="text"></div><div><label for="puMethod">Paid by</label><select id="puMethod"><option value="cash">Cash</option><option value="bank">UPI/BANK</option></select></div><div><label for="puRef">Reference / remarks</label><input id="puRef" type="text"></div></div>
+  <div class="kv"><span>Total purchase amount</span><span id="puTotal">₹0.00</span></div>
+  <div id="puDlgMsg" class="msg"></div>
+  <div class="actions"><button id="puCancel" class="secondary">Cancel</button><button id="puSave">Save Purchase</button></div>
+</div></div>
+
+<div id="actModal" class="overlay hidden"><div class="dialog" style="max-width:900px;">
+  <h2>Activity History</h2>
+  <div class="toolbar">
+    <div><label for="actSearch">Search (record, table or action)</label><input id="actSearch" type="search"></div>
+    <div><label for="actFrom">From</label><input id="actFrom" type="date"></div>
+    <div><label for="actTo">To</label><input id="actTo" type="date"></div>
+    <div style="flex:0;min-width:auto;"><button id="actLoad" style="margin-top:0;">Show</button></div>
+  </div>
+  <div class="list-scroll"><table><thead><tr><th>When</th><th>Person</th><th>Action</th><th>Record</th><th>Change</th></tr></thead><tbody id="actRows"></tbody></table></div>
+  <div id="actMsg" class="msg"></div>
+  <div class="actions"><button id="actClose" class="secondary">Close</button></div>
+</div></div>
+
+<div id="partnerModal" class="overlay hidden"><div class="dialog" style="max-width:760px;">
+  <h2 id="partnerTitle">Partner</h2>
+  <div class="tiles" id="partnerTiles"></div>
+  <div class="list-scroll"><table><thead><tr><th>Date</th><th>Type</th><th>Paid By</th><th>Description</th><th class="num">Amount</th><th></th></tr></thead><tbody id="partnerRows"></tbody></table></div>
+  <div class="actions"><button id="partnerClose" class="secondary">Close</button></div>
+</div></div>
+
+<div id="depModal" class="overlay hidden"><div class="dialog">
+  <h2 id="depTitle">Deposit</h2>
+  <div class="row"><div><label for="depName">Deposit name</label><input id="depName" type="text" placeholder="Room advance"></div><div><label for="depTo">Paid to</label><input id="depTo" type="text"></div></div>
+  <div class="row3"><div><label for="depAmount">Amount (₹)</label><input id="depAmount" type="number" min="0" step="0.01"></div><div><label for="depMethod">Paid by</label><select id="depMethod"><option value="cash">Cash</option><option value="bank">UPI/BANK</option></select></div><div><label for="depDate">Date paid</label><input id="depDate" type="date"></div></div>
+  <label for="depDesc">Description</label><input id="depDesc" type="text">
+  <div id="depDlgMsg" class="msg"></div>
+  <div class="actions"><button id="depCancel" class="secondary">Cancel</button><button id="depSave">Save</button></div>
+</div></div>
+
+<div id="depRefundModal" class="overlay hidden"><div class="dialog">
+  <h2>Record Refund</h2>
+  <div class="kv"><span>Deposit</span><span id="depRefundName"></span></div>
+  <div class="kv"><span>Amount</span><span id="depRefundAmount"></span></div>
+  <div class="row"><div><label for="depRefundMethod">Received by</label><select id="depRefundMethod"><option value="cash">Cash</option><option value="bank">UPI/BANK</option></select></div><div><label for="depRefundDate">Date received</label><input id="depRefundDate" type="date"></div></div>
+  <div id="depRefundMsg" class="msg"></div>
+  <div class="actions"><button id="depRefundCancel" class="secondary">Cancel</button><button id="depRefundSave">Save Refund</button></div>
+</div></div>
+
+<div id="capModal" class="overlay hidden"><div class="dialog">
+  <h2 id="capTitle">Capital Entry</h2>
+  <div class="row"><div><label for="capPartner">Partner name</label><input id="capPartner" type="text"></div><div><label for="capType">Entry type</label><select id="capType"><option value="contribution">Contribution (money in)</option><option value="withdrawal">Withdrawal (money out)</option></select></div></div>
+  <div class="row3"><div><label for="capAmount">Amount (₹)</label><input id="capAmount" type="number" min="0" step="0.01"></div><div><label for="capMethod">Paid by</label><select id="capMethod"><option value="cash">Cash</option><option value="bank">UPI/BANK</option></select></div><div><label for="capDate">Date</label><input id="capDate" type="date"></div></div>
+  <label for="capDesc">Description</label><input id="capDesc" type="text">
+  <div id="capDlgMsg" class="msg"></div>
+  <div class="actions"><button id="capCancel" class="secondary">Cancel</button><button id="capSave">Save</button></div>
+</div></div>
+
+<div id="credModal" class="overlay hidden"><div class="dialog">
+  <h2>Central Credit</h2>
+  <div class="row"><div><label for="credSupplier">Supplier / creditor name</label><input id="credSupplier" type="text"></div><div><label for="credAmount">Amount (₹)</label><input id="credAmount" type="number" min="0" step="0.01"></div></div>
+  <div class="row"><div><label for="credDate">Transaction date</label><input id="credDate" type="date"></div><div><label for="credDesc">Description / reference</label><input id="credDesc" type="text"></div></div>
+  <div class="hint">Status is set automatically: Open, then Part paid or Settled as repayments are recorded.</div>
+  <div id="credDlgMsg" class="msg"></div>
+  <div class="actions"><button id="credCancel" class="secondary">Cancel</button><button id="credSave">Save</button></div>
+</div></div>
+
+<div id="repayModal" class="overlay hidden"><div class="dialog">
+  <h2 id="repayTitle">Repayment</h2>
+  <div class="kv"><span>Outstanding</span><span id="repayOutstanding"></span></div>
+  <div class="row3"><div><label for="repayAmount">Amount paid (₹)</label><input id="repayAmount" type="number" min="0" step="0.01"></div><div><label for="repayMethod">Paid by</label><select id="repayMethod"><option value="cash">Cash</option><option value="bank">UPI/BANK</option></select></div><div><label for="repayDate">Date</label><input id="repayDate" type="date"></div></div>
+  <div id="repayDlgMsg" class="msg"></div>
+  <div class="actions"><button id="repayCancel" class="secondary">Cancel</button><button id="repaySave">Save Repayment</button></div>
+</div></div>
+
+<div id="receiptModal" class="overlay hidden"><div class="dialog" style="max-width:440px;"><div id="receiptBody" class="receipt"></div><div id="rcHint" class="msg no-print"></div><div class="no-print" style="display:flex;align-items:center;gap:8px;margin-top:6px;"><input id="rcAuto" type="checkbox"><label for="rcAuto" style="margin:0;">Open WhatsApp automatically after a payment</label></div><div class="actions no-print"><button id="rcClose" class="secondary">Close</button><button id="rcWhats">Send on WhatsApp</button><button id="rcPrint">Print Receipt</button></div></div></div>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -587,7 +749,7 @@
   const STATUS_LABEL = { booked: "Booked", checked_in: "Session started", completed: "Completed", cancelled: "Cancelled" };
   const PAY_LABEL = { unpaid: "Unpaid", partial: "Part paid", paid: "Paid" };
   const METHOD_LABEL = { cash: "Cash", upi: "UPI", card: "Card", bank_transfer: "Bank transfer", other: "Other" };
-  const METHODS = ["cash", "upi", "card", "bank_transfer", "other"];
+  const METHODS = ["cash", "upi"];
   const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
   function istDate(d = new Date()) { return d.toLocaleDateString("en-CA", { timeZone: TZ }); }
@@ -720,15 +882,18 @@
     updateBookingCheck();
   });
 
-  // WhatsApp: opens WhatsApp with the receipt text ready to send
-  function sendWhatsApp(phone, text) {
+  // WhatsApp: opens WhatsApp with the receipt ready to send. Press Send there to deliver it.
+  let autoWhatsApp = localStorage.getItem("vorza_auto_whatsapp") !== "off";
+  function sendWhatsApp(phone, text, quiet) {
     let digits = String(phone || "").replace(/\D/g, "");
     if (digits.length === 10) digits = "91" + digits;
-    if (digits.length < 10) return showNotice("Mobile number missing", "This customer has no mobile number saved, so WhatsApp cannot be opened.", false);
-    const a = document.createElement("a");
-    a.href = "https://wa.me/" + digits + "?text=" + encodeURIComponent(text);
-    a.target = "_blank"; a.rel = "noopener";
-    document.body.appendChild(a); a.click(); a.remove();
+    if (digits.length < 10) {
+      if (quiet) return;
+      return showNotice("Mobile number missing", "This customer has no mobile number saved, so WhatsApp cannot be opened.", false);
+    }
+    const url = "https://wa.me/" + digits + "?text=" + encodeURIComponent(text);
+    const w = window.open(url, "_blank", "noopener");
+    if (!w && quiet) setMsg($("rcHint"), "Your browser blocked the WhatsApp window. Press Send on WhatsApp below.", false);
   }
   $("rcWhats").addEventListener("click", () => { if (receiptCtx) sendWhatsApp(receiptCtx.phone, receiptCtx.text); });
 
@@ -791,8 +956,18 @@
     auth.expires_at = Date.now() + data.expires_in * 1000;
     if (localStorage.getItem(STORE_KEY)) storeAuth(true);
   }
+  // Every save asks the server which rows changed, so a blocked save cannot pass silently
   async function api(path, options = {}) {
     await refreshIfNeeded();
+    if ((options.method === "PATCH" || options.method === "DELETE") && !options._raw) {
+      const h = { ...(options.headers || {}) };
+      h["Prefer"] = "return=representation";
+      const rows = await api(path, { ...options, headers: h, _raw: true });
+      if (!rows || !rows.length) {
+        throw new Error("Nothing was saved. You may not have permission to change this record, or it no longer exists.");
+      }
+      return rows;
+    }
     const headers = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + (auth ? auth.access_token : SUPABASE_KEY), "Content-Type": "application/json", ...(options.headers || {}) };
     const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, { ...options, headers });
     const text = await res.text();
@@ -890,8 +1065,8 @@
   // Sub-tabs: buttons with data-sg, sections with data-g and data-k
   const SEG_LOAD = {
     bill: k => loadPayments(),
-    store: k => loadStore(),
-    acc: k => (k === "expenses" ? loadExpenses() : loadAssets())
+    store: k => (k === "purchase" ? loadPurchases() : loadStore()),
+    acc: k => (k === "expenses" ? loadExpenses() : k === "liab" ? loadLiabilities() : ["tb","pl","cf","bs"].includes(k) ? loadStatements(k) : (loadAssets(), loadDeposits()))
   };
   function setSeg(g, k) {
     document.querySelectorAll('[data-sg="' + g + '"]').forEach(b => b.classList.toggle("active", b.dataset.k === k));
@@ -1257,6 +1432,7 @@
         act.appendChild(btn("Check In", () => checkInBooking(b, st), "", "need-entry"));
         act.appendChild(btn("Cancel", () => openReason("Cancel booking", "Cancel the booking for " + b.customer_name + " (" + TIME_IST(b.starts_at) + ")?", "booking", b.id, "cancel-booking"), "danger", "need-owner"));
       }
+      if (auth && auth.role === "owner") act.appendChild(btn("History", () => openActivity(b.id), "secondary"));
       const statusTxt = { booked: "Booked", checked_in: "Session started", completed: "Completed", cancelled: "Cancelled" }[b.status] || b.status;
       const statusCls = { booked: "b-info", checked_in: "b-ok", completed: "b-ok", cancelled: "b-danger" }[b.status] || "b-info";
       const stTd = document.createElement("td"); stTd.appendChild(badge(statusTxt, statusCls));
@@ -1470,6 +1646,7 @@
       const act = document.createElement("td");
       if (b._open && (b.balance > 0 || b.live)) act.appendChild(btn("Record Payment", () => openPayment(b), "danger", "need-entry"));
       act.appendChild(btn("Details", () => openBillDetail(b)));
+      if (auth && auth.role === "owner") act.appendChild(btn("History", () => openActivity(b.id), "secondary"));
       act.appendChild(btn("Receipt", () => openReceipt(b.id, "reprint")));
       tr.append(cell("#" + b.bill_number), cell(b.customer || "Walk-in"), cell(DATE_IST(b.created_at)), status,
         cell(INR(b.total), "num"), cell(INR(b.paid), "num"), cell(INR(b.balance), "num"), act);
@@ -1557,7 +1734,7 @@
   async function openReceipt(billId, mode) {
     mode = mode || "reprint";
     try {
-      const bills = await api("bills?select=id,bill_number,status,payment_status,created_at,total_amount,discount_amount,carried_paid,customers(phone),sessions(customer_name,started_at,hourly_rate_snapshot,minimum_charge_minutes,status)&id=eq." + billId);
+      const bills = await api("bills?select=id,bill_number,status,payment_status,created_at,total_amount,discount_amount,carried_paid,customers(phone,full_name),sessions(customer_name,customer_phone,started_at,hourly_rate_snapshot,minimum_charge_minutes,status)&id=eq." + billId);
       const b = bills[0];
       const items = await api("bill_items?select=description,quantity,unit_price,line_total,item_type&bill_id=eq." + billId + "&order=created_at.asc") || [];
       const pays = await api("payments?select=amount,payment_method,paid_at&bill_id=eq." + billId + "&order=paid_at.asc") || [];
@@ -1591,22 +1768,43 @@
         "<div class='rc-balance'><span>Balance due</span><span>" + INR(balance) + "</span></div></div>" +
         (payHtml ? "<div class='rc-sub'>Payments</div><table class='rc-table'><thead><tr><th>Date and time</th><th>Method</th><th class='r'>Amount</th></tr></thead><tbody>" + payHtml + "</tbody></table>" : "") +
         "<div class='rc-foot'>Thank you for visiting The Club Vorza</div>";
+      const lines = items.map(i => "- " + i.description + " x" + Number(i.quantity) + "  " + INR(i.line_total)).join("\n");
       receiptCtx = {
-        phone: b.customers ? b.customers.phone : "",
-        text: "THE CLUB VORZA\nBill #" + b.bill_number + "\n" + DATETIME_IST(b.created_at) + "\nCustomer: " + ((s && s.customer_name) || "Walk-in") +
-              "\nTotal: " + INR(total) + "\nPaid: " + INR(paid) + "\nBalance due: " + INR(balance) + "\nThank you for visiting The Club Vorza"
+        phone: (b.customers && b.customers.phone) || (s && s.customer_phone) || "",
+        text: "*THE CLUB VORZA*\nPuthanathani, Malappuram\n\n" +
+              (mode === "after" ? "*PAYMENT RECEIPT*" : mode === "before" ? "*BILL*" : "*RECEIPT (COPY)*") +
+              "\nBill #" + b.bill_number + "\n" + DATETIME_IST(b.created_at) +
+              "\nCustomer: " + ((s && s.customer_name) || "Walk-in") +
+              (lines ? "\n\n" + lines : "") +
+              "\n\nTotal: " + INR(total) + "\nPaid: " + INR(paid) + "\nBalance due: " + INR(balance) +
+              "\n\nThank you for visiting The Club Vorza"
       };
       $("receiptModal").classList.remove("hidden");
+      // After a payment, WhatsApp opens on its own when a mobile number is saved
+      if (mode === "after" && autoWhatsApp && receiptCtx.phone) {
+        setTimeout(() => { if (receiptCtx) sendWhatsApp(receiptCtx.phone, receiptCtx.text, true); }, 400);
+      }
     } catch (e) { setMsg($("billMsg"), "Could not open receipt: " + e.message); }
   }
-  $("rcClose").addEventListener("click", () => $("receiptModal").classList.add("hidden"));
+  $("rcAuto").checked = autoWhatsApp;
+  $("rcAuto").addEventListener("change", () => {
+    autoWhatsApp = $("rcAuto").checked;
+    localStorage.setItem("vorza_auto_whatsapp", autoWhatsApp ? "on" : "off");
+  });
+  $("rcClose").addEventListener("click", () => { $("receiptModal").classList.add("hidden"); setMsg($("rcHint"), ""); });
   $("rcPrint").addEventListener("click", () => window.print());
 
   // ---------- STORE & INVENTORY ----------
   async function loadStore() {
     setMsg($("stMsg"), "");
-    try { productsCache = await api("products?select=id,name,category,sku,supplier,purchase_price,selling_price,stock_quantity,low_stock_threshold,is_active&order=name") || []; }
-    catch (e) { return setMsg($("stMsg"), "Could not load products: " + e.message); }
+    try {
+      productsCache = await api("products?select=id,name,category,sku,supplier,purchase_price,avg_cost,selling_price,stock_quantity,low_stock_threshold,is_active&order=name") || [];
+      const mv = await api("stock_movements?select=product_id,movement_type,quantity&limit=20000") || [];
+      productsCache.forEach(p => {
+        p._bought = mv.filter(m => m.product_id === p.id && m.movement_type === "purchase").reduce((t, m) => t + Number(m.quantity), 0);
+        p._sold = mv.filter(m => m.product_id === p.id && m.movement_type === "sale").reduce((t, m) => t + Number(m.quantity), 0);
+      });
+    } catch (e) { return setMsg($("stMsg"), "Could not load stock: " + e.message); }
     renderStore();
   }
   function stockStatus(p) {
@@ -1618,14 +1816,14 @@
     const q = $("stSearch").value.trim().toLowerCase(), cat = $("stCat").value, showInactive = $("stShowInactive").checked;
     const rows = productsCache.filter(p => (showInactive || p.is_active) && (!cat || p.category === cat) && (!q || p.name.toLowerCase().includes(q) || (p.supplier || "").toLowerCase().includes(q)));
     const active = productsCache.filter(p => p.is_active);
-    const value = active.reduce((t, p) => t + Number(p.stock_quantity) * Number(p.purchase_price), 0);
+    const value = active.reduce((t, p) => t + Number(p.stock_quantity) * Number(p.avg_cost), 0);
     const low = active.filter(p => Number(p.stock_quantity) <= Number(p.low_stock_threshold)).length;
     $("stTiles").innerHTML =
       "<div class='card hov tile' data-detail='productsAll'><div class='lbl'>Active Products</div><div class='val'>" + active.length + "</div><div class='sub'>Tap for details</div></div>" +
       "<div class='card hov tile' data-detail='stockValue'><div class='lbl'>Stock Value (at cost)</div><div class='val'>" + INR(value) + "</div><div class='sub'>Tap for details</div></div>" +
       "<div class='card hov tile' data-detail='productLow'><div class='lbl'>Low or Out of Stock</div><div class='val'>" + low + "</div><div class='sub'>Tap for details</div></div>";
     const tbody = $("stRows");
-    if (!rows.length) return emptyRow(tbody, 7, "No products match your search.");
+    if (!rows.length) return emptyRow(tbody, 11, "No items match your search.");
     tbody.innerHTML = "";
     rows.forEach(p => {
       const [label, cls] = p.is_active ? stockStatus(p) : ["Inactive", "b-info"];
@@ -1633,8 +1831,12 @@
       const act = document.createElement("td");
       act.appendChild(btn("Edit", () => openProductDialog(p), "secondary", "need-owner"));
       act.appendChild(btn("Update Stock", () => openStockDialog(p), "secondary", "need-owner"));
+      act.appendChild(btn("History", () => openItemHistory(p), "secondary"));
       const st = document.createElement("td"); st.appendChild(badge(label, cls));
-      tr.append(cell(p.name + (p.sku ? " (" + p.sku + ")" : "")), cell(p.category), cell(INR(p.purchase_price), "num"), cell(INR(p.selling_price), "num"), cell(String(Number(p.stock_quantity)), "num"), st, act);
+      const qty = Number(p.stock_quantity), avg = Number(p.avg_cost);
+      tr.append(cell(p.name + (p.sku ? " (" + p.sku + ")" : "")), cell(p.category), cell(INR(avg), "num"), cell(INR(p.selling_price), "num"),
+        cell(String(p._bought || 0), "num"), cell(String(p._sold || 0), "num"), cell(String(qty), "num"),
+        cell(INR(qty * avg), "num"), cell(INR(Number(p.selling_price) - avg), "num"), st, act);
       tbody.appendChild(tr);
     });
   }
@@ -1670,7 +1872,7 @@
         await api("products?id=eq." + editingProductId, { method: "PATCH", headers: { "Prefer": "return=minimal" }, body: JSON.stringify(body) });
       } else {
         const created = await api("products", { method: "POST", headers: { "Prefer": "return=representation" }, body: JSON.stringify({ ...body, stock_quantity: 0 }) });
-        if (opening > 0) await rpc("store_add_stock", { p_product_id: created[0].id, p_quantity: opening, p_unit_cost: purchase, p_supplier: body.supplier, p_reference: "Opening stock" });
+        if (opening > 0) await rpc("store_add_stock", { p_product_id: created[0].id, p_quantity: opening, p_unit_cost: purchase, p_supplier: body.supplier, p_method: "cash", p_reference: "Opening stock" });
       }
       $("productModal").classList.add("hidden"); editingProductId = null;
       setMsg($("stMsg"), "Product saved successfully.", true);
@@ -1720,7 +1922,7 @@
     if (type === "add" && (isNaN(cost) || cost < 0)) return setMsg($("smMsg"), "Please enter a valid purchase price.");
     $("smSave").disabled = true;
     try {
-      if (type === "add") await rpc("store_add_stock", { p_product_id: stockProduct.id, p_quantity: q, p_unit_cost: cost, p_supplier: $("smSupplier").value.trim() || null, p_reference: $("smRef").value.trim() || null });
+      if (type === "add") await rpc("store_add_stock", { p_product_id: stockProduct.id, p_quantity: q, p_unit_cost: cost, p_supplier: $("smSupplier").value.trim() || null, p_method: $("smMethod").value, p_reference: $("smRef").value.trim() || null });
       else await rpc("store_remove_stock", { p_product_id: stockProduct.id, p_quantity: q, p_reference: $("smRef").value.trim() || null });
       $("stockModal").classList.add("hidden"); stockProduct = null;
       setMsg($("stMsg"), "Stock updated successfully.", true);
@@ -1823,29 +2025,549 @@
     finally { $("imvSave").disabled = false; }
   }));
 
+  // Purchase and sale history for one item
+  async function openItemHistory(p) {
+    let rows = [];
+    try { rows = await api("stock_movements?select=movement_type,quantity,unit_cost,unit_price,total_value,cost_amount,supplier,reference,payment_method,purchase_date,created_at&product_id=eq." + p.id + "&order=created_at.desc&limit=500") || []; }
+    catch (e) { return showNotice("History", "Could not load the history: " + friendly(e.message), false); }
+    const label = { purchase: "Purchase", sale: "Sale", adjust_remove: "Removed" };
+    const bought = rows.filter(r => r.movement_type === "purchase");
+    openDetail("History · " + p.name,
+      "<div class='kv'><span>In stock</span><span>" + Number(p.stock_quantity) + "</span></div>" +
+      "<div class='kv'><span>Average cost</span><span>" + INR(p.avg_cost) + "</span></div>" +
+      "<div class='kv'><span>Total purchased value</span><span>" + INR(bought.reduce((t, r) => t + Number(r.cost_amount || 0), 0)) + "</span></div>" +
+      tableHtml("<th>Date</th><th>Type</th><th class='num'>Qty</th><th class='num'>Unit Cost</th><th class='num'>Value</th><th>Supplier</th><th>Paid By</th>",
+        rows.map(r => "<tr><td>" + DATE_IST(r.purchase_date ? r.purchase_date + "T00:00:00+05:30" : r.created_at) + "</td><td>" +
+          (label[r.movement_type] || r.movement_type) + "</td><td class='num'>" + Number(r.quantity) + "</td><td class='num'>" +
+          INR(r.unit_cost || 0) + "</td><td class='num'>" + INR(r.cost_amount || r.total_value || 0) + "</td><td>" +
+          esc(r.supplier || "-") + "</td><td>" + (r.payment_method === "bank" ? "UPI/BANK" : r.payment_method ? "Cash" : "-") + "</td></tr>")));
+  }
+
+  // ---------- INVENTORY: PURCHASES ----------
+  async function loadPurchases() {
+    setMsg($("puMsg"), "");
+    if (!productsCache.length) await loadStore();
+    let rows = [];
+    try { rows = await api("stock_movements?select=id,product_id,quantity,unit_cost,total_value,supplier,reference,payment_method,purchase_date,created_at&movement_type=eq.purchase&order=created_at.desc&limit=500") || []; }
+    catch (e) { return setMsg($("puMsg"), "Could not load purchases: " + e.message); }
+    const tbody = $("puRows");
+    if (!rows.length) return emptyRow(tbody, 8, "No purchases recorded yet.");
+    tbody.innerHTML = "";
+    rows.forEach(m => {
+      const prod = productsCache.find(p => p.id === m.product_id);
+      const tr = document.createElement("tr");
+      tr.append(cell(m.purchase_date ? DATE_IST(m.purchase_date + "T00:00:00+05:30") : DATE_IST(m.created_at)),
+        cell(prod ? prod.name : "-"), cell(m.supplier || "-"), cell(String(Number(m.quantity)), "num"),
+        cell(INR(m.unit_cost), "num"), cell(INR(m.total_value), "num"),
+        cell(m.payment_method === "bank" ? "UPI/BANK" : m.payment_method ? "Cash" : "-"), cell(m.reference || "-"));
+      tbody.appendChild(tr);
+    });
+  }
+  function puRecalc() {
+    const q = parseFloat($("puQty").value), c = parseFloat($("puCost").value);
+    $("puTotal").textContent = INR((isNaN(q) ? 0 : q) * (isNaN(c) ? 0 : c));
+  }
+  ["puQty", "puCost"].forEach(id => $(id).addEventListener("input", puRecalc));
+  $("puAddBtn").addEventListener("click", async () => {
+    if (!productsCache.length) await loadStore();
+    const sel = $("puProduct");
+    sel.innerHTML = productsCache.filter(p => p.is_active).map(p => "<option value='" + p.id + "'>" + esc(p.name) + "</option>").join("");
+    $("puDate").value = istDate(); $("puQty").value = ""; $("puCost").value = ""; $("puSell").value = "";
+    $("puSupplier").value = ""; $("puMethod").value = "cash"; $("puRef").value = "";
+    puRecalc(); setMsg($("puDlgMsg"), ""); $("puModal").classList.remove("hidden");
+  });
+  $("puCancel").addEventListener("click", () => $("puModal").classList.add("hidden"));
+  $("puSave").addEventListener("click", guard("purchase", async () => {
+    const pid = $("puProduct").value, qty = parseFloat($("puQty").value), cost = parseFloat($("puCost").value);
+    const sell = parseFloat($("puSell").value || "0");
+    if (!pid) return setMsg($("puDlgMsg"), "Please choose the item.");
+    if (isNaN(qty) || qty <= 0) return setMsg($("puDlgMsg"), "Please enter a quantity greater than zero.");
+    if (isNaN(cost) || cost < 0) return setMsg($("puDlgMsg"), "Please enter the unit purchase price.");
+    if (!$("puDate").value) return setMsg($("puDlgMsg"), "Please choose the purchase date.");
+    $("puSave").disabled = true;
+    try {
+      await rpc("record_purchase", { p_product_id: pid, p_quantity: qty, p_unit_cost: cost, p_selling_price: isNaN(sell) ? 0 : sell,
+        p_supplier: $("puSupplier").value.trim() || null, p_method: $("puMethod").value, p_date: $("puDate").value,
+        p_reference: $("puRef").value.trim() || null });
+      $("puModal").classList.add("hidden");
+      setMsg($("puMsg"), "Purchase saved. Stock and average cost are updated.", true);
+      await loadStore(); loadPurchases();
+    } catch (e) { setMsg($("puDlgMsg"), friendly(e.message)); }
+    finally { $("puSave").disabled = false; }
+  }));
+
+  // ---------- ACTIVITY LOG (owner only) ----------
+  const ACT_LABEL = { INSERT: "Created", UPDATE: "Changed", DELETE: "Removed" };
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-activity]")) openActivity();
+    const rec = e.target.closest("[data-receive]");
+    if (rec) {
+      $("detailModal").classList.add("hidden");
+      openPayment({ id: rec.dataset.receive, bill_number: rec.dataset.num, balance: Number(rec.dataset.bal), live: false, started_at: null });
+    }
+  });
+  function openActivity(recordId) {
+    $("actFrom").value = recordId ? "2020-01-01" : addDays(istDate(), -30);
+    $("actTo").value = istDate();
+    $("actSearch").value = recordId || "";
+    $("actModal").classList.remove("hidden"); loadActivity();
+  }
+  $("actClose").addEventListener("click", () => $("actModal").classList.add("hidden"));
+  $("actLoad").addEventListener("click", () => loadActivity());
+  async function loadActivity() {
+    setMsg($("actMsg"), "Loading...", true);
+    const from = $("actFrom").value || addDays(istDate(), -30), to = $("actTo").value || istDate();
+    const q = $("actSearch").value.trim().toLowerCase();
+    let rows = [], people = [];
+    try {
+      rows = await api("audit_logs?select=id,actor_user_id,action,table_name,record_id,details,created_at&created_at=gte." +
+        encodeURIComponent(istStartIso(from)) + "&created_at=lt." + encodeURIComponent(istStartIso(addDays(to, 1))) +
+        "&order=created_at.desc&limit=500") || [];
+      people = await api("staff_profiles?select=user_id,full_name") || [];
+    } catch (e) { return setMsg($("actMsg"), "Could not load activity: " + friendly(e.message)); }
+    const nameOf = id => { const p = people.find(x => x.user_id === id); return p ? p.full_name : "System"; };
+    const filtered = q ? rows.filter(r => ((r.table_name || "") + " " + (r.record_id || "") + " " + (ACT_LABEL[r.action] || r.action) + " " +
+      JSON.stringify(r.details || {})).toLowerCase().includes(q)) : rows;
+    const tbody = $("actRows");
+    setMsg($("actMsg"), filtered.length + " records.", true);
+    if (!filtered.length) return emptyRow(tbody, 5, "No activity in this period.");
+    tbody.innerHTML = "";
+    filtered.forEach(r => {
+      const tr = document.createElement("tr");
+      // Only the fields that actually changed are shown
+      let change = "-";
+      const o = r.details && r.details.old, n = r.details && r.details.new;
+      if (r.action === "UPDATE" && o && n) {
+        const diffs = Object.keys(n).filter(k => JSON.stringify(o[k]) !== JSON.stringify(n[k]) && !["updated_at"].includes(k))
+          .map(k => k.replace(/_/g, " ") + ": " + (o[k] === null ? "-" : o[k]) + " to " + (n[k] === null ? "-" : n[k]));
+        change = diffs.length ? diffs.join("; ") : "No field change";
+      } else if (r.action === "INSERT" && n) {
+        change = [n.name, n.description, n.customer_name, n.supplier_name, n.partner_name, n.bill_number, n.amount]
+          .filter(Boolean).slice(0, 3).join(" · ") || "New record";
+      }
+      tr.append(cell(DATE_IST(r.created_at) + " " + TIME_IST(r.created_at)), cell(nameOf(r.actor_user_id)),
+        cell(ACT_LABEL[r.action] || r.action), cell(r.table_name.replace(/_/g, " ")), cell(change.length > 160 ? change.slice(0, 160) + "..." : change));
+      tbody.appendChild(tr);
+    });
+  }
+
+  // ---------- FINANCIAL STATEMENTS ----------
+  const N = x => Number(x || 0);
+  function stPeriod() {
+    const to = $("finTo").value || istDate(), from = $("finFrom").value || (to.slice(0, 4) + "-01-01");
+    $("finTo").value = to; $("finFrom").value = from;
+    return { from, to };
+  }
+  $("finPreset").addEventListener("change", () => {
+    const v = $("finPreset").value, today = istDate();
+    if (v === "today") { $("finFrom").value = today; $("finTo").value = today; }
+    else if (v === "month") { $("finFrom").value = today.slice(0, 8) + "01"; $("finTo").value = today; }
+    else if (v === "year") { $("finFrom").value = today.slice(0, 4) + "-01-01"; $("finTo").value = today; }
+    else if (v === "all") { $("finFrom").value = "2020-01-01"; $("finTo").value = today; }
+    if (v) $("finRefresh").click();
+  });
+  $("finRefresh").addEventListener("click", () => {
+    const b = document.querySelector('[data-sg="acc"].active'); const k = b ? b.dataset.k : "tb";
+    if (["tb", "pl", "cf", "bs"].includes(k)) loadStatements(k); else setSeg("acc", "tb");
+  });
+  async function loadStatements(k) {
+    const { from, to } = stPeriod();
+    setMsg($("finMsg"), "");
+    let d;
+    try { d = await rpc("fin_statements", { p_from: from, p_to: to }); }
+    catch (e) { return setMsg($("finMsg"), "Could not load statements: " + friendly(e.message)); }
+    const c = d.closing, m = d.movement, o = d.opening;
+    const line = (label, amount) => "<tr><td>" + label + "</td><td class='num'>" + INR(amount) + "</td></tr>";
+    const total = (label, amount) => "<tr><td><strong>" + label + "</strong></td><td class='num'><strong>" + INR(amount) + "</strong></td></tr>";
+    if (k === "tb") {
+      const rows = [];
+      const place = (name, v, debitNature) => rows.push({ name, v: N(v), debitNature });
+      place("Cash", c.cash, true); place("UPI/Bank", c.upi, true); place("Receivables (unpaid bills)", c.receivable, true);
+      place("Fixed assets at cost", c.fixed_cost, true); place("Inventory (stock)", c.inventory, true);
+      place("Deposits (refundable)", c.deposits, true); place("Prepaid expenses", c.prepaid, true);
+      place("Cost of goods sold", c.cogs, true); place("Stock loss or free issue", c.stock_loss, true);
+      place("Working expenses", c.expenses, true); place("Credit purchases (expense)", c.credit_expense, true);
+      place("Depreciation expense", c.depreciation, true); place("Discounts given", c.discounts, true);
+      place("Accumulated depreciation", c.accum_dep, false); place("Customer advances (money not yet applied)", c.advances, false);
+      place("Central credit (owed to suppliers)", c.credit_liab, false); place("Partner capital", c.capital, false);
+      place("Revenue: gaming sessions", c.rev_gaming, false); place("Revenue: store sales", c.rev_store, false);
+      let dr = 0, cr = 0, html = "";
+      rows.forEach(r => {
+        const onDebit = r.debitNature ? r.v >= 0 : r.v < 0, amt = Math.abs(r.v);
+        if (onDebit) dr += amt; else cr += amt;
+        html += "<tr><td>" + r.name + "</td><td class='num'>" + (onDebit ? INR(amt) : "") + "</td><td class='num'>" + (onDebit ? "" : INR(amt)) + "</td></tr>";
+      });
+      html += "<tr><td><strong>Total</strong></td><td class='num'><strong>" + INR(dr) + "</strong></td><td class='num'><strong>" + INR(cr) + "</strong></td></tr>";
+      $("finTbRows").innerHTML = html;
+      const ok = Math.abs(dr - cr) < 0.01;
+      $("tbCheck").className = "msg " + (ok ? "ok" : "err");
+      $("tbCheck").textContent = ok ? "Debit and credit totals agree." : "Debit and credit differ by " + INR(dr - cr) + ".";
+    } else if (k === "pl") {
+      const net = N(m.revenue) - N(m.cogs) - N(m.stock_loss) - N(m.expenses) - N(m.credit_expense) - N(m.depreciation);
+      $("finPlRows").innerHTML =
+        "<tr><td colspan='2' class='muted'>Period " + from + " to " + to + "</td></tr>" +
+        line("Revenue: gaming sessions", m.rev_gaming) + line("Revenue: store sales", m.rev_store) + line("Less: discounts", -N(m.discounts)) +
+        total("Net revenue", m.revenue) + line("Cost of goods sold", -N(m.cogs)) + line("Stock loss or free issue", -N(m.stock_loss)) +
+        total("Gross profit", N(m.revenue) - N(m.cogs) - N(m.stock_loss)) +
+        line("Working expenses (share for this period)", -N(m.expenses)) + line("Credit purchases (expense)", -N(m.credit_expense)) + line("Depreciation", -N(m.depreciation)) +
+        total(net >= 0 ? "Net profit" : "Net loss", net);
+    } else if (k === "cf") {
+      const opening = N(o.cash) + N(o.upi);
+      const operating = N(m.receipts_cash) + N(m.receipts_upi) - N(m.exp_cash) - N(m.exp_upi) - N(m.buy_cash) - N(m.buy_upi);
+      const investing = -N(m.asset_cash) - N(m.asset_upi) - N(m.dep_cash) - N(m.dep_upi) + N(m.dep_back_cash) + N(m.dep_back_upi);
+      const financing = N(m.cap_cash) + N(m.cap_upi) - N(m.rep_cash) - N(m.rep_upi);
+      const net = operating + investing + financing;
+      const closing = opening + net, actual = N(c.cash) + N(c.upi);
+      $("finCfRows").innerHTML =
+        line("Opening cash and UPI/Bank", opening) +
+        "<tr><td colspan='2'><strong>Operating activities</strong></td></tr>" +
+        line("Receipts from customers: cash", m.receipts_cash) + line("Receipts from customers: UPI/Bank", m.receipts_upi) +
+        line("Working expenses paid: cash", -N(m.exp_cash)) + line("Working expenses paid: UPI/Bank", -N(m.exp_upi)) +
+        line("Stock purchases: cash", -N(m.buy_cash)) + line("Stock purchases: UPI/Bank", -N(m.buy_upi)) + total("Net cash from operations", operating) +
+        "<tr><td colspan='2'><strong>Investing activities</strong></td></tr>" +
+        line("Asset purchases: cash", -N(m.asset_cash)) + line("Asset purchases: UPI/Bank", -N(m.asset_upi)) +
+        line("Deposits paid", -(N(m.dep_cash) + N(m.dep_upi))) + line("Deposits refunded", N(m.dep_back_cash) + N(m.dep_back_upi)) +
+        total("Net cash from investing", investing) +
+        "<tr><td colspan='2'><strong>Financing activities</strong></td></tr>" +
+        line("Capital introduced or withdrawn: cash", m.cap_cash) + line("Capital introduced or withdrawn: UPI/Bank", m.cap_upi) +
+        line("Credit repayments: cash", -N(m.rep_cash)) + line("Credit repayments: UPI/Bank", -N(m.rep_upi)) + total("Net cash from financing", financing) +
+        total("Net change in cash", net) + total("Closing cash and UPI/Bank", closing) +
+        line("Closing cash (physical)", c.cash) + line("Closing UPI/Bank", c.upi);
+      const ok = Math.abs(closing - actual) < 0.01;
+      $("cfCheck").className = "msg " + (ok ? "ok" : "err");
+      $("cfCheck").textContent = ok ? "Closing balance agrees with the balance sheet." : "Cash flow differs from the balance sheet by " + INR(closing - actual) + ".";
+    } else if (k === "bs") {
+      const cur = N(c.cash) + N(c.upi) + N(c.receivable) + N(c.inventory) + N(c.deposits) + N(c.prepaid);
+      const netFixed = N(c.fixed_cost) - N(c.accum_dep);
+      const assets = cur + netFixed;
+      const liab = N(c.advances) + N(c.credit_liab);
+      const equity = N(c.capital) + N(c.retained);
+      $("finBsRows").innerHTML =
+        "<tr><td colspan='2'><strong>Assets</strong></td></tr>" +
+        line("Cash (physical)", c.cash) + line("UPI/Bank", c.upi) + line("Receivables (unpaid bills)", c.receivable) + line("Inventory (stock)", c.inventory) +
+        line("Deposits (refundable)", c.deposits) + line("Prepaid expenses", c.prepaid) +
+        total("Current assets", cur) +
+        line("Fixed assets at cost", c.fixed_cost) + line("Less: accumulated depreciation", -N(c.accum_dep)) + total("Net fixed assets", netFixed) +
+        total("Total assets", assets) +
+        "<tr><td colspan='2'><strong>Liabilities</strong></td></tr>" +
+        line("Customer advances (money not yet applied)", c.advances) + line("Central credit (owed to suppliers)", c.credit_liab) + total("Total liabilities", liab) +
+        "<tr><td colspan='2'><strong>Equity</strong></td></tr>" +
+        line("Partner capital", c.capital) + line("Retained earnings (profit or loss to date)", c.retained) + total("Total equity", equity) +
+        total("Total liabilities and equity", liab + equity);
+      const diff = assets - (liab + equity), ok = Math.abs(diff) < 0.01;
+      $("bsCheck").className = "msg " + (ok ? "ok" : "err");
+      $("bsCheck").textContent = ok ? "Total assets equal total liabilities and equity." : "The balance sheet is out by " + INR(diff) + ".";
+    }
+  }
+
+  // Transaction-by-transaction list behind the Trial Balance
+  $("tbDetailBtn").addEventListener("click", guard("ledger", async () => {
+    const { from, to } = stPeriod();
+    setMsg($("tbLedgerMsg"), "Loading...", true);
+    let rows = [];
+    try { rows = await rpc("fin_ledger", { p_from: from, p_to: to }) || []; }
+    catch (e) { return setMsg($("tbLedgerMsg"), "Could not load transactions: " + friendly(e.message)); }
+    const tbody = $("tbLedgerRows");
+    if (!rows.length) { tbody.innerHTML = ""; emptyRow(tbody, 6, "No transactions in this period."); return setMsg($("tbLedgerMsg"), ""); }
+    let run = 0; tbody.innerHTML = "";
+    rows.forEach(r => {
+      run += N(r.debit) - N(r.credit);
+      const tr = document.createElement("tr");
+      tr.append(cell(DATE_IST(r.entry_date + "T00:00:00+05:30")), cell(r.description), cell(r.account),
+        cell(N(r.debit) ? INR(r.debit) : "", "num"), cell(N(r.credit) ? INR(r.credit) : "", "num"), cell(INR(run), "num"));
+      tbody.appendChild(tr);
+    });
+    setMsg($("tbLedgerMsg"), rows.length + " transactions. The running total returns to zero when debits and credits match.", true);
+  }));
+
+  async function loadDashFinance() {
+    const box = $("dFin"); if (!box) return;
+    try {
+      const c = await rpc("fin_position", { p_date: istDate() });
+      const cashBal = N(c.cash), upiBal = N(c.upi);
+      const tile = (l, v) => "<div class='card tile' style='min-height:92px;'><div class='lbl'>" + l + "</div><div class='val'>" + INR(v) + "</div></div>";
+      box.innerHTML = "<h2>Financial Summary</h2><div class='tiles' style='margin-bottom:0;'>" +
+        tile("Cash Balance", cashBal) +
+        tile("UPI/Bank Balance", upiBal) +
+        tile("Total Cash Balance", cashBal + upiBal) +
+        tile("Total Capital Introduced", N(c.capital)) +
+        tile("Total Working Expenses", N(c.expenses)) + "</div>" +
+        "<div class='hint'>Cash and bank are after asset purchases, stock purchases, deposits and repayments.</div>";
+    } catch (e) { box.innerHTML = "<div class='muted'>Financial summary unavailable: " + esc(e.message) + "</div>"; }
+  }
+
+  // ---------- DEPOSITS (refundable assets) ----------
+  let depCache = [], depEditId = null, depRefunding = null;
+  async function loadDeposits() {
+    setMsg($("depMsg"), "");
+    try { depCache = await api("deposits?select=id,name,paid_to,amount,paid_on,payment_method,status,refunded_on,refund_method,description&order=paid_on.desc") || []; }
+    catch (e) { return setMsg($("depMsg"), "Could not load deposits: " + e.message); }
+    const tbody = $("depRows");
+    if (!depCache.length) return emptyRow(tbody, 7, "No deposits recorded yet.");
+    tbody.innerHTML = "";
+    depCache.forEach(d => {
+      const tr = document.createElement("tr");
+      const act = document.createElement("td");
+      act.appendChild(btn("Edit", () => openDeposit(d), "secondary", "need-owner"));
+      if (d.status === "held") act.appendChild(btn("Refund Received", () => openDepRefund(d), "danger", "need-owner"));
+      tr.append(cell(DATE_IST(d.paid_on + "T00:00:00+05:30")), cell(d.name), cell(d.paid_to || "-"),
+        cell(d.payment_method === "bank" ? "UPI/BANK" : "Cash"), cell(INR(d.amount), "num"),
+        cellHtml(d.status === "held" ? badge("Held", "b-info").outerHTML : badge("Refunded", "b-ok").outerHTML), act);
+      tbody.appendChild(tr);
+    });
+  }
+  function openDeposit(d) {
+    depEditId = d ? d.id : null;
+    $("depTitle").textContent = d ? "Edit Deposit" : "Deposit";
+    $("depName").value = d ? d.name : ""; $("depTo").value = d ? (d.paid_to || "") : "";
+    $("depAmount").value = d ? Number(d.amount) : ""; $("depMethod").value = d ? d.payment_method : "cash";
+    $("depDate").value = d ? d.paid_on : istDate(); $("depDesc").value = d ? (d.description || "") : "";
+    setMsg($("depDlgMsg"), ""); $("depModal").classList.remove("hidden");
+  }
+  $("depAddBtn").addEventListener("click", () => openDeposit(null));
+  $("depCancel").addEventListener("click", () => { $("depModal").classList.add("hidden"); depEditId = null; });
+  $("depSave").addEventListener("click", guard("depsave", async () => {
+    const name = $("depName").value.trim(), amount = parseFloat($("depAmount").value);
+    if (!name) return setMsg($("depDlgMsg"), "Please enter the deposit name.");
+    if (isNaN(amount) || amount <= 0) return setMsg($("depDlgMsg"), "Please enter an amount greater than zero.");
+    if (!$("depDate").value) return setMsg($("depDlgMsg"), "Please choose the date paid.");
+    $("depSave").disabled = true;
+    try {
+      const body = { name: name.toUpperCase(), paid_to: $("depTo").value.trim() || null, amount,
+        payment_method: $("depMethod").value, paid_on: $("depDate").value, description: $("depDesc").value.trim() || null };
+      if (depEditId) await api("deposits?id=eq." + depEditId, { method: "PATCH", headers: { "Prefer": "return=minimal" }, body: JSON.stringify(body) });
+      else await api("deposits", { method: "POST", headers: { "Prefer": "return=minimal" }, body: JSON.stringify(body) });
+      depEditId = null; $("depModal").classList.add("hidden");
+      setMsg($("depMsg"), "Deposit saved.", true);
+      loadDeposits();
+    } catch (e) { setMsg($("depDlgMsg"), friendly(e.message)); }
+    finally { $("depSave").disabled = false; }
+  }));
+  function openDepRefund(d) {
+    depRefunding = d;
+    $("depRefundName").textContent = d.name; $("depRefundAmount").textContent = INR(d.amount);
+    $("depRefundMethod").value = d.payment_method; $("depRefundDate").value = istDate();
+    setMsg($("depRefundMsg"), ""); $("depRefundModal").classList.remove("hidden");
+  }
+  $("depRefundCancel").addEventListener("click", () => { $("depRefundModal").classList.add("hidden"); depRefunding = null; });
+  $("depRefundSave").addEventListener("click", guard("deprefund", async () => {
+    if (!depRefunding) return;
+    if (!$("depRefundDate").value) return setMsg($("depRefundMsg"), "Please choose the date received.");
+    $("depRefundSave").disabled = true;
+    try {
+      await api("deposits?id=eq." + depRefunding.id, { method: "PATCH", headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ status: "refunded", refunded_on: $("depRefundDate").value, refund_method: $("depRefundMethod").value }) });
+      $("depRefundModal").classList.add("hidden"); depRefunding = null;
+      setMsg($("depMsg"), "Refund recorded. The money is back in your balances.", true);
+      loadDeposits();
+    } catch (e) { setMsg($("depRefundMsg"), friendly(e.message)); }
+    finally { $("depRefundSave").disabled = false; }
+  }));
+
+  // ---------- FINANCIAL: LIABILITIES (Capital, Central Credit) ----------
+  let capCache = [], credCache = [], repayCredit = null;
+  async function loadLiabilities() { await Promise.all([loadCapital(), loadCredits()]); }
+  async function loadCapital() {
+    setMsg($("capMsg"), "");
+    try { capCache = await api("capital_entries?select=id,partner_name,entry_type,amount,payment_method,entry_date,description&order=entry_date.desc,created_at.desc&limit=1000") || []; }
+    catch (e) { return setMsg($("capMsg"), "Could not load capital: " + e.message); }
+    const sum = t => capCache.filter(x => x.entry_type === t).reduce((a, x) => a + Number(x.amount), 0);
+    const contrib = sum("contribution"), withd = sum("withdrawal");
+    $("capTiles").innerHTML =
+      "<div class='card tile'><div class='lbl'>Total Investment</div><div class='val'>" + INR(contrib) + "</div><div class='sub'>All partners together</div></div>" +
+      "<div class='card tile'><div class='lbl'>Withdrawals</div><div class='val'>" + INR(withd) + "</div><div class='sub'>Money taken out</div></div>" +
+      "<div class='card tile'><div class='lbl'>Net Capital</div><div class='val'>" + INR(contrib - withd) + "</div><div class='sub'>Investment minus withdrawals</div></div>";
+    // One row per partner, with their totals
+    const names = [...new Set(capCache.map(x => x.partner_name))].sort();
+    const tbody = $("capRows");
+    if (!names.length) return emptyRow(tbody, 6, "No partner investments recorded yet.");
+    tbody.innerHTML = "";
+    names.forEach(nm => {
+      const mine = capCache.filter(x => x.partner_name === nm);
+      const inAmt = mine.filter(x => x.entry_type === "contribution").reduce((t, x) => t + Number(x.amount), 0);
+      const outAmt = mine.filter(x => x.entry_type === "withdrawal").reduce((t, x) => t + Number(x.amount), 0);
+      const tr = document.createElement("tr");
+      const act = document.createElement("td");
+      act.appendChild(btn("View Entries", () => openPartner(nm)));
+      tr.append(cell(nm), cell(String(mine.length), "num"), cell(INR(inAmt), "num"), cell(INR(outAmt), "num"), cell(INR(inAmt - outAmt), "num"), act);
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Every entry for one partner
+  function openPartner(nm) {
+    const mine = capCache.filter(x => x.partner_name === nm)
+      .sort((a, b) => new Date(b.entry_date) - new Date(a.entry_date));
+    const inAmt = mine.filter(x => x.entry_type === "contribution").reduce((t, x) => t + Number(x.amount), 0);
+    const outAmt = mine.filter(x => x.entry_type === "withdrawal").reduce((t, x) => t + Number(x.amount), 0);
+    $("partnerTitle").textContent = nm;
+    $("partnerTiles").innerHTML =
+      "<div class='card tile'><div class='lbl'>Invested</div><div class='val'>" + INR(inAmt) + "</div></div>" +
+      "<div class='card tile'><div class='lbl'>Withdrawn</div><div class='val'>" + INR(outAmt) + "</div></div>" +
+      "<div class='card tile'><div class='lbl'>Net Investment</div><div class='val'>" + INR(inAmt - outAmt) + "</div></div>";
+    const tbody = $("partnerRows");
+    tbody.innerHTML = "";
+    if (!mine.length) { emptyRow(tbody, 6, "No entries."); }
+    else mine.forEach(x => {
+      const tr = document.createElement("tr");
+      const act = document.createElement("td");
+      act.appendChild(btn("Edit", () => { $("partnerModal").classList.add("hidden"); openCapital(x); }, "secondary", "need-owner"));
+      tr.append(cell(DATE_IST(x.entry_date + "T00:00:00+05:30")),
+        cellHtml(badge(x.entry_type === "contribution" ? "Investment" : "Withdrawal", x.entry_type === "contribution" ? "b-ok" : "b-warn").outerHTML),
+        cell(x.payment_method === "bank" ? "UPI/BANK" : "Cash"), cell(x.description || "-"), cell(INR(x.amount), "num"), act);
+      tbody.appendChild(tr);
+    });
+    $("partnerModal").classList.remove("hidden");
+  }
+  $("partnerClose").addEventListener("click", () => $("partnerModal").classList.add("hidden"));
+
+  let capEditId = null;
+  function openCapital(x) {
+    capEditId = x ? x.id : null;
+    $("capTitle").textContent = x ? "Edit Capital Entry" : "Capital Entry";
+    $("capPartner").value = x ? x.partner_name : ""; $("capType").value = x ? x.entry_type : "contribution";
+    $("capAmount").value = x ? Number(x.amount) : ""; $("capMethod").value = x ? x.payment_method : "cash";
+    $("capDate").value = x ? x.entry_date : istDate(); $("capDesc").value = x ? (x.description || "") : "";
+    setMsg($("capDlgMsg"), ""); $("capModal").classList.remove("hidden");
+  }
+  $("capAddBtn").addEventListener("click", () => openCapital(null));
+  $("capCancel").addEventListener("click", () => $("capModal").classList.add("hidden"));
+  $("capSave").addEventListener("click", guard("capsave", async () => {
+    const name = $("capPartner").value.trim(), amount = parseFloat($("capAmount").value);
+    if (!name) return setMsg($("capDlgMsg"), "Please enter the partner name.");
+    if (isNaN(amount) || amount <= 0) return setMsg($("capDlgMsg"), "Please enter an amount greater than zero.");
+    if (!$("capDate").value) return setMsg($("capDlgMsg"), "Please choose the date.");
+    $("capSave").disabled = true;
+    try {
+      const payload = { partner_name: name.toUpperCase(), entry_type: $("capType").value, amount,
+        payment_method: $("capMethod").value, entry_date: $("capDate").value, description: $("capDesc").value.trim() || null };
+      if (capEditId) await api("capital_entries?id=eq." + capEditId, { method: "PATCH", headers: { "Prefer": "return=minimal" }, body: JSON.stringify(payload) });
+      else await api("capital_entries", { method: "POST", headers: { "Prefer": "return=minimal" }, body: JSON.stringify(payload) });
+      capEditId = null;
+      $("capModal").classList.add("hidden");
+      setMsg($("capMsg"), "Capital entry saved.", true);
+      loadCapital();
+    } catch (e) { setMsg($("capDlgMsg"), friendly(e.message)); }
+    finally { $("capSave").disabled = false; }
+  }));
+
+  async function loadCredits() {
+    setMsg($("credMsg"), "");
+    try {
+      const credits = await api("central_credits?select=id,supplier_name,amount,credit_date,description,payment_status&order=credit_date.desc,created_at.desc&limit=1000") || [];
+      const reps = await api("credit_repayments?select=credit_id,amount&limit=10000") || [];
+      credCache = credits.map(c => {
+        const paid = reps.filter(r => r.credit_id === c.id).reduce((t, r) => t + Number(r.amount), 0);
+        return { ...c, paid, outstanding: Math.max(0, Number(c.amount) - paid) };
+      });
+    } catch (e) { return setMsg($("credMsg"), "Could not load credits: " + e.message); }
+    renderCredits();
+  }
+  function renderCredits() {
+    const total = credCache.reduce((t, c) => t + Number(c.amount), 0);
+    const repaid = credCache.reduce((t, c) => t + c.paid, 0);
+    const outstanding = credCache.reduce((t, c) => t + c.outstanding, 0);
+    $("credTiles").innerHTML =
+      "<div class='card tile'><div class='lbl'>Total Credit</div><div class='val'>" + INR(total) + "</div><div class='sub'>All supplier credit taken</div></div>" +
+      "<div class='card tile'><div class='lbl'>Repaid</div><div class='val'>" + INR(repaid) + "</div><div class='sub'>Cash and UPI/Bank repayments</div></div>" +
+      "<div class='card tile'><div class='lbl'>Outstanding Liability</div><div class='val'>" + INR(outstanding) + "</div><div class='sub'>Still to be paid</div></div>";
+    const q = ($("credSearch").value || "").trim().toLowerCase();
+    const shown = q ? credCache.filter(c => ((c.supplier_name || "") + " " + (c.description || "")).toLowerCase().includes(q)) : credCache;
+    const tbody = $("credRows");
+    if (!shown.length) return emptyRow(tbody, 8, "No credit entries match your search.");
+    tbody.innerHTML = "";
+    const stLabel = { open: "Open", part_paid: "Part paid", settled: "Settled" };
+    shown.forEach(c => {
+      const tr = document.createElement("tr");
+      const act = document.createElement("td");
+      if (c.outstanding > 0) act.appendChild(btn("Repay", () => openRepay(c), "danger", "need-owner"));
+      tr.append(cell(DATE_IST(c.credit_date + "T00:00:00+05:30")), cell(c.supplier_name), cell(c.description || "-"),
+        cell(INR(c.amount), "num"), cell(INR(c.paid), "num"), cell(INR(c.outstanding), "num"),
+        cellHtml(badge(stLabel[c.payment_status] || c.payment_status, c.payment_status === "settled" ? "b-ok" : "b-warn").outerHTML), act);
+      tbody.appendChild(tr);
+    });
+  }
+  $("credSearch").addEventListener("input", () => renderCredits());
+  $("credAddBtn").addEventListener("click", () => {
+    $("credSupplier").value = ""; $("credAmount").value = ""; $("credDate").value = istDate(); $("credDesc").value = "";
+    setMsg($("credDlgMsg"), ""); $("credModal").classList.remove("hidden");
+  });
+  $("credCancel").addEventListener("click", () => $("credModal").classList.add("hidden"));
+  $("credSave").addEventListener("click", guard("credsave", async () => {
+    const name = $("credSupplier").value.trim(), amount = parseFloat($("credAmount").value);
+    if (!name) return setMsg($("credDlgMsg"), "Please enter the supplier or creditor name.");
+    if (isNaN(amount) || amount <= 0) return setMsg($("credDlgMsg"), "Please enter an amount greater than zero.");
+    if (!$("credDate").value) return setMsg($("credDlgMsg"), "Please choose the transaction date.");
+    $("credSave").disabled = true;
+    try {
+      await api("central_credits", { method: "POST", headers: { "Prefer": "return=minimal" }, body: JSON.stringify({
+        supplier_name: name.toUpperCase(), amount, credit_date: $("credDate").value, description: $("credDesc").value.trim() || null }) });
+      $("credModal").classList.add("hidden");
+      setMsg($("credMsg"), "Credit entry saved.", true);
+      loadCredits();
+    } catch (e) { setMsg($("credDlgMsg"), friendly(e.message)); }
+    finally { $("credSave").disabled = false; }
+  }));
+
+  function openRepay(c) {
+    repayCredit = c;
+    $("repayTitle").textContent = "Repayment · " + c.supplier_name;
+    $("repayOutstanding").textContent = INR(c.outstanding);
+    $("repayAmount").value = c.outstanding.toFixed(2); $("repayMethod").value = "cash"; $("repayDate").value = istDate();
+    setMsg($("repayDlgMsg"), ""); $("repayModal").classList.remove("hidden");
+  }
+  $("repayCancel").addEventListener("click", () => { $("repayModal").classList.add("hidden"); repayCredit = null; });
+  $("repaySave").addEventListener("click", guard("repay", async () => {
+    if (!repayCredit) return;
+    const amount = parseFloat($("repayAmount").value);
+    if (isNaN(amount) || amount <= 0) return setMsg($("repayDlgMsg"), "Please enter an amount greater than zero.");
+    if (amount > repayCredit.outstanding + 0.001) return setMsg($("repayDlgMsg"), "The repayment is more than the outstanding amount of " + INR(repayCredit.outstanding) + ".");
+    $("repaySave").disabled = true;
+    try {
+      await rpc("record_credit_repayment", { p_credit: repayCredit.id, p_amount: amount, p_method: $("repayMethod").value, p_date: $("repayDate").value });
+      $("repayModal").classList.add("hidden"); repayCredit = null;
+      setMsg($("credMsg"), "Repayment recorded. The outstanding amount is updated.", true);
+      loadCredits();
+    } catch (e) { setMsg($("repayDlgMsg"), friendly(e.message)); }
+    finally { $("repaySave").disabled = false; }
+  }));
+
   // ---------- ACCOUNTS: EXPENSES AND ASSETS ----------
-  async function loadAccounts() { loadExpenses(); }
+  async function loadAccounts() { setSeg("acc", "tb"); }
+  function expenseFilter(list) {
+    const q = ($("exSearch").value || "").trim().toLowerCase(), f = $("exFrom").value, t = $("exTo").value;
+    return list.filter(x =>
+      (!f || x.expense_date >= f) && (!t || x.expense_date <= t) &&
+      (!q || ((x.description || "") + " " + (x.category || "") + " " + (x.reference_number || "")).toLowerCase().includes(q)));
+  }
+  ["exSearch", "exFrom", "exTo"].forEach(id => $(id).addEventListener("input", () => renderExpenses()));
+  $("exClear").addEventListener("click", () => { $("exSearch").value = ""; $("exFrom").value = ""; $("exTo").value = ""; renderExpenses(); });
+
   async function loadExpenses() {
     setMsg($("exListMsg"), "");
-    try { expenseCache = await api("expenses?select=id,expense_date,category,description,amount,payment_method,reference_number,is_cancelled,cancel_reason&order=expense_date.desc,created_at.desc&limit=1000") || []; }
+    try { expenseCache = await api("expenses?select=id,expense_date,category,description,amount,payment_method,reference_number,spread_months,spread_start,is_cancelled,cancel_reason&order=expense_date.desc,created_at.desc&limit=1000") || []; }
     catch (e) { return setMsg($("exListMsg"), "Could not load expenses: " + e.message); }
+    renderExpenses();
+  }
+  function renderExpenses() {
     const valid = expenseCache.filter(x => !x.is_cancelled);
     const today = istDate(), wk = weekStartOf(today), mo = today.slice(0, 8) + "01";
     const sum = f => valid.filter(f).reduce((t, x) => t + Number(x.amount), 0);
     $("exToday").textContent = INR(sum(x => x.expense_date === today));
     $("exWeek").textContent = INR(sum(x => x.expense_date >= wk && x.expense_date <= today));
     $("exMonth").textContent = INR(sum(x => x.expense_date >= mo && x.expense_date <= today));
+    const shown = expenseFilter(expenseCache);
     const tbody = $("exRows");
-    if (!expenseCache.length) return emptyRow(tbody, 7, "No expenses recorded yet.");
+    if (!shown.length) return emptyRow(tbody, 8, "No expenses match your search.");
     tbody.innerHTML = "";
-    expenseCache.slice(0, 300).forEach(x => {
+    shown.slice(0, 300).forEach(x => {
       const act = document.createElement("td");
       act.appendChild(btn("Edit", () => openExpenseDialog(x), "secondary", "need-owner"));
-      if (!x.is_cancelled) act.appendChild(btn("Cancel Entry", () => openReason("Cancel expense", "Cancel this expense of " + INR(x.amount) + " (" + x.description + ")? It stays on record and is removed from totals.", "expense", x.id, "cancel-expense"), "danger", "need-owner"));
       const tr = document.createElement("tr");
       if (x.is_cancelled) tr.style.opacity = ".55";
       tr.append(cell(new Date(x.expense_date + "T00:00:00+05:30").toLocaleDateString("en-IN", { timeZone: TZ, day: "2-digit", month: "short", year: "numeric" })),
         cell(x.category), cell(x.description), cell(METHOD_LABEL[x.payment_method] || x.payment_method || "-"), cell(INR(x.amount), "num"),
+        cell(Number(x.spread_months || 1) > 1 ? Number(x.spread_months) + " months" : "-"),
         cellHtml(x.is_cancelled ? badge("Cancelled", "b-danger").outerHTML : badge("Active", "b-ok").outerHTML), act);
       tbody.appendChild(tr);
     });
@@ -1856,6 +2578,8 @@
     $("exDate").value = x ? x.expense_date : istDate(); $("exCategory").value = x ? x.category : "Other";
     $("exAmount").value = x ? Number(x.amount) : ""; $("exDesc").value = x ? x.description : "";
     $("exMethod").value = x ? (x.payment_method || "cash") : "cash"; $("exRef").value = x ? (x.reference_number || "") : "";
+    $("exSpread").value = x ? (x.spread_months || 1) : 1;
+    $("exSpreadStart").value = x ? (x.spread_start || x.expense_date) : istDate();
     setMsg($("exMsg"), ""); $("expModal").classList.remove("hidden");
   }
   $("exAddBtn").addEventListener("click", () => openExpenseDialog(null));
@@ -1867,7 +2591,7 @@
     if (!desc) return setMsg($("exMsg"), "Please enter a description.");
     if (isNaN(amount) || amount <= 0) return setMsg($("exMsg"), "Please enter an amount greater than zero.");
     $("exSave").disabled = true;
-    const body = { expense_date: $("exDate").value, category: $("exCategory").value, description: desc, amount, payment_method: $("exMethod").value, reference_number: $("exRef").value.trim() || null };
+    const body = { expense_date: $("exDate").value, category: $("exCategory").value, description: desc, amount, payment_method: $("exMethod").value, spread_months: Math.max(1, parseInt($("exSpread").value || "1", 10)), spread_start: $("exSpreadStart").value || $("exDate").value, reference_number: $("exRef").value.trim() || null };
     try {
       if (editingExpenseId) await api("expenses?id=eq." + editingExpenseId, { method: "PATCH", headers: { "Prefer": "return=minimal" }, body: JSON.stringify(body) });
       else await api("expenses", { method: "POST", headers: { "Prefer": "return=minimal" }, body: JSON.stringify({ ...body, recorded_by: auth.user_id }) });
@@ -1880,23 +2604,26 @@
 
   async function loadAssets() {
     setMsg($("asMsg"), "");
-    try { assetsCache = await api("assets?select=id,name,category,purchase_date,cost,supplier,location,status,notes&order=purchase_date.desc") || []; }
+    try { assetsCache = await api("assets?select=id,name,category,purchase_date,cost,depreciation_pct,residual_value,useful_life_years,payment_method,supplier,location,status,notes&order=purchase_date.desc") || []; }
     catch (e) { return setMsg($("asMsg"), "Could not load assets: " + e.message); }
-    const active = assetsCache.filter(a => a.status === "active");
-    const y = String(new Date().getFullYear());
+    const asOf = istDate();
+    const accs = await Promise.all(assetsCache.map(x => rpc("asset_accumulated_depreciation", { p_asset: x.id, p_as_of: asOf }).catch(() => 0)));
+    assetsCache.forEach((x, i) => { x._acc = Number(accs[i] || 0); x._book = Math.max(0, Number(x.cost) - x._acc); });
+    const active = assetsCache.filter(x => x.status === "active");
     $("asCount").textContent = active.length;
-    $("asTotal").textContent = INR(active.reduce((t, a) => t + Number(a.cost), 0));
-    $("asYear").textContent = INR(assetsCache.filter(a => String(a.purchase_date).startsWith(y)).reduce((t, a) => t + Number(a.cost), 0));
+    $("asTotal").textContent = INR(active.reduce((t, x) => t + Number(x.cost), 0));
+    $("asYear").textContent = INR(active.reduce((t, x) => t + x._book, 0));
     const tbody = $("asRows");
-    if (!assetsCache.length) return emptyRow(tbody, 6, "No assets recorded yet.");
+    if (!assetsCache.length) return emptyRow(tbody, 10, "No assets recorded yet.");
     tbody.innerHTML = "";
-    assetsCache.forEach(a => {
+    assetsCache.forEach(x => {
       const tr = document.createElement("tr");
       const act = document.createElement("td");
-      act.appendChild(btn("Edit", () => openAssetDialog(a), "secondary", "need-owner"));
-      if (a.status === "active") act.appendChild(btn("Dispose", () => disposeAsset(a), "danger", "need-owner"));
-      tr.append(cell(a.name), cell(a.category || "-"), cell(DATE_IST(a.purchase_date + "T00:00:00+05:30")), cell(INR(a.cost), "num"),
-        cellHtml(a.status === "active" ? badge("Active", "b-ok").outerHTML : badge("Disposed", "b-info").outerHTML), act);
+      act.appendChild(btn("Edit", () => openAssetDialog(x), "secondary", "need-owner"));
+      tr.append(cell(x.name), cell(DATE_IST(x.purchase_date + "T00:00:00+05:30")), cell(INR(x.cost), "num"),
+        cell(Number(x.depreciation_pct).toFixed(2) + "%", "num"), cell(x.useful_life_years ? String(Number(x.useful_life_years)) : "-", "num"), cell(INR(x._acc), "num"), cell(INR(x._book), "num"),
+        cell(x.payment_method === "bank" ? "UPI/BANK" : "Cash"),
+        cellHtml(x.status === "active" ? badge("Active", "b-ok").outerHTML : badge("Disposed", "b-info").outerHTML), act);
       tbody.appendChild(tr);
     });
   }
@@ -1907,6 +2634,9 @@
     $("amDate").value = a ? a.purchase_date : istDate(); $("amCost").value = a ? Number(a.cost) : "";
     $("amSupplier").value = a ? (a.supplier || "") : ""; $("amLocation").value = a ? (a.location || "") : "";
     $("amStatus").value = a ? a.status : "active"; $("amNotes").value = a ? (a.notes || "") : "";
+    $("amDep").value = a ? Number(a.depreciation_pct) : 0; $("amResidual").value = a ? Number(a.residual_value) : 0;
+    $("amMethod").value = a ? (a.payment_method || "cash") : "cash";
+    $("amLife").value = a && a.useful_life_years ? Number(a.useful_life_years) : "";
     setMsg($("amMsg"), ""); $("assetModal").classList.remove("hidden");
   }
   async function disposeAsset(a) {
@@ -1924,9 +2654,15 @@
     if (isNaN(cost) || cost < 0) return setMsg($("amMsg"), "Please enter a valid cost.");
     $("amSave").disabled = true;
     try {
-      await rpc("save_asset", { p_id: editingAssetId, p_name: $("amName").value.trim(), p_category: $("amCategory").value.trim() || null,
-        p_purchase_date: $("amDate").value, p_cost: cost, p_supplier: $("amSupplier").value.trim() || null,
-        p_location: $("amLocation").value.trim() || null, p_status: $("amStatus").value, p_notes: $("amNotes").value.trim() || null });
+      const body = { name: $("amName").value.trim(), category: $("amCategory").value.trim() || null, purchase_date: $("amDate").value,
+        cost, depreciation_pct: parseFloat($("amDep").value || "0"), residual_value: parseFloat($("amResidual").value || "0"),
+        useful_life_years: $("amLife").value ? parseFloat($("amLife").value) : null,
+        payment_method: $("amMethod").value, supplier: $("amSupplier").value.trim() || null, location: $("amLocation").value.trim() || null,
+        status: $("amStatus").value, notes: $("amNotes").value.trim() || null };
+      if (body.depreciation_pct < 0 || body.depreciation_pct > 100) throw new Error("Depreciation must be between 0 and 100 percent.");
+      if (body.residual_value < 0 || body.residual_value > cost) throw new Error("Residual value must be between 0 and the cost.");
+      if (editingAssetId) await api("assets?id=eq." + editingAssetId, { method: "PATCH", headers: { "Prefer": "return=minimal" }, body: JSON.stringify(body) });
+      else await api("assets", { method: "POST", headers: { "Prefer": "return=minimal" }, body: JSON.stringify(body) });
       $("assetModal").classList.add("hidden"); editingAssetId = null;
       setMsg($("asMsg"), "Asset saved.", true);
       loadAssets();
@@ -1996,14 +2732,14 @@
   }
 
   $("bkRun").addEventListener("click", guard("backup", async () => {
-    setMsg($("bkMsg"), "");
+    setMsg($("bkBackupMsg"), "");
     let r;
-    try { r = backupRange(); } catch (e) { return setMsg($("bkMsg"), e.message); }
+    try { r = backupRange(); } catch (e) { return setMsg($("bkBackupMsg"), e.message); }
     $("bkRun").disabled = true;
     const tables = {}, counts = {};
     try {
       for (const [table, col] of BACKUP_TABLES) {
-        setMsg($("bkMsg"), "Reading " + table + "...", true);
+        setMsg($("bkBackupMsg"), "Reading " + table + "...", true);
         const isDate = table === "expenses";
         const pk = table === "staff_profiles" ? "user_id" : "id";
         const order = col ? "&order=" + col + ".asc," + pk + ".asc" : "&order=" + pk + ".asc";
@@ -2024,8 +2760,8 @@
       XLSX.writeFile(wb, name);
       const lines = Object.keys(counts).map(k => "<div class='kv'><span>" + k.replace(/_/g, " ").toUpperCase() + "</span><span>" + counts[k] + "</span></div>").join("");
       $("bkResult").innerHTML = "<div class='card' style='background:var(--panel);'><h2>Backup created: " + esc(name) + "</h2>" + lines + "</div>";
-      setMsg($("bkMsg"), "Backup downloaded.", true);
-    } catch (e) { setMsg($("bkMsg"), "Backup failed: " + friendly(e.message)); }
+      setMsg($("bkBackupMsg"), "Backup downloaded.", true);
+    } catch (e) { setMsg($("bkBackupMsg"), "Backup failed: " + friendly(e.message)); }
     finally { $("bkRun").disabled = false; }
   }));
 
@@ -2056,12 +2792,9 @@
 
   // ---------- DASHBOARD (summary tiles, each opens a details dialog) ----------
   function dashRange() {
-    const today = istDate(), key = $("dRange").value;
-    let from, to;
-    if (key === "today") { from = today; to = today; }
-    else if (key === "week") { from = addDays(today, -6); to = today; }
-    else if (key === "month") { from = today.slice(0, 8) + "01"; to = today; }
-    else { from = $("dFrom").value || today; to = $("dTo").value || today; }
+    const today = istDate();
+    const from = $("dFrom").value || today, to = $("dTo").value || today;
+    $("dFrom").value = from; $("dTo").value = to;
     return { from, to, startIso: istStartIso(from), endIso: istStartIso(addDays(to, 1)) };
   }
 
@@ -2102,18 +2835,19 @@
         tile("collections", "Cash Collected", INR(collected), "Cash, UPI, card and bank"),
         tile("expenses", "Expenses", INR(expenses), exp.length + " active entries"),
         tile("net", "Net Balance", INR(gaming + store - expenses), "Revenue minus expenses"),
-        tile("pending", "Pending Payments", INR(pending), pendingList.length + " open bills"),
+        tile("pending", "Pending Receipt", INR(pending), pendingList.length + " open bills"),
         tile("activity", "Active Sessions", String(running.length), "Stations in use now"),
         tile("bookingsToday", "Bookings Today", String(bookings.length), "Booked, not yet checked in"),
         tile("lowStock", "Low Stock", String(lowList.length + lowInv.length), "Products and materials"),
         tile("customers", "Customers", String(cust.length), "Saved customer records"),
-        "<div class='card hov tile' data-finance='1'><div class='lbl'>Protected</div><div class='val'>Finance</div><div class='sub'>Password required. Tap to open.</div></div>"
+        "<div class='card hov tile need-owner' data-activity='1'><div class='lbl'>Records</div><div class='val'>Activity Log</div><div class='sub'>Who entered or changed what</div></div>"
       ].join("");
+      loadDashFinance();
     } catch (e) { setMsg($("dMsg"), "Could not load dashboard: " + e.message); }
   }
 
   function tableHtml(head, rows) { return "<div class='scroll-x'><table><thead><tr>" + head + "</tr></thead><tbody>" + (rows.length ? rows.join("") : "<tr><td class='muted' colspan='6'>Nothing to show</td></tr>") + "</tbody></table></div>"; }
-  function showDetail(key) {
+  async function showDetail(key) {
     const needsDash = ["revenue", "collections", "expenses", "net", "pending", "activity", "bookingsToday", "lowStock", "customers"].includes(key);
     if (needsDash && !dash) return showNotice("Please wait", "The dashboard is still loading.", false);
     const d = dash || {};
@@ -2141,8 +2875,34 @@
     } else if (key === "net") {
       openDetail("Net Balance", "<div class='kv'><span>Total revenue</span><span>" + INR(d.gaming + d.store) + "</span></div><div class='kv'><span>Less expenses</span><span>" + INR(d.expenses) + "</span></div><div class='kv'><span><strong>Net balance</strong></span><span class='big'>" + INR(d.gaming + d.store - d.expenses) + "</span></div><p class='hint'>Revenue is the amount billed, excluding cancelled bills. Cancelled expenses are excluded.</p>");
     } else if (key === "pending") {
-      openDetail("Pending Payments", "<div class='kv'><span>Total outstanding</span><span class='big'>" + INR(d.pending) + "</span></div>" +
-        tableHtml("<th>Bill</th><th class='num'>Balance</th><th>Status</th>", d.pendingList.map(b => "<tr><td>#" + b.bill_number + "</td><td class='num'>" + INR(b.bal) + "</td><td>" + (b.status === "draft" ? "Active session" : "Issued") + "</td></tr>")));
+      // Pending Receipt: money still to be received, with customer, due date and amounts
+      const ids = d.pendingList.map(b => b.id);
+      let sess = [], pays = [];
+      if (ids.length) {
+        try {
+          const bills = await api("bills?select=id,bill_number,created_at,total_amount,carried_paid,status,session_id&id=in.(" + ids.join(",") + ")") || [];
+          const sids = bills.map(b => b.session_id).filter(Boolean);
+          if (sids.length) sess = await api("sessions?select=id,customer_name,customer_id&id=in.(" + sids.join(",") + ")") || [];
+          pays = await api("payments?select=bill_id,amount&bill_id=in.(" + ids.join(",") + ")") || [];
+          d.pendingList.forEach(b => {
+            const full = bills.find(x => x.id === b.id) || {};
+            const sx = sess.find(x => x.id === full.session_id);
+            b._customer = sx ? sx.customer_name : null;
+            b._date = full.created_at;
+            b._total = Number(full.total_amount || 0);
+            b._received = pays.filter(p => p.bill_id === b.id).reduce((t, p) => t + Number(p.amount), 0) + Number(full.carried_paid || 0);
+          });
+        } catch (e) { /* show what we have */ }
+      }
+      openDetail("Pending Receipt",
+        "<div class='kv'><span>Total still to be received</span><span class='big'>" + INR(d.pending) + "</span></div>" +
+        "<p class='muted'>Press Receive on a row to record the money as Cash or UPI.</p>" +
+        tableHtml("<th>Bill</th><th>Customer</th><th>Due date</th><th class='num'>Amount</th><th class='num'>Received</th><th class='num'>Outstanding</th><th>Status</th>",
+          d.pendingList.map(b => "<tr><td>#" + b.bill_number + "</td><td>" + esc(b._customer || "Walk-in") + "</td><td>" +
+            (b._date ? DATE_IST(b._date) : "-") + "</td><td class='num'>" + INR(b._total || b.bal) + "</td><td class='num'>" + INR(b._received || 0) +
+            "</td><td class='num'>" + INR(b.bal) + "</td><td>" + (b.status === "draft" ? "Active session" : (b._received > 0 ? "Part received" : "Not received")) +
+            "</td><td><button class='secondary' data-receive='" + b.id + "' data-bal='" + b.bal + "' data-num='" + b.bill_number + "'>Receive</button></td></tr>"))
+        .replace("<th>Status</th>", "<th>Status</th><th></th>"));
     } else if (key === "activity") {
       openDetail("Active Sessions", tableHtml("<th>Station</th><th>Customer</th><th>Started</th><th>Duration</th>", d.running.map(s => "<tr><td>" + esc(stName(s.station_id)) + "</td><td>" + esc(s.customer_name || "Walk-in") + "</td><td>" + TIME_IST(s.started_at) + "</td><td>" + fmtDuration(s.started_at) + "</td></tr>")));
     } else if (key === "bookingsToday") {
@@ -2175,7 +2935,14 @@
     }
   }
 
-  $("dRange").addEventListener("change", () => { $("dCustom").classList.toggle("hidden", $("dRange").value !== "custom"); if ($("dRange").value !== "custom") loadDashboard(); });
+  $("dRange").addEventListener("change", () => {
+    const v = $("dRange").value, today = istDate();
+    if (v === "today") { $("dFrom").value = today; $("dTo").value = today; }
+    else if (v === "month") { $("dFrom").value = today.slice(0, 8) + "01"; $("dTo").value = today; }
+    else if (v === "year") { $("dFrom").value = today.slice(0, 4) + "-01-01"; $("dTo").value = today; }
+    else if (v === "all") { $("dFrom").value = "2020-01-01"; $("dTo").value = today; }
+    if (v) loadDashboard();
+  });
   $("dRefresh").addEventListener("click", loadDashboard);
   $("dFrom").addEventListener("change", loadDashboard);
   $("dTo").addEventListener("change", loadDashboard);
@@ -2206,7 +2973,7 @@
     const expenses = Number(d.expenses_total);
     const profit = revenue - expenses;
     const cashBal = Number(d.pay_cash) - Number(d.exp_cash);
-    const bankBal = (Number(d.pay_upi) + Number(d.pay_bank) + Number(d.pay_card)) - (Number(d.exp_upi) + Number(d.exp_bank) + Number(d.exp_card));
+    const upiBal = Number(d.pay_upi) - Number(d.exp_upi);
     const tile = (label, value, sub) => "<div class='card tile' style='min-height:110px;'><div class='lbl'>" + label + "</div><div class='val'>" + value + "</div><div class='sub'>" + sub + "</div></div>";
     const months = d.months || [];
     $("finBody").innerHTML =
@@ -2217,7 +2984,7 @@
       "</div>" +
       "<h2>Balances</h2><div class='tiles'>" +
         tile("Cash Balance", INR(cashBal), "Cash received minus cash expenses") +
-        tile("Bank Balance", INR(bankBal), "UPI, bank and card") +
+        tile("Bank Balance", INR(upiBal), "UPI received minus UPI expenses") +
       "</div>" +
       "<h2 style='margin-top:14px'>Revenue and Expenses by Month</h2><div style='position:relative;height:260px'><canvas id='finChart'></canvas></div>" +
       "<h2 style='margin-top:14px'>Working Expenses by Category</h2>" +
