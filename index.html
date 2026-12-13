@@ -3,12 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1424">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vorza">
+<link rel="manifest" href="/manifest.webmanifest">
 <title>The Club Vorza</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="The Club Vorza">
 <meta name="theme-color" content="#0a1424">
+<meta property="og:site_name" content="The Club Vorza">
+<meta property="og:title" content="The Club Vorza &middot; Receipt">
+<meta property="og:description" content="View or save your receipt from The Club Vorza, Puthanathani, Malappuram.">
+<meta property="og:type" content="website">
+<meta name="description" content="The Club Vorza, Puthanathani, Malappuram. PlayStation 5, Virtual Reality, Snooker and Pool.">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADcUlEQVR42u2bz08UMRTHv53OCiIRIxBDwIvABYgSEyCaRVA4aCSiJh5NjGc9eTQxXL174Y9gUaIhUVkQiSCoiIKKBPEHiAqGn/JzO+PB4JJN252ZsJOZ3b7jdqf73qff1752p4AyZcpS2YiTh440maZXAxpqIiRhALwcuFMQxEngY3eKPRt48bUxWyCIneC9HLgMhAyClozBx/orS10tGYO3A0Gz04nfIVgGsEXL78HHQuCpQEOKm5bsox9PBUoBCkCKm74TnWxcv43IyYvcNjrch7Rbl531e/UmIg1X+CM38R7pN855QwG0MyRsY6VVMHPyHHhGwYIN4pHrbPFOCtCRfpCfk4LdBkHkhP2RYuVBmPtyBI0R0O42D80Bpgm9S6KCmvO2u4zUip+hL8Igi3PemgT1zhAg2HMYB4tgFJZZ57l7D1hlvfi3wiHvrQLk1xToSL94RG2ogB07DexK5//Owm/QV13eXAalk2F1A0CpNQAy+T+5BzDmTQB6bzuwtsKXdVY2WHl1fPnn5IGVVslTzbOF0Noq9Gftjia2aKo0AoIDHO3TCLQvo96uBPWweH1mlfUwMzLl8pfMFTs5+SUMgPZuAOTHV35jIO3fBCcwo7AMRkGhQBqboE/bvA8gXp5Gai84aqMDYZCleb8AaBXXBCUVMHPzORFSsODZhJe+rgAgs99Bh/tslcasvBpmVjb/kfkZ0MFuf22HqWwy5KwGMvnrO7z2uwJA73sIsrLMT4P8QzCKDkfX/oxMsMo6CcxQotxM4IHI+iqotCZojCri+BkgkMZ3cPwttG9j/jwRktYEwWhpLNsn6B0tiXQxsQC0Dy9Bpj/zS969+8GO1sDMzYdRUsHvYHMDtOe+fwH8XxIlO0RZ6UsHOkCWF3wOoKsVMA1+GlScQqTukqMU8g0AMjsN+qZXWBqbBwr4z83NgL7u8T+AeDWBWDl3AYMlBwD9+SOQlSWbhystbrjm0h8jG2ugPQ+sO/VxCNrkeBIBsHmSo7s0+q4C0EYHoU1NxP/i5rottfgGgNW8pv2PQf4suuaT7iaAQKgZgVAzvGTq73EFQAFQABQABWCbbb1YHPvWtd9tK57YF6eVAngfJpsKRKNvSQF+hxDPfyGA7bT8CsHKpQmpAvwMweqNEXVnyE7nKXtrzE8g7N4bVKYsxe0vJ+JQr7503usAAAAASUVORK5CYII=">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAJYElEQVR42u2da1dVxx3G57IRQ/BaDI1EGxoxaGKsaAhewLjsys0Yv0ZfJGv1G/Rl12rf5gP0CxRCSKxJTDxcgqBgEEMkEm8hikZUROR6Zk/ftF0NQQ9n/rMvM/t53u+z58z8zvP8Z87s2bysYguDoKUk0AUQ4IAABwQ4IMABAQ4IcECAAwIcEOCAMqsg2dvXvD+CMXiyRj6sSerWPOb/VkCDQ6zEBAeYcJGSyOEAFu4iEiEcwMJ1RCKBY/lYJFhtuaIEO9M+HAW/DIBwpW8tw/GE1oMJ5/rZGhzAwj9E7MDxuFYCiwQRoXe+ABm+TlXos0WqcyzZAmCRHguhjIUAGX5bCMU/BMgAHxHWHCDDiRIkPjh+DSPISDMfZuYhQAb4sAYHyMgOH9gmCFmCA7aRKfMQdu8N+TR5KQIObN7xQ8sfR5EIkpAT5iGs4wZ5Yx4iZhghh8wDU1mIBgcyJZvJYuIcyJSMJAtiBQIcEOCAYoVjUeWCgsObsqNgTQrngAAHBDggiwpS1Rq1c//cX/5hfLk8+2XpX/+UYPtn//bPcMsrxpev/PMR8eMlOMdjRnfwNL97y5ytuoN61dqkGq83VlPIEFeGUkVG+mJFh0F7KwGuQO1/J6m25w8eI3n4qWbUHIXGl9ZH+aZjicHReJQQqHnZ+QngKNSgG1fED4PGl4e1dbpyU/zNDl/cpX+72fwnca6dT94DHMsx2BaaebyHTPEWDtnZxvIL5g4df7JIqfaZ1zp86oHsOwU4lt1Z/eadFVaRZg0mOO5q0qvXmaPV9Qnlx5AtOCwky8FYzcPLTEkvHLI/xyfvm/+UDxxhUsbU1pVl6tXDpAJ8ZBBwFDm162ozvlqv+Y3aeSAm29j7Flux0vxnkGthaVV6/1shJouKK1lINyIu+mUWDnH5WzFqvrE5X/9HtrIs6kbqdRvUy6+Z28aFHj4+BjiM+o5SqZU+lX/tjchto/EoEzKZL5hxOIL2VhaqNCcLaZ4yOx30fA44DMXv35GD3eZwvLJXr62Irnnhcy+E1dvN0e8+weZmAEdCawBCqgPvprQUZUzmmlPe+WmHQ/ae5NNTydh+AVvj+UbzP3H4nRty6AzgoGl+Vnb/y9z5X3g5rPp9JJlSu1s/U2XuiLlWpjXgICcLzX4jKkupS+YpXvtyCQ5xsZ/fHjUfxaZjjHPbwJaofW+bf6Phc3zsGuCwIa2D3EfmVz9TFdbutlyK1h3U5Wv8tg3myqMJQa6FktDWy1LSBy7My6+PAw57M4Pbo+Jiv/kPfd/bLCixZmRlq9SeQ+bzrzMn+aNJwGHbPIyHs3yN2v26tUzZ+yYrKfU+U1yCQ3YfZ/OzpLLUFhyETOET43KgE3DYTpbpKdl70nxE9xzSZassZMr6SvVSvTniHR8zpQBHBMlCWUovWUGZfP6fAx1l3LzTHMoUx+CQg9383s/JzlkomSKuDYtrw4AjGoUq6PjY/Ortr+qKZ0n337w1/F1tMs4HOAqbB6V/OSc9sUhciVdKdrYBjiibOzoirgwlM7qc5xvNNwDIgU4+MQ440luWhpu3hs8b5oJ6qV5XbMxOpjgJh+xsYyofv3kowiO4/NGkPPsl4IhcfPK+7M+Zz1kajeaiJSvU3rfMge76lC3MA45YkoWylL6+Uu1oKNo29hzST6/OyPKG23DIvlP84YR5shS/lE451oGPXRPffwM44lJ+QXaZn4OjGt4o6gFG/fRqVfc6oRR10jaYu0dNkpKlrLyoR5/V/ndYyQrTm5F2KgEOo3aPDIqfLptbTzFzFkqmyKFePn4TcMReeRDMQ+1qXOZxK7piY7htj3kjnc0Ut+EI2luZDk0HLVD7jyzPY94z3588OxOcPgE4EhC/e0te6Ik6WShrX0HvZ2x2GnAklCyUpfStfyh4OGRYvS3cVENoXovT3es2HEHP53zmUXTmQdoROD5GMTbAQdbcjDz9mTkcT44MLvKE57BJJRHgsDRnMU8W/ezzYc1jD6VUOxr0+spEJlOAwxIcQ2f4zzeiSBbKYbfi0nlx4wrgSFpaB+0fGV+tDry79KGUJaWqwfzUqCDXzNyXD29qIi2lr16vdjYuAU39YV1WbmpHC7LrU8CRCvGx62L4nN1koTwEJc9+xaceAA4fzEPVH150KKUuX6PqmjKeKf7AIb8+zhbmDC8ufSrf8OYvC5EjTBq+/Y5P3pPn2gFHmpLl0aQ8Y75Jc9FiFylTOtoceuAxE3Aw2p4ataNBr9vwn0ypfC6srSM0o9mbLvUHDjnQySfumHaDVP993omye0Nc/15c/Q5wpE+hkh3mj5T9b85CWfuSzm768h0OWrKE1dvDTVtIR1OGKuho9ao/vSL9+rC4ejGs3mZYeTQd06WEN6cMdPH7dwBHir9PrmXeFI5801HzjcSMBX5lim+xwmhH5+gNVXrtBsO59PRD2fsF4Ei1+IO78puOBKCkrMIBjhjL0uYkbtriX096CIfsi/t/L37rRzHcDzhcUOxHBAc5D23DUzhiThbabiPAEfu3ujTAb16N6V4X+/jtnwCHU+YR16qDT/+0ZQmOGF6FNDdDeZEU4EhGfPym/DbyZ4qC3i8oT1UBjuTmtNEni/R0nuI/HMHpE2w2whe38nu35fluwOGmZqeDnghPQPDggccMwxFxsvidKRmA40IPHx+LpOMuXxCjPwAOl6XDiJYvvfynLWNwRDSKKu/cKxAAx1JziptXxaXzltOKdkou4EiTedh+PjHItWSh3zIBh91z6fnDCdl3CnD4kixTD2TfV9ZQo73TwyXHZdlQ6d8/YBCcAwIcEOCAAAcEOCDAAQEOCHBAgAOCAAcEOKDo4Rj58BevKqp5fwS95qgWjd2ikYVzQIgVCHBAqYMDZYcHBYc1OApWLpBzWs6YIlYg23AgWbzPlCLgQLJkLVNIsQLz8Ns2ioMD5pEp26AWpDAPj22jaDh+DR34cIuMouwfU1nIHhwwj4zYhqFzgI8skGEeK+DDezIs1xzgw/XpiTU4loQRfKSQDOMFKpJzgA+PyWCM8bKKLRH5GFZUE48S4hBYqDke1wJYiNNk2HGOgijAQuKvPa30uTU4gIhPWEQCx3LSBJS40rf24Siq2gAoae7MSOBAQRqzIvqNRQgHEHEXi5jgACIuYhErHKDEISYSgwOspJmGdMEBpVnYJggBDghwQIADAhwQ4IAABwQ4IMABea9/AyQimNcWYwKXAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   :root { --bg:#0a1424; --panel:#101d33; --card:#14243f; --line:#23375c; --text:#e8eefb; --muted:#8fa3c4; --accent:#2f80ff; --accent-2:#00c2ff; --danger:#ef4444; --ok:#22c55e; --warn:#f59e0b; }
   * { box-sizing:border-box; }
@@ -62,11 +73,18 @@
   .hov:hover { transform:translateY(-3px); border-color:var(--accent-2); background:linear-gradient(160deg,#1d4f9c,#1a3f80); color:#fff; box-shadow:0 14px 28px rgba(0,0,0,.35), 0 0 0 1px rgba(0,194,255,.25) inset; }
   .ico { width:34px; height:34px; fill:var(--accent-2); transition:transform .22s, filter .22s, fill .22s; display:block; }
   .hov:hover .ico { fill:#fff; transform:translateY(-7px) scale(1.14); filter:drop-shadow(0 0 10px rgba(0,194,255,.85)); }
-  .navtab { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-width:170px; min-height:96px; padding:14px 18px; font-size:16px; font-weight:600; }
-  .navtab.active { border-color:var(--accent-2); background:linear-gradient(160deg,#1f5fbf,#1a4a99); color:#fff; box-shadow:0 10px 22px rgba(47,128,255,.35); }
+  .navtabs { display:flex; gap:4px; margin:16px 0 20px; padding:5px; background:#0c1830; border:1px solid var(--line); border-radius:16px; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .navtabs::-webkit-scrollbar { height:5px; }
+  .navtabs::-webkit-scrollbar-thumb { background:rgba(120,180,255,.3); border-radius:4px; }
+  .navtab { flex:1 1 auto; min-width:116px; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:9px;
+            min-height:52px; padding:10px 12px; font-size:14px; font-weight:600; letter-spacing:.01em; white-space:nowrap;
+            background:transparent; border:1px solid transparent; border-radius:11px; box-shadow:none; color:var(--muted); }
+  .navtab .ico { width:20px; height:20px; flex:0 0 auto; }
+  .navtab:hover { transform:none; background:rgba(78,168,255,.12); border-color:transparent; box-shadow:none; color:#dbeafe; }
+  .navtab:hover .ico { transform:none; filter:none; fill:#dbeafe; }
+  .navtab.active { background:linear-gradient(160deg,#2f80ff,#1a4a99); border-color:transparent; color:#fff; box-shadow:0 6px 16px rgba(47,128,255,.32); }
   .navtab.active .ico { fill:#fff; }
-  .navtabs { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:16px 0; }
-  @media (max-width:900px) { .navtabs { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:760px) { .navtab { flex:0 0 auto; min-width:auto; font-size:13px; padding:10px 14px; gap:7px; } }
   .tile { display:flex; flex-direction:column; gap:8px; padding:20px; min-height:150px; }
   .tile .lbl { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
   .tile:hover .lbl { color:#dbeafe; }
@@ -108,22 +126,27 @@
   .station .name { font-weight:600; font-size:16px; }
   .grid-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; }
 
-  .receipt { background:#fff; color:#111; padding:22px; border-radius:8px; font-size:13px; font-family:Arial,Helvetica,sans-serif; }
+  .receipt { background:#fff; color:#15202e; padding:0 0 18px; border-radius:12px; font-size:13px; font-family:Arial,Helvetica,sans-serif; overflow:hidden; border:1px solid #dbe3ee; }
   .receipt .r { text-align:right; }
-  .rc-head { text-align:center; border-bottom:2px solid #111; padding-bottom:10px; margin-bottom:10px; }
-  .rc-brand { font-size:18px; font-weight:700; letter-spacing:.06em; } .rc-addr { font-size:12px; color:#444; }
-  .rc-title { font-size:15px; font-weight:700; margin-top:8px; letter-spacing:.08em; } .rc-note { font-size:12px; color:#555; }
-  .rc-meta { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; font-size:12px; margin-bottom:10px; }
-  .rc-meta span { color:#666; display:block; font-size:11px; } .rc-meta strong { font-weight:600; }
-  .rc-table { width:100%; border-collapse:collapse; font-size:12px; margin-bottom:8px; }
-  .rc-table th { font-size:11px; text-transform:uppercase; border-bottom:1px solid #999; padding:5px 4px; color:#333; background:#fff; position:static; }
-  .rc-table td { padding:5px 4px; border-bottom:1px dashed #ccc; background:#fff; color:#111; }
-  .rc-totals { margin-left:auto; width:70%; font-size:13px; }
-  .rc-totals > div { display:flex; justify-content:space-between; padding:3px 0; }
-  .rc-grand { border-top:1px solid #111; margin-top:4px; font-weight:700; }
-  .rc-balance { font-weight:700; font-size:14px; border-top:2px solid #111; margin-top:4px; padding-top:4px; }
-  .rc-sub { font-size:12px; font-weight:700; margin:10px 0 4px; }
-  .rc-foot { text-align:center; font-size:12px; color:#555; margin-top:12px; border-top:1px dashed #999; padding-top:8px; }
+  .rc-head { text-align:center; background:#0b2545; color:#fff; padding:16px 20px 14px; border-bottom:4px solid #19a7c4; }
+  .rc-brand { font-size:20px; font-weight:700; letter-spacing:.08em; color:#fff; }
+  .rc-addr { font-size:11px; color:#aec6e0; letter-spacing:.04em; margin-top:2px; }
+  .rc-title { display:inline-block; font-size:13px; font-weight:700; margin-top:10px; letter-spacing:.10em; color:#0b2545; background:#9fe3f0; border-radius:999px; padding:4px 14px; }
+  .rc-note { font-size:11px; color:#aec6e0; margin-top:5px; }
+  .rc-meta { display:grid; grid-template-columns:1fr 1fr; gap:7px 14px; font-size:12px; margin:14px 20px 12px; }
+  .rc-meta span { color:#7d8ea3; display:block; font-size:10px; letter-spacing:.06em; text-transform:uppercase; }
+  .rc-meta strong { font-weight:700; color:#15202e; }
+  .rc-table { width:calc(100% - 40px); margin:0 20px 8px; border-collapse:collapse; font-size:12px; }
+  .rc-table th { font-size:10px; letter-spacing:.06em; text-transform:uppercase; border-bottom:2px solid #0b2545; padding:6px 4px; color:#0b2545; background:#fff; position:static; }
+  .rc-table td { padding:6px 4px; border-bottom:1px dashed #d4dce7; background:#fff; color:#15202e; }
+  .rc-totals { margin:0 20px 0 auto; width:calc(70% - 20px); font-size:13px; }
+  .rc-totals > div { display:flex; justify-content:space-between; padding:3px 0; color:#46586e; }
+  .rc-grand { border-top:1px solid #0b2545; margin-top:5px; padding-top:4px; font-weight:700; font-size:14px; color:#0b2545 !important; }
+  .rc-balance { font-weight:700; font-size:15px; margin-top:6px; padding:7px 10px; border-radius:8px; background:#eaf7fb; color:#0b2545 !important; border:1px solid #9fe3f0; }
+  .rc-balance.paid { background:#e9f7ee; border-color:#9fd9b4; }
+  .rc-sub { font-size:11px; font-weight:700; margin:12px 20px 4px; color:#0b2545; letter-spacing:.06em; text-transform:uppercase; }
+  .rc-foot { text-align:center; font-size:11px; color:#46586e; margin:14px 20px 0; background:#f4f8fc; border:1px solid #dbe8f3; border-radius:10px; padding:10px 12px; line-height:1.6; }
+  .rc-foot strong { color:#0b2545; font-size:12px; letter-spacing:.04em; }
 
   /* Only the owner sees edit, add, cancel and payment controls. Everyone else reads. */
   body[data-role="staff"] .need-owner { display:none !important; }
@@ -137,12 +160,282 @@
     #receiptBody { position:absolute; left:0; top:0; width:100%; box-shadow:none; } .no-print { display:none !important; }
     .overlay { background:none; position:absolute; }
   }
+.chart-wrap{margin-top:16px}
+.chart-wrap h3{margin:0 0 8px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar-row{display:flex;align-items:center;gap:10px}
+.bar-lbl{flex:0 0 96px;font-size:12px;opacity:.85;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;background:rgba(255,255,255,.08);border-radius:6px;height:16px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#19a7c4,#4ea8ff);min-width:2px}
+.bar-fill.alt{background:linear-gradient(90deg,#a78bfa,#f59e0b)}
+.bar-val{flex:0 0 46px;font-size:12px;text-align:right;opacity:.9}
+.fin-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.fin-head h2{margin:0}
+.fin-head .as-of{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:0}
+@media (max-width:1040px){.fin-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.fin-grid{grid-template-columns:1fr}}
+.fin-card{position:relative;overflow:hidden;cursor:pointer;padding:18px 18px 16px;min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.fin-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.35);border-color:rgba(120,180,255,.5)}
+.fin-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc,#4ea8ff)}
+.fin-card .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.fin-card .val{font-size:24px;font-weight:700;line-height:1.15}
+.fin-card .sub{font-size:11px;color:var(--muted);opacity:.8}
+.fin-card:hover .sub{color:#dbeafe;opacity:1}
+.dc-diff{margin-top:12px;padding:14px 16px;border-radius:10px;font-size:18px;font-weight:700;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.dc-diff.ok{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.5);color:#86efac}
+.dc-diff.short{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.5);color:#fca5a5}
+.dc-diff.over{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.5);color:#fcd34d}
+.dc-diff small{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:4px}
+.station.overtime{border-color:#f59e0b!important;box-shadow:0 0 0 2px rgba(245,158,11,.35);animation:otPulse 1.6s ease-in-out infinite}
+@keyframes otPulse{0%,100%{box-shadow:0 0 0 2px rgba(245,158,11,.30)}50%{box-shadow:0 0 0 6px rgba(245,158,11,.10)}}
+.ot-flag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#f59e0b;color:#2a1a00;font-size:11px;font-weight:700}
+.sugg{position:relative}
+.sugg-list{position:absolute;left:0;right:0;top:100%;z-index:60;background:#13223d;border:1px solid rgba(120,180,255,.35);border-radius:10px;margin-top:4px;max-height:210px;overflow:auto;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.sugg-list button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:0;margin:0;padding:10px 12px;color:var(--text);font-size:14px;cursor:pointer}
+.sugg-list button:hover{background:rgba(78,168,255,.18)}
+.sugg-list .s2{display:block;font-size:12px;color:var(--muted)}
+.toast-wrap{position:fixed;left:50%;transform:translateX(-50%);top:14px;z-index:300;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:#f59e0b;color:#2a1a00;font-weight:700;padding:12px 18px;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.45);font-size:15px}
+.sound-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:0 0 10px}
+.sound-row input{width:auto;margin:0}
+.cbsheet{background:#fff;color:#15202e;border-radius:12px;font-size:13px;font-family:Arial,Helvetica,sans-serif;overflow:hidden;border:1px solid #dbe3ee;padding-bottom:16px}
+.cb-head{text-align:center;background:#0b2545;color:#fff;padding:16px 20px 14px;border-bottom:4px solid #19a7c4}
+.cb-brand{font-size:20px;font-weight:700;letter-spacing:.08em}
+.cb-addr{font-size:11px;color:#aec6e0;letter-spacing:.04em;margin-top:2px}
+.cb-title{display:inline-block;font-size:13px;font-weight:700;margin-top:10px;letter-spacing:.10em;color:#0b2545;background:#9fe3f0;border-radius:999px;padding:4px 14px}
+.cb-date{font-size:11px;color:#aec6e0;margin-top:6px;letter-spacing:.05em}
+.cb-hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 18px 0}
+.cb-hero > div{border-radius:10px;padding:11px 12px;border:1px solid #cfe6ef;background:#eaf7fb}
+.cb-hero .k{font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:#4a6377}
+.cb-hero .v{font-size:19px;font-weight:700;color:#0b2545;margin-top:3px}
+.cb-hero .green{background:#e9f7ee;border-color:#9fd9b4}
+.cb-sec{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#0b2545;margin:16px 20px 5px;padding-bottom:4px;border-bottom:2px solid #0b2545}
+.cb-rows{margin:0 20px}
+.cb-rows > div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #d4dce7;color:#46586e;font-size:12.5px}
+.cb-rows > div:last-child{border-bottom:0}
+.cb-rows .amt{font-weight:600;color:#15202e;white-space:nowrap}
+.cb-rows .tot{font-weight:700;color:#0b2545;border-top:1px solid #0b2545;border-bottom:0;margin-top:3px;padding-top:6px;font-size:13.5px}
+.cb-rows .tot .amt{color:#0b2545}
+.cb-check{margin:14px 20px 0;padding:11px 13px;border-radius:10px;font-weight:700;font-size:13.5px;text-align:center;background:#e9f7ee;border:1px solid #9fd9b4;color:#17603a}
+.cb-check.short{background:#fdecec;border-color:#f3b4b4;color:#9b2626}
+.cb-check.over{background:#fff6e6;border-color:#f0d08a;color:#8a5a06}
+.cb-check small{display:block;font-weight:400;font-size:10.5px;margin-top:3px;opacity:.9}
+.cb-note{margin:10px 20px 0;font-size:11.5px;color:#46586e;background:#f4f8fc;border:1px solid #dbe8f3;border-radius:9px;padding:8px 11px}
+.cb-foot{text-align:center;font-size:11px;color:#46586e;margin:14px 20px 0;background:#f4f8fc;border:1px solid #dbe8f3;border-radius:10px;padding:9px 12px;line-height:1.6}
+.cb-foot strong{color:#0b2545;font-size:11.5px;letter-spacing:.04em}
+.of-checks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 10px}
+.of-checks label,.of-inline{display:flex;align-items:center;gap:6px;font-size:13px;margin:0;cursor:pointer}
+.of-checks input,.of-inline input{width:auto;margin:0}
+.of-sec{border:1px solid var(--line);border-radius:10px;padding:10px 12px 4px;margin:4px 0 10px;background:rgba(255,255,255,.02)}
+.of-preview{margin-top:8px;padding:9px 12px;border-radius:9px;background:rgba(25,167,196,.12);border:1px solid rgba(25,167,196,.35);font-size:13px;font-weight:600}
+.loy-line{margin:6px 0 8px;padding:8px 11px;border-radius:9px;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.35);font-size:13px;font-weight:600}
+.loy-line.due{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.5);color:#86efac}
+.loy-bar{height:6px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:5px}
+.loy-bar > i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#19a7c4)}
+.loy-mini{display:block;font-size:11px;color:#c4b5fd;margin-top:2px}
+.loy-mini.due{color:#86efac;font-weight:700}
+.uv-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.uv-list button{margin:0}
+.rc-loy{margin:12px 20px 0;padding:8px 12px;border-radius:9px;background:#f3efff;border:1px solid #d9cdfb;color:#3b2a7a;font-size:11.5px;font-weight:700;text-align:center}
+.rc-loy.due{background:#e9f7ee;border-color:#9fd9b4;color:#17603a}
+.stamps{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.stp{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font:800 15px/1 Arial,Helvetica,sans-serif;color:rgba(255,255,255,.32);background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);flex:0 0 auto}
+.stp.on{background:linear-gradient(145deg,#3b8cff,#0b3fa0);color:#fff;border-color:#6aaeff;box-shadow:0 0 0 2px rgba(59,140,255,.18)}
+.stamps.sm{gap:3px}
+.stamps.sm .stp{width:15px;height:15px;font-size:8.5px;border-width:1px;box-shadow:none}
+.stamp-card{margin:6px 0 8px;padding:10px 12px;border-radius:11px;background:rgba(59,140,255,.08);border:1px solid rgba(59,140,255,.3)}
+.stamp-card .st-txt{font-size:12.5px;font-weight:600;margin-top:7px}
+.stamp-card.due{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.5)}
+.stamp-card.due .st-txt{color:#86efac}
+.rc-stamps{margin:12px 20px 0;padding:10px 10px 9px;border-radius:10px;background:#f2f6fc;border:1px solid #d6e2f2;text-align:center}
+.rc-stamps .stamps{justify-content:center;gap:6px}
+.rc-stamps .stp{width:24px;height:24px;font-size:12.5px;color:#aab4c0;background:#e4e9ef;border-color:#d0d8e1;box-shadow:none}
+.rc-stamps .stp.on{background:linear-gradient(145deg,#1f6fd6,#0b3fa0);color:#fff;border-color:#0b3fa0}
+.rc-stamps .st-txt{font-size:10.5px;font-weight:700;color:#0b2545;letter-spacing:.05em;margin-top:7px}
+.rc-stamps.due{background:#e9f7ee;border-color:#9fd9b4}
+.rc-stamps.due .st-txt{color:#17603a}
+.nav-more{display:none!important}
+.more-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.more-list .navtab{flex-direction:column!important;min-height:84px!important;background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--text)!important;font-size:13px!important}
+.more-list .navtab .ico{width:26px!important;height:26px!important}
+.more-list .navtab.active{background:linear-gradient(160deg,#2f80ff,#1a4a99)!important}
+.more-grip{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 14px}
+input,select,textarea{max-width:100%;min-width:0}
+.row > *,.row3 > *,.row4 > *,.toolbar > *{min-width:0}
+input[type=date],input[type=time],input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;min-height:42px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
+@media (max-width:760px){
+  html{-webkit-text-size-adjust:100%}
+  html,body{overflow-x:hidden;max-width:100vw}
+  .row,.row3,.row4{grid-template-columns:minmax(0,1fr)!important}
+  .card,.dialog,.station,.tile{min-width:0;max-width:100%}
+  input,select,textarea{min-height:44px}
+  input[type=checkbox],input[type=radio]{min-height:0}
+  body{padding:0 12px}
+  .wrap{padding:8px 0 calc(88px + env(safe-area-inset-bottom))}
+  input,select,textarea{font-size:16px}
+  .topbar{padding-top:calc(4px + env(safe-area-inset-top));flex-wrap:nowrap}
+  .topbar h1.brand{font-size:21px;margin:0}
+  .topbar .muted{font-size:11px}
+  #whoami{display:none}
+  #signOutBtn{padding:7px 12px;font-size:12px;margin:0}
+  .card{padding:14px;border-radius:12px}
+  /* bottom tab bar */
+  .navtabs{position:fixed;left:0;right:0;bottom:0;z-index:45;margin:0;border-radius:16px 16px 0 0;border-bottom:0;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px;overflow:visible;background:rgba(9,18,34,.97);
+    box-shadow:0 -8px 24px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+  .navtab{flex:1 1 0!important;min-width:0!important;flex-direction:column!important;gap:4px!important;min-height:54px!important;
+    padding:6px 2px!important;font-size:10px!important;letter-spacing:0!important;border-radius:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .navtab .ico{width:22px!important;height:22px!important}
+  .navtabs .nav-sec{display:none!important}
+  .nav-more{display:flex!important}
+  .navtab.active{box-shadow:none!important}
+  .more-list .nav-sec{display:flex!important}
+  body[data-role="viewer"] .more-list .need-owner,body[data-role="staff"] .more-list .need-owner{display:none!important}
+  /* tiles and cards */
+  .tiles{grid-template-columns:1fr 1fr;gap:10px}
+  .tile{min-height:0;padding:13px;gap:5px}
+  .tile .val{font-size:19px}
+  .tile .lbl{font-size:10.5px}
+  .fin-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+  .fin-card{min-height:0;padding:13px 12px 12px 15px}
+  .fin-card .val{font-size:18px}
+  .fin-card .sub{display:none}
+  .grid-cards{grid-template-columns:1fr!important}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .toolbar > div{min-width:0!important;flex:1 1 auto!important}
+  .panel-title{flex-wrap:wrap;gap:8px}
+  .segs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible}
+  .segbtn{flex-direction:column;justify-content:center;gap:5px;min-height:62px;padding:8px 4px;font-size:11px;text-align:center;white-space:normal;line-height:1.15;min-width:0}
+  .segbtn .ico{width:20px;height:20px}
+  /* tables become stacked cards */
+  table:not(.rc-table) thead{display:none}
+  table:not(.rc-table),table:not(.rc-table) tbody{display:block;width:100%}
+  table:not(.rc-table) tr{display:block;border:1px solid var(--line);border-radius:11px;padding:8px 11px;margin:0 0 9px;background:rgba(255,255,255,.025)}
+  table:not(.rc-table) td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0!important;padding:5px 0!important;text-align:right;background:none!important;min-height:0}
+  table:not(.rc-table) td[data-label]::before{content:attr(data-label);color:var(--muted);font-size:11px;font-weight:600;text-align:left;flex:0 0 38%;letter-spacing:.03em}
+  table:not(.rc-table) td[data-label=""]::before{display:none}
+  table:not(.rc-table) td.num{justify-content:space-between}
+  table:not(.rc-table) td[colspan]{justify-content:center;text-align:center}
+  table:not(.rc-table) td.act-cell{flex-wrap:wrap;justify-content:flex-start;gap:6px;padding-top:8px!important}
+  table:not(.rc-table) td.act-cell::before{display:none}
+  table:not(.rc-table) td.act-cell button{margin:0;flex:1 1 auto}
+  .list-scroll,.scroll-x{max-height:none!important;overflow:visible!important}
+  /* dialogs slide up from the bottom */
+  .overlay{align-items:flex-end;padding:0}
+  .dialog{max-width:100%!important;width:100%;border-radius:18px 18px 0 0;max-height:94vh;padding:16px 14px calc(16px + env(safe-area-inset-bottom));border-bottom:0}
+  .dialog .actions{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--card);padding:10px 0 4px;margin-top:10px}
+  .dialog .actions button{flex:1 1 0;margin:0;min-height:44px}
+  .receipt,.cbsheet{font-size:12.5px}
+  .toast-wrap{top:calc(10px + env(safe-area-inset-top));width:calc(100% - 24px)}
+  .toast{text-align:center;font-size:14px}
+  .stp{width:24px;height:24px;font-size:13px}
+  .stamps{gap:5px}
+}
+/* ===== opening animation (app colours) ===== */
+#splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .55s ease,filter .55s ease}
+#splash.out{opacity:0;filter:blur(10px);pointer-events:none}
+.sp-inner{text-align:center;padding:0 16px}
+.sp-logo{width:84px;height:84px;margin:0 auto 22px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#2f80ff,#1a4a99);opacity:0;animation:spLogo .7s ease .05s forwards}
+.sp-logo span{font:900 46px/1 Arial,Helvetica,sans-serif;color:#fff}
+@keyframes spLogo{from{opacity:0;filter:blur(14px);transform:scale(.85)}to{opacity:1;filter:blur(0);transform:none}}
+.sp-title{font:800 clamp(28px,6.8vw,58px)/1.05 Arial,Helvetica,sans-serif;letter-spacing:.06em;color:var(--accent-2);white-space:nowrap}
+.sp-title span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(8px);animation:spLetter .6s ease forwards;animation-delay:calc(.45s + var(--i) * 50ms)}
+@keyframes spLetter{to{opacity:1;filter:blur(0);transform:none}}
+.sp-sub{margin-top:14px;font:600 clamp(11px,2.4vw,14px)/1 Arial,Helvetica,sans-serif;color:var(--muted);letter-spacing:.5em;opacity:0;animation:spSub .7s ease 1.3s forwards}
+@keyframes spSub{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
+.sp-bar{width:min(220px,60vw);height:3px;margin:28px auto 0;border-radius:3px;background:var(--line);overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:var(--accent);animation:spBar 1.9s ease .4s forwards}
+@keyframes spBar{to{width:100%}}
+#splash.reduce *{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+#splash.reduce .sp-bar i{width:100%}
+/* ===== home page ===== */
+.go-home{cursor:pointer}
+.top-actions{display:flex;align-items:center;gap:8px}
+.home-btn{display:inline-flex;align-items:center;gap:6px}
+.home-btn svg{width:16px;height:16px;fill:currentColor}
+body.at-home .navtabs{display:none}
+body.at-home .home-btn{display:none}
+.home-head{margin:4px 0 24px}
+.home-brand{font:800 clamp(34px,5.4vw,60px)/1.05 Arial,Helvetica,sans-serif;letter-spacing:.04em;color:var(--accent-2);text-transform:uppercase}
+.home-tag{font-size:clamp(12px,1.4vw,15px);color:var(--muted);letter-spacing:.35em;margin-top:8px;text-transform:uppercase}
+body.at-home .topbar > div:first-child{visibility:hidden}
+.home-hi{font-size:22px;font-weight:700;color:#e6f2ff}
+.home-date{font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.05em}
+.home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.home-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:150px;padding:20px 18px;margin:0;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--text);cursor:pointer;
+  opacity:0;transform:translateY(12px);animation:htIn .4s ease forwards;animation-delay:var(--d);transition:transform .15s,border-color .15s,background .15s}
+.home-tile:hover{transform:translateY(-2px);border-color:var(--accent);background:#182b4b}
+.home-tile:active{transform:scale(.98)}
+@keyframes htIn{to{opacity:1;transform:none}}
+.ht-ico{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#2f80ff,#1a4a99);margin-bottom:auto}
+.ht-ico .ico{width:28px!important;height:28px!important;fill:#fff!important}
+.ht-lbl{font-size:16px;font-weight:700;margin-top:14px}
+.ht-cap{font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+@media (max-width:1000px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:761px){
+  .home-grid{grid-auto-rows:minmax(180px,calc((100vh - 310px) / 2));gap:18px}
+  .home-tile{min-height:0;padding:26px 24px;border-radius:16px}
+  .ht-ico{width:72px;height:72px;border-radius:18px}
+  .ht-ico .ico{width:38px!important;height:38px!important}
+  .ht-lbl{font-size:22px;margin-top:18px}
+  .ht-cap{font-size:13.5px}
+}
+@media (min-width:761px) and (max-width:1000px){.home-grid{grid-auto-rows:minmax(170px,calc((100vh - 310px) / 4))}}
+@media (max-width:760px){
+  .home-grid{gap:10px}
+  .home-tile{min-height:128px;padding:14px 13px}
+  .ht-ico{width:44px;height:44px;border-radius:12px}
+  .ht-ico .ico{width:24px!important;height:24px!important}
+  .ht-lbl{font-size:14px;margin-top:10px}
+  .ht-cap{font-size:10.5px}
+  .home-brand{font-size:30px}
+  .home-tag{letter-spacing:.25em}
+  .home-btn span{display:none}
+  .home-btn{padding:7px 10px}
+  body.at-home .wrap{padding-bottom:24px}
+}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <div class="sp-inner">
+    <div class="sp-logo"><span>V</span></div>
+    <div class="sp-title" data-text="THE CLUB VORZA"><span style="--i:0">T</span><span style="--i:1">H</span><span style="--i:2">E</span><span style="--i:3">&nbsp;</span><span style="--i:4">C</span><span style="--i:5">L</span><span style="--i:6">U</span><span style="--i:7">B</span><span style="--i:8">&nbsp;</span><span style="--i:9">V</span><span style="--i:10">O</span><span style="--i:11">R</span><span style="--i:12">Z</span><span style="--i:13">A</span></div>
+    <div class="sp-sub">ENTER THE GAME</div>
+    <div class="sp-bar"><i></i></div>
+  </div>
+</div>
+<script>
+(function () {
+  var s = document.getElementById("splash");
+  if (!s) return;
+  if (/\/receipt\//.test(location.pathname) || /[?&]r=/.test(location.search)) { s.remove(); return; }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) s.classList.add("reduce");
+  var done = function () {
+    if (!s || s.classList.contains("out")) return;
+    s.classList.add("out");
+    setTimeout(function () { if (s && s.parentNode) s.parentNode.removeChild(s); }, 650);
+  };
+  setTimeout(done, reduce ? 700 : 2600);
+  s.addEventListener("click", done);
+})();
+</script>
 <div class="wrap">
 
   <!-- ================= LOGIN ================= -->
+  <div id="publicView" class="hidden" style="max-width:460px;margin:24px auto;padding:0 12px;">
+    <div id="publicBody" class="receipt"></div>
+    <div class="no-print" style="margin-top:14px;text-align:center;">
+      <button id="pubPrint" class="secondary">Print or save as PDF</button>
+      <p class="muted" style="font-size:13px;margin-top:8px;">To keep a picture of this receipt, take a screenshot.</p>
+    </div>
+  </div>
+
   <div id="loginView" class="card login-card">
     <h1 class="brand">The Club Vorza</h1>
     <p class="muted" style="margin:4px 0 14px;">Sign in with your username and password</p>
@@ -152,7 +445,7 @@
     <input id="lgPass" type="password" autocomplete="current-password">
     <div style="display:flex;align-items:center;gap:8px;margin-top:12px;">
       <input id="lgKeep" type="checkbox" checked>
-      <label for="lgKeep" style="margin:0;color:var(--text);">Keep me signed in on this computer</label>
+      <label for="lgKeep" style="margin:0;color:var(--text);">Keep me signed in on this device</label>
     </div>
     <button id="lgBtn">Sign in</button>
     <div id="lgMsg" class="msg"></div>
@@ -162,11 +455,12 @@
   <div id="appView" class="hidden">
     <div class="topbar">
       <div>
-        <h1 class="brand">The Club Vorza</h1>
-        <div class="muted">Puthanathani, Malappuram, Kerala</div>
+        <h1 class="brand go-home" title="Home">The Club Vorza</h1>
+        <div class="muted">Enter the game</div>
       </div>
-      <div>
+      <div class="top-actions">
         <span id="whoami" class="muted acct-link" style="margin-right:10px;" title="Account details"></span>
+        <button id="homeBtn" class="secondary home-btn" title="Home"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg><span>Home</span></button>
         <button id="signOutBtn" class="secondary">Sign out</button>
       </div>
     </div>
@@ -175,15 +469,54 @@
       <button class="card hov navtab" data-view="dashboard">
         <svg class="ico" viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>Dashboard</button>
       <button class="card hov navtab" data-view="playground">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.6 1.5L15 14H9l-1.4 1.5A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/></svg>Play Ground</button>
+        <svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 7.5h10a5 5 0 0 1 5 5V14a2.6 2.6 0 0 1-4.8 1.4l-1.6-1.6H8.4l-1.6 1.6A2.6 2.6 0 0 1 2 14v-1.5a5 5 0 0 1 5-5zM6 10v1.3H4.7v1.4H6V14h1.4v-1.3h1.3v-1.4H7.4V10zm9.6.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2.2 2.1a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Play Ground</button>
       <button class="card hov navtab" data-view="billing">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6v2H9zm0 4h6v2H9z"/></svg>Billing</button>
-      <button class="card hov navtab" data-view="store">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zm9 4v9m0-9L5 7.6M12 11l7-3.4"/></svg>Inventory</button>
-      <button class="card hov navtab" data-view="accounts">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>Financial</button>
-      <button class="card hov navtab need-owner" data-view="backup">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zm3 0v6h9V3zm1 10h8v6H8z"/></svg>Backup</button>
+        <svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 2h14v20l-3-2-2 1.4L12 20l-2 1.4L8 20l-3 2zM8 7h8v1.8H8zm0 4h8v1.8H8zm0 4h5v1.8H8z"/></svg>Billing</button>
+      <button class="card hov navtab" data-view="offers">
+        <svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h8.6L21 12.4 12.4 21 3 11.6zm4.5 2.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>Offers</button>
+      <button class="card hov navtab nav-sec" data-view="store">
+        <svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2l9 4.2v11.6L12 22l-9-4.2V6.2zm0 2.3L6 7l6 2.7L18 7zM5 8.8v7.7l6 2.8v-7.7zm14 0l-6 2.8v7.7l6-2.8z"/></svg>Inventory</button>
+      <button class="card hov navtab nav-sec" data-view="accounts">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 19.2h18V21H3zM4.5 10h3v8h-3zm5-5h3v13h-3zm5 8h3v5h-3zm5-11h3v16h-3z"/></svg>Financial</button>
+      <button class="card hov navtab nav-sec" data-view="dayclose">
+        <svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.5 4h19v16h-19zm2 2v12h15V6zm7.5 1.6a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8zm0 2a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/></svg>Day Close</button>
+      <button class="card hov navtab need-owner nav-sec" data-view="backup">
+        <svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3.5 3h13L20.5 7v14h-17zm3 1.8v4.4h8V4.8zm1.5 8.4h8v6h-8z"/></svg>Backup</button>
+      <button class="card hov navtab nav-more" id="navMore" type="button">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M5 10.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm7 0a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm7 0a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/></svg>More</button>
+    </div>
+
+    <!-- ============ DAY CLOSE ============ -->
+    <div id="view-dayclose" class="hidden">
+      <div class="card" style="padding:12px;">
+        <div class="toolbar">
+          <div><label for="dcDate">Closing date</label><input id="dcDate" type="date"></div>
+          <div style="flex:0;min-width:auto;"><button id="dcRefresh" style="margin-top:0;">Show</button></div>
+        </div>
+      </div>
+      <div class="fin-grid" id="dcTiles" style="margin-bottom:16px;"></div>
+      <div class="card">
+        <div class="panel-title"><h2>Count the Cash Box</h2></div>
+        <div class="row">
+          <div><label for="dcCounted">Cash counted in the box (&#8377;)</label><input id="dcCounted" type="number" min="0" step="0.01" placeholder="0.00"></div>
+          <div><label for="dcNotes">Notes</label><input id="dcNotes" type="text" placeholder="e.g. 200 given to Shahid for tea"></div>
+        </div>
+        <div id="dcDiffBox" class="dc-diff">Enter the counted cash to see the difference.</div>
+        <div class="actions" style="justify-content:flex-start;">
+          <button id="dcSave" class="need-entry">Save Day Close</button>
+          <button id="dcWhats" class="secondary">Closing Balance</button>
+        </div>
+        <div id="dcMsg" class="msg"></div>
+      </div>
+      <div class="card">
+        <div class="panel-title"><h2>Renewals and Reminders</h2><button id="rnAddBtn" class="need-owner" style="margin-top:0;">Add Reminder</button></div>
+        <div class="list-scroll"><table><thead><tr><th>What</th><th>Category</th><th>Due</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead><tbody id="rnRows"></tbody></table></div>
+        <div id="rnMsg" class="msg"></div>
+      </div>
+      <div class="card">
+        <div class="panel-title"><h2>Past Day Closings</h2></div>
+        <div class="list-scroll"><table><thead><tr><th>Date</th><th class="num">Cash In</th><th class="num">UPI In</th><th class="num">Book Cash</th><th class="num">Counted</th><th class="num">Difference</th><th>Notes</th></tr></thead><tbody id="dcHistRows"></tbody></table></div>
+      </div>
     </div>
 
     <!-- ============ BACKUP (owner only) ============ -->
@@ -253,7 +586,8 @@
           <div><label for="bkPhone">Mobile number (required)</label><input id="bkPhone" type="tel" list="custList" autocomplete="off"></div>
         </div>
         <datalist id="custList"></datalist>
-        <label for="bkCategory">Customer category (automatic)</label>
+        <div id="bkLoyal" class="stamp-card hidden"></div>
+        <label for="bkCategory">Customer category</label>
         <select id="bkCategory"><option>New</option><option>Regular</option><option>Valuable</option><option>VIP</option><option>Corporate</option></select>
         <div id="bkCheck" class="msg"></div>
         <button id="bkSave">Save Booking</button>
@@ -269,10 +603,10 @@
         <div id="pgMsg" class="msg"></div>
 
         <h2 style="margin-top:14px;">Stations for <span id="bkDayLabel"></span></h2>
-        <div class="hint" style="margin-bottom:10px;">Green: free time on this date. Red: fully booked. Select a station to see its hours.</div>
         <div class="station-tiles" id="stationTiles"></div>
 
         <h2 style="margin-top:18px;">Live Stations</h2>
+        <label class="sound-row"><input id="pgSound" type="checkbox" checked> Alert me when a paid hour is finished</label>
         <div class="grid-cards" id="stationCards"></div>
 
         <div class="panel-title" style="margin-top:18px;"><h2 style="margin:0;">Booking History</h2><button id="bkRefresh" class="secondary" style="margin-top:0;">Refresh</button></div>
@@ -324,6 +658,33 @@
           </table>
         </div>
         <div id="billMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <!-- ============ HOME ============ -->
+    <div id="view-home" class="hidden">
+      <div class="home-head">
+        <div class="home-brand">The Club Vorza</div>
+        <div class="home-tag">Enter the game</div>
+        <div class="home-date" id="homeDate"></div>
+      </div>
+      <div class="home-grid" id="homeGrid"></div>
+    </div>
+
+    <!-- ============ OFFERS ============ -->
+    <div id="view-offers" class="hidden">
+      <div class="card">
+        <div class="panel-title"><h2>Offers</h2><button id="ofNewBtn" class="need-entry" style="margin-top:0;">New Offer</button></div>
+        <div class="list-scroll"><table><thead><tr><th>Offer</th><th>Rule</th><th>Games</th><th>From</th><th>Until</th><th>Status</th><th></th></tr></thead><tbody id="ofRows"></tbody></table></div>
+        <div id="ofMsg" class="msg"></div>
+      </div>
+      <div class="card">
+        <div class="panel-title"><h2>Full Stamp Cards</h2></div>
+        <div class="list-scroll"><table><thead><tr><th>Customer</th><th>Mobile</th><th>Stamp card</th><th>Vouchers due</th><th></th></tr></thead><tbody id="ofDueRows"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="panel-title"><h2>Vouchers</h2></div>
+        <div class="list-scroll"><table><thead><tr><th>Code</th><th>Customer</th><th>Given</th><th>Valid till</th><th>Status</th><th class="num">Free value</th></tr></thead><tbody id="ofVouRows"></tbody></table></div>
       </div>
     </div>
 
@@ -379,7 +740,6 @@
           <div><label for="finPreset">Quick period</label><select id="finPreset"><option value="">Choose dates below</option><option value="today">Today</option><option value="month">This month</option><option value="year">This year</option><option value="all">All to date</option></select></div>
           <div style="flex:0;min-width:auto;"><button id="finRefresh" style="margin-top:0;">Show</button></div>
         </div>
-        <div class="hint">Balances are as of the "to" date. Profit and loss and cash flow cover the period between the two dates.</div>
         <div id="finMsg" class="msg"></div>
       </div>
       <div data-g="acc" data-k="tb">
@@ -404,9 +764,6 @@
         <div class="card" style="padding:12px;">
           <div class="toolbar">
             <div><label for="exSearch">Search</label><input id="exSearch" type="search" placeholder="Description, category or reference"></div>
-            <div><label for="exFrom">From</label><input id="exFrom" type="date"></div>
-            <div><label for="exTo">To</label><input id="exTo" type="date"></div>
-            <div style="flex:0;min-width:auto;"><button id="exClear" class="secondary" style="margin-top:0;">Clear</button></div>
           </div>
         </div>
         <div class="tiles">
@@ -434,8 +791,7 @@
           <div class="tiles" id="capTiles"></div>
           <div class="card">
             <div class="panel-title"><h2>Partner Investments</h2><button id="capAddBtn" class="need-owner" style="margin-top:0;">Add Capital Entry</button></div>
-            <div class="hint" style="margin-bottom:8px;">Select a partner to see every entry they have made.</div>
-            <div class="list-scroll"><table><thead><tr><th>Partner</th><th class="num">Entries</th><th class="num">Invested</th><th class="num">Withdrawn</th><th class="num">Net Investment</th><th></th></tr></thead><tbody id="capRows"></tbody></table></div>
+              <div class="list-scroll"><table><thead><tr><th>Partner</th><th class="num">Entries</th><th class="num">Invested</th><th class="num">Withdrawn</th><th class="num">Net Investment</th><th></th></tr></thead><tbody id="capRows"></tbody></table></div>
             <div id="capMsg" class="msg"></div>
           </div>
         </div>
@@ -452,8 +808,7 @@
 
       <div data-g="acc" data-k="assets" class="hidden">
         <div class="card">
-          <div class="panel-title"><h2>Deposits (refundable, not depreciated)</h2><button id="depAddBtn" class="need-owner" style="margin-top:0;">Add Deposit</button></div>
-          <div class="hint" style="margin-bottom:8px;">Money paid and expected back, such as a room or rent advance. It is shown as an asset until refunded.</div>
+          <div class="panel-title"><h2>Deposits</h2><button id="depAddBtn" class="need-owner" style="margin-top:0;">Add Deposit</button></div>
           <div class="list-scroll"><table><thead><tr><th>Date</th><th>Name</th><th>Paid To</th><th>Paid By</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead><tbody id="depRows"></tbody></table></div>
           <div id="depMsg" class="msg"></div>
         </div>
@@ -491,6 +846,86 @@
   <div class="actions"><button id="finClose" class="secondary">Close</button></div>
 </div></div>
 
+<div id="ofModal" class="overlay hidden"><div class="dialog" style="max-width:560px;">
+  <h2 id="ofTitle">New Offer</h2>
+  <div class="row"><div><label for="ofName">Offer name</label><input id="ofName" type="text" placeholder="e.g. Happy Hours"></div>
+  <div><label for="ofType">Offer type</label><select id="ofType">
+    <option value="loyalty">Loyalty free hour</option><option value="happy_hour">Happy hours</option>
+    <option value="date_offer">Festival / date offer</option><option value="play_more">Play more, get free time</option></select></div></div>
+  <label>Games</label>
+  <div class="of-checks" id="ofGames">
+    <label><input type="checkbox" value="ps5" checked> PS5</label><label><input type="checkbox" value="vr" checked> VR</label>
+    <label><input type="checkbox" value="snooker" checked> Snooker</label><label><input type="checkbox" value="pool" checked> Pool</label>
+  </div>
+  <div id="ofSecLoyalty" class="of-sec">
+    <div class="row"><div><label for="ofHours">Stamps on the card</label><input id="ofHours" type="number" min="2" max="30" step="1" value="10"></div>
+    <div><label for="ofStampBy">One stamp for</label><select id="ofStampBy"><option value="hour">Every hour played</option><option value="visit">Every visit</option></select></div></div>
+    <div class="row"><div><label for="ofLFree">Free voucher (minutes)</label><input id="ofLFree" type="number" min="1" step="5" value="60"></div>
+    <div class="hint" style="align-self:end">Card never resets. Voucher valid 1 month from the day given.</div></div>
+  </div>
+  <div id="ofSecHappy" class="of-sec hidden">
+    <label>Days</label>
+    <div class="of-checks" id="ofDays">
+      <label><input type="checkbox" value="1" checked> Mon</label><label><input type="checkbox" value="2" checked> Tue</label><label><input type="checkbox" value="3" checked> Wed</label>
+      <label><input type="checkbox" value="4" checked> Thu</label><label><input type="checkbox" value="5" checked> Fri</label><label><input type="checkbox" value="6"> Sat</label><label><input type="checkbox" value="0"> Sun</label>
+    </div>
+    <div class="row"><div><label for="ofFrom">From</label><input id="ofFrom" type="time" value="11:00"></div><div><label for="ofTo">To</label><input id="ofTo" type="time" value="16:00"></div></div>
+    <div class="row"><div><label for="ofHMode">Price</label><select id="ofHMode"><option value="percent">% off</option><option value="rate">Special rate per hour (&#8377;)</option></select></div>
+    <div><label for="ofHValue">Value</label><input id="ofHValue" type="number" min="0" step="1" placeholder="20"></div></div>
+  </div>
+  <div id="ofSecDate" class="of-sec hidden">
+    <div class="row"><div><label for="ofDMode">Price</label><select id="ofDMode"><option value="percent">% off</option><option value="amount">&#8377; off per bill</option></select></div>
+    <div><label for="ofDValue">Value</label><input id="ofDValue" type="number" min="0" step="1" placeholder="15"></div></div>
+  </div>
+  <div id="ofSecPlay" class="of-sec hidden">
+    <div class="row"><div><label for="ofPlay">Play minutes</label><input id="ofPlay" type="number" min="1" step="5" value="120"></div>
+    <div><label for="ofPFree">Free minutes</label><input id="ofPFree" type="number" min="1" step="5" value="30"></div></div>
+    <label class="of-inline"><input id="ofRepeat" type="checkbox" checked> Repeat (play 4h, get 1h free)</label>
+  </div>
+  <div class="row"><div><label for="ofEnd">Ends on</label><input id="ofEnd" type="datetime-local"></div>
+  <div><label for="ofNotes">Notes</label><input id="ofNotes" type="text"></div></div>
+  <div id="ofPreview" class="of-preview"></div>
+  <div id="ofDlgMsg" class="msg"></div>
+  <div class="actions"><button id="ofCancel" class="secondary">Cancel</button><button id="ofSave">Save as Draft</button></div>
+</div></div>
+
+<div id="isModal" class="overlay hidden"><div class="dialog" style="max-width:420px;">
+  <h2 id="isTitle">Issue Offer</h2>
+  <label for="isStart">Starts from</label><input id="isStart" type="datetime-local">
+  <div class="hint">Billing uses this offer automatically from this time.</div>
+  <div id="isMsg" class="msg"></div>
+  <div class="actions"><button id="isCancel" class="secondary">Cancel</button><button id="isSave">Issue Offer</button></div>
+</div></div>
+
+<div id="uvModal" class="overlay hidden"><div class="dialog" style="max-width:420px;">
+  <h2 id="uvTitle">Use Free Voucher</h2>
+  <div id="uvList" class="uv-list"></div>
+  <label for="uvCode">Voucher code</label><input id="uvCode" type="text" placeholder="VZ-XXXXX" autocomplete="off">
+  <div id="uvMsg" class="msg"></div>
+  <div class="actions"><button id="uvCancel" class="secondary">Cancel</button><button id="uvSave">Use Voucher</button></div>
+</div></div>
+
+<div id="moreSheet" class="overlay hidden"><div class="dialog more-sheet">
+  <div class="more-grip"></div>
+  <div id="moreList" class="more-list"></div>
+  <div class="actions"><button id="moreClose" class="secondary">Close</button></div>
+</div></div>
+
+<div id="cbModal" class="overlay hidden"><div class="dialog" style="max-width:460px;">
+  <div id="cbSheet" class="cbsheet"></div>
+  <div id="cbHint" class="msg no-print"></div>
+  <div class="actions no-print"><button id="cbShare">Share Closing Balance</button><button id="cbPrint" class="secondary">Print</button><button id="cbClose" class="secondary">Close</button></div>
+</div></div>
+
+<div id="rnModal" class="overlay hidden"><div class="dialog">
+  <h2 id="rnTitle">Add Reminder</h2>
+  <div class="row"><div><label for="rnName">What is due</label><input id="rnName" type="text" placeholder="Wi-Fi renewal"></div><div><label for="rnCategory">Category</label><input id="rnCategory" type="text" placeholder="Internet, Rent, Licence"></div></div>
+  <div class="row3"><div><label for="rnDue">Due date</label><input id="rnDue" type="date"></div><div><label for="rnAmount">Amount (&#8377;)</label><input id="rnAmount" type="number" min="0" step="0.01"></div><div><label for="rnDays">Remind me before (days)</label><input id="rnDays" type="number" min="1" step="1" value="7"></div></div>
+  <label for="rnNotes">Notes</label><input id="rnNotes" type="text">
+  <div id="rnDlgMsg" class="msg"></div>
+  <div class="actions"><button id="rnCancel" class="secondary">Cancel</button><button id="rnSave">Save Reminder</button></div>
+</div></div>
+
 <div id="detailModal" class="overlay hidden"><div class="dialog" style="max-width:840px;"><h2 id="dtTitle">Details</h2><div id="dtBody"></div><div class="actions"><button id="dtClose" class="secondary">Close</button></div></div></div>
 
 <div id="noticeModal" class="overlay hidden"><div class="dialog" style="max-width:440px;"><h2 id="ntTitle">Message</h2><p id="ntText" style="margin:6px 0 0;white-space:pre-line;"></p><div class="actions"><button id="ntOk">OK</button></div></div></div>
@@ -506,7 +941,9 @@
   <div class="kv"><span>Rate</span><span id="ssRate"></span></div>
   <div class="kv"><span>Start time</span><span id="ssTime"></span></div>
   <div id="ssEndWrap" class="row hidden" style="margin-top:8px;"><div><label for="ssEnd">Booking end time (change if needed)</label><input id="ssEnd" type="time"></div><div></div></div>
-  <div class="row" style="margin-top:8px;"><div><label for="ssName">Customer name</label><input id="ssName" type="text"></div><div><label for="ssPhone">Phone number</label><input id="ssPhone" type="tel"></div></div>
+  <div class="row" style="margin-top:8px;"><div><label for="ssName">Customer name</label><input id="ssName" type="text"></div><div class="sugg"><label for="ssPhone">Phone number</label><input id="ssPhone" type="tel" autocomplete="off" placeholder="Type 4 digits to search"><div id="ssSugg" class="sugg-list hidden"></div></div></div>
+  <div id="ssKnown" class="hint hidden"></div>
+  <div id="ssLoyal" class="stamp-card hidden"></div>
   <label for="ssCategory">Customer category</label>
   <select id="ssCategory"><option>New</option><option>Regular</option><option>Valuable</option><option>VIP</option><option>Corporate</option></select>
   <div id="ssMsg" class="msg"></div>
@@ -517,12 +954,27 @@
 
 <div id="itemModal" class="overlay hidden"><div class="dialog" style="max-width:480px;"><h2 id="itemTitle">Add Item to Bill</h2><label for="itemProduct">Product</label><select id="itemProduct"></select><label for="itemQty">Quantity</label><input id="itemQty" type="number" min="1" step="1" value="1"><div id="itemMsg" class="msg"></div><div class="actions"><button id="itemCancel" class="secondary">Cancel</button><button id="itemSave">Add to Bill</button></div></div></div>
 
+<div id="discModal" class="overlay hidden"><div class="dialog">
+  <h2 id="discTitle">Give Discount</h2>
+  <div class="kv"><span>Bill amount</span><span id="discSubtotal">-</span></div>
+  <div class="kv"><span>Already paid</span><span id="discPaid">-</span></div>
+  <div class="row3">
+    <div><label for="discAmount">Discount (₹)</label><input id="discAmount" type="number" min="0" step="0.01"></div>
+    <div><label for="discMinutes">Or free minutes</label><input id="discMinutes" type="number" min="0" step="1" placeholder="e.g. 10"></div>
+    <div><label for="discReason">Reason</label><input id="discReason" type="text" placeholder="Extra time to finish the game"></div>
+  </div>
+  <div class="hint" id="discHint">Enter an amount, or enter free minutes and the amount is worked out from the hourly rate.</div>
+  <div class="kv"><span>New bill total</span><span class="big" id="discNewTotal">-</span></div>
+  <div id="discMsg" class="msg"></div>
+  <div class="actions"><button id="discCancel" class="secondary">Cancel</button><button id="discSave">Apply Discount</button></div>
+</div></div>
+
 <div id="payModal" class="overlay hidden"><div class="dialog">
   <h2 id="payTitle">Record Payment</h2>
   <div class="row3">
     <div><label for="payAmount">Amount received (₹)</label><input id="payAmount" type="number" min="0" step="0.01"></div>
     <div><label for="payMethod">Payment method</label><select id="payMethod"><option value="cash">Cash</option><option value="upi">UPI</option></select></div>
-    <div><label for="payRef">Reference (optional)</label><input id="payRef" type="text"></div>
+    <div><label for="payRef">Reference</label><input id="payRef" type="text"></div>
   </div>
   <div class="hint" id="payHint"></div>
   <div id="payMsg" class="msg"></div>
@@ -542,7 +994,7 @@
   </div>
   <div class="row"><div><label for="exSpread">Spread over (months)</label><input id="exSpread" type="number" min="1" max="120" step="1" value="1"></div><div><label for="exSpreadStart">Cover starts</label><input id="exSpreadStart" type="date"></div></div>
     <div class="hint">Leave months as 1 for a normal expense. For something paid in advance, such as 6 months of Wi-Fi, enter 6. The money leaves now, and the cost is shared day by day across those months.</div>
-    <label for="exRef">Reference number (optional)</label><input id="exRef" type="text">
+    <label for="exRef">Reference number</label><input id="exRef" type="text">
   <div id="exMsg" class="msg"></div>
   <div class="actions"><button id="exCancel" class="secondary">Cancel</button><button id="exSave">Save Expense</button></div>
 </div></div>
@@ -592,9 +1044,9 @@
 <div id="productModal" class="overlay hidden"><div class="dialog">
   <h2 id="pmTitle">Add Product</h2>
   <label for="pmName">Product name</label><input id="pmName" type="text">
-  <div class="row"><div><label for="pmCategory">Category</label><select id="pmCategory"><option value="snacks">Snacks</option><option value="drinks">Drinks</option><option value="other">Other</option></select></div><div><label for="pmSku">SKU / reference (optional)</label><input id="pmSku" type="text"></div></div>
+  <div class="row"><div><label for="pmCategory">Category</label><select id="pmCategory"><option value="snacks">Snacks</option><option value="drinks">Drinks</option><option value="other">Other</option></select></div><div><label for="pmSku">SKU / reference</label><input id="pmSku" type="text"></div></div>
   <div class="row"><div><label for="pmPurchase">Purchase price (₹)</label><input id="pmPurchase" type="number" min="0" step="0.01"></div><div><label for="pmSelling">Selling price (₹)</label><input id="pmSelling" type="number" min="0" step="0.01"></div></div>
-  <div class="row"><div><label for="pmSupplier">Supplier (optional)</label><input id="pmSupplier" type="text"></div><div><label for="pmLow">Low stock alert at</label><input id="pmLow" type="number" min="0" step="1" value="5"></div></div>
+  <div class="row"><div><label for="pmSupplier">Supplier</label><input id="pmSupplier" type="text"></div><div><label for="pmLow">Low stock alert at</label><input id="pmLow" type="number" min="0" step="1" value="5"></div></div>
   <div id="pmOpeningWrap" class="row"><div><label for="pmOpening">Opening stock quantity</label><input id="pmOpening" type="number" min="0" step="1" value="0"></div><div></div></div>
   <div id="pmActiveWrap" class="hidden" style="margin-top:10px;display:flex;align-items:center;gap:8px;"><input id="pmActive" type="checkbox"><label for="pmActive" style="margin:0;color:var(--text);">Active (shown in the store and on bills)</label></div>
   <div id="pmMsg" class="msg"></div>
@@ -608,7 +1060,7 @@
   <div style="display:flex;gap:16px;margin-top:12px;"><label style="margin:0;color:var(--text);"><input type="radio" name="smType" value="add" checked> Add Stock</label><label style="margin:0;color:var(--text);"><input type="radio" name="smType" value="remove"> Remove Stock</label></div>
   <div class="row"><div><label for="smQty">Quantity</label><input id="smQty" type="number" min="1" step="1"></div><div><label for="smCost">Purchase price per unit (₹)</label><input id="smCost" type="number" min="0" step="0.01"></div></div>
   <div class="row"><div><label for="smMethod">Paid by</label><select id="smMethod"><option value="cash">Cash</option><option value="bank">UPI/BANK</option></select>
-    <label for="smSupplier">Supplier (optional)</label><input id="smSupplier" type="text"></div><div><label for="smRef">Reference or remarks</label><input id="smRef" type="text"></div></div>
+    <label for="smSupplier">Supplier</label><input id="smSupplier" type="text"></div><div><label for="smRef">Reference or remarks</label><input id="smRef" type="text"></div></div>
   <div class="preview" id="smPreview">Enter a quantity to see the new stock.</div>
   <div id="smMsg" class="msg"></div>
   <div class="actions"><button id="smCancel" class="secondary">Cancel</button><button id="smSave">Save</button></div>
@@ -618,7 +1070,7 @@
   <h2 id="imTitle">Add Inventory Item</h2>
   <label for="imName">Item name</label><input id="imName" type="text">
   <div class="row"><div><label for="imUnit">Unit (kg, litre, pcs, box)</label><input id="imUnit" type="text" value="pcs"></div><div><label for="imReorder">Reorder when stock falls to</label><input id="imReorder" type="number" min="0" step="0.001" value="0"></div></div>
-  <div class="row"><div><label for="imCost">Unit cost (₹)</label><input id="imCost" type="number" min="0" step="0.01" value="0"></div><div><label for="imSupplier">Supplier (optional)</label><input id="imSupplier" type="text"></div></div>
+  <div class="row"><div><label for="imCost">Unit cost (₹)</label><input id="imCost" type="number" min="0" step="0.01" value="0"></div><div><label for="imSupplier">Supplier</label><input id="imSupplier" type="text"></div></div>
   <div id="imOpeningWrap" class="row"><div><label for="imOpening">Opening quantity</label><input id="imOpening" type="number" min="0" step="0.001" value="0"></div><div></div></div>
   <div id="imActiveWrap" class="hidden" style="margin-top:10px;display:flex;align-items:center;gap:8px;"><input id="imActive" type="checkbox"><label for="imActive" style="margin:0;color:var(--text);">Active</label></div>
   <div id="imMsg" class="msg"></div>
@@ -645,7 +1097,7 @@
   <div class="row3">
       <div><label for="amDep">Depreciation % per year</label><input id="amDep" type="number" min="0" max="100" step="0.01" value="0"></div>
       <div><label for="amResidual">Residual value (₹)</label><input id="amResidual" type="number" min="0" step="0.01" value="0"></div>
-      <div><label for="amLife">Useful life (years, optional)</label><input id="amLife" type="number" min="0" step="0.5"></div>
+      <div><label for="amLife">Useful life (years)</label><input id="amLife" type="number" min="0" step="0.5"></div>
       <div><label for="amMethod">Paid by</label><select id="amMethod"><option value="cash">Cash</option><option value="bank">UPI/BANK</option></select></div>
     </div>
     <label for="amNotes">Notes</label><textarea id="amNotes"></textarea>
@@ -727,9 +1179,10 @@
   <div class="actions"><button id="repayCancel" class="secondary">Cancel</button><button id="repaySave">Save Repayment</button></div>
 </div></div>
 
-<div id="receiptModal" class="overlay hidden"><div class="dialog" style="max-width:440px;"><div id="receiptBody" class="receipt"></div><div id="rcHint" class="msg no-print"></div><div class="no-print" style="display:flex;align-items:center;gap:8px;margin-top:6px;"><input id="rcAuto" type="checkbox"><label for="rcAuto" style="margin:0;">Open WhatsApp automatically after a payment</label></div><div class="actions no-print"><button id="rcClose" class="secondary">Close</button><button id="rcWhats">Send on WhatsApp</button><button id="rcPrint">Print Receipt</button></div></div></div>
+<div id="receiptModal" class="overlay hidden"><div class="dialog" style="max-width:440px;"><div id="receiptBody" class="receipt"></div><div id="rcHint" class="msg no-print"></div><div class="actions no-print"><button id="rcImage">Share Receipt</button><button id="rcPrint" class="secondary">Print</button><button id="rcClose" class="secondary">Close</button></div></div></div>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
   const SUPABASE_URL = "https://jqkoowulqdoetmebnqui.supabase.co";
@@ -806,6 +1259,44 @@
       $("cfYes").onclick = () => done(true); $("cfNo").onclick = () => done(false);
     });
   }
+  function istHour(iso) {
+    const t = new Date(iso);
+    if (isNaN(t)) return 0;
+    const n = parseInt(t.toLocaleString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hour12: false }), 10);
+    return isNaN(n) ? 0 : (n % 24);
+  }
+  function hourLabel(h) { const ap = h < 12 ? "AM" : "PM"; const k = h % 12 === 0 ? 12 : h % 12; return k + " " + ap; }
+  function barChart(rows, alt) {
+    if (!rows.length) return "<div class='muted'>No sessions recorded yet.</div>";
+    const max = Math.max.apply(null, rows.map(r => r.value).concat([1]));
+    return "<div class='bars'>" + rows.map(r =>
+      "<div class='bar-row'><div class='bar-lbl'>" + esc(r.label) + "</div><div class='bar-track'><div class='bar-fill" +
+      (alt ? " alt" : "") + "' style='width:" + Math.max(2, Math.round(r.value / max * 100)) + "%'></div></div><div class='bar-val'>" +
+      r.value + "</div></div>").join("") + "</div>";
+  }
+  async function loadActivityCharts() {
+    const box = $("actCharts");
+    if (!box) return;
+    let rows;
+    try { rows = await api("sessions?select=station_id,started_at&order=started_at.desc&limit=2000") || []; }
+    catch (e) { box.innerHTML = "<div class='muted'>Usage charts unavailable: " + esc(e.message) + "</div>"; return; }
+    if (!rows.length) { box.innerHTML = "<div class='muted'>No sessions recorded yet, so there is nothing to chart.</div>"; return; }
+    const stName = id => (stationsCache.find(x => x.id === id) || {}).name || "Unknown";
+    const byHour = {};
+    rows.forEach(r => { const h = istHour(r.started_at); byHour[h] = (byHour[h] || 0) + 1; });
+    const hours = Object.keys(byHour).map(Number).sort((a, b) => a - b)
+      .map(h => ({ label: hourLabel(h), value: byHour[h] }));
+    const byStation = {};
+    rows.forEach(r => { const n = stName(r.station_id); byStation[n] = (byStation[n] || 0) + 1; });
+    const games = Object.keys(byStation).map(n => ({ label: n, value: byStation[n] }))
+      .sort((a, b) => b.value - a.value).slice(0, 12);
+    const peak = hours.slice().sort((a, b) => b.value - a.value)[0];
+    box.innerHTML =
+      "<div class='chart-wrap'><h3>Peak hours</h3>" + barChart(hours) +
+      "<div class='hint'>Sessions counted by the hour they started" + (peak ? ". Busiest hour: " + esc(peak.label) : "") + ".</div></div>" +
+      "<div class='chart-wrap'><h3>Most used games</h3>" + barChart(games, true) +
+      "<div class='hint'>Based on the last " + rows.length + " sessions.</div></div>";
+  }
   function openDetail(title, html) { $("dtTitle").textContent = title; $("dtBody").innerHTML = html; $("detailModal").classList.remove("hidden"); }
   $("dtClose").addEventListener("click", () => $("detailModal").classList.add("hidden"));
   function cell(text, cls) { const td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; return td; }
@@ -833,11 +1324,14 @@
       if (phoneV.length < 10) return;
       let rows = [];
       try { rows = await api("customers?select=id,full_name,phone,category&phone=eq." + phoneV + "&limit=1") || []; } catch (e) { return; }
+      const loyBox = nameId === "bkName" ? "bkLoyal" : "ssLoyal";
       if (rows.length) {
         $(nameId).value = (rows[0].full_name || "").toUpperCase();
         $(catId).value = await autoCategoryFor(rows[0].id);
+        showLoyaltyFor(rows[0].id, loyBox);
       } else {
         $(catId).value = "New";
+        showLoyaltyFor(null, loyBox);
       }
       return;
     }
@@ -850,6 +1344,7 @@
     if (exact) {
       $(phoneId).value = exact.phone || "";
       $(catId).value = await autoCategoryFor(exact.id);
+      showLoyaltyFor(exact.id, nameId === "bkName" ? "bkLoyal" : "ssLoyal");
     }
   }
   // Category decided automatically from visits and spending (VIP and Corporate are set by the owner)
@@ -883,7 +1378,7 @@
   });
 
   // WhatsApp: opens WhatsApp with the receipt ready to send. Press Send there to deliver it.
-  let autoWhatsApp = localStorage.getItem("vorza_auto_whatsapp") !== "off";
+  let autoWhatsApp = localStorage.getItem("vorza_auto_whatsapp") === "on";
   function sendWhatsApp(phone, text, quiet) {
     let digits = String(phone || "").replace(/\D/g, "");
     if (digits.length === 10) digits = "91" + digits;
@@ -891,11 +1386,10 @@
       if (quiet) return;
       return showNotice("Mobile number missing", "This customer has no mobile number saved, so WhatsApp cannot be opened.", false);
     }
-    const url = "https://wa.me/" + digits + "?text=" + encodeURIComponent(text);
+    const url = "https://wa.me/" + digits + (text ? "?text=" + encodeURIComponent(text) : "");
     const w = window.open(url, "_blank", "noopener");
     if (!w && quiet) setMsg($("rcHint"), "Your browser blocked the WhatsApp window. Press Send on WhatsApp below.", false);
   }
-  $("rcWhats").addEventListener("click", () => { if (receiptCtx) sendWhatsApp(receiptCtx.phone, receiptCtx.text); });
 
   // My account dialog (opened by clicking your name at the top)
   function openAccount() {
@@ -1024,7 +1518,7 @@
     $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden");
     if (!$("bkDate").value) $("bkDate").value = istDate();
     loadCustomers();
-    showView("playground");
+    showView("home");
   }
   function signOut() {
     auth = null; staff = null; role = null; isOwner = false; document.body.dataset.role = "";
@@ -1035,7 +1529,57 @@
   $("signOutBtn").addEventListener("click", signOut);
 
   // Restore a "keep me signed in" session when the app opens
+  // Customers always get the live website link, even when staff use the desktop copy
+  const SITE_URL = "https://theclubvorza.netlify.app";
+  function receiptLink(code) {
+    const base = /^https?:$/.test(location.protocol) && location.host ? location.origin : SITE_URL;
+    return base + "/receipt/" + code;
+  }
+
+  // A customer opening their link sees only the receipt, with no sign-in
+  async function showPublicReceipt(key, byCode) {
+    document.body.classList.add("public-receipt");
+    $("loginView").classList.add("hidden"); $("appView").classList.add("hidden");
+    $("publicView").classList.remove("hidden");
+    let d = null;
+    try { d = byCode ? await rpc("public_receipt_by_code", { p_code: key }) : await rpc("public_receipt", { p_bill_id: key }); }
+    catch (e) { d = null; }
+    if (!d) {
+      $("publicBody").innerHTML = "<div class='rc-head'><div class='rc-brand'>THE CLUB VORZA</div></div><p style='text-align:center;color:#555'>This receipt link is not valid any more.</p>";
+      return;
+    }
+    const items = d.items || [], pays = d.payments || [];
+    const total = Number(d.total_amount), paid = Number(d.paid), balance = Number(d.balance);
+    const payState = balance <= 0 ? "PAID" : paid > 0 ? "PART PAID" : "UNPAID";
+    const rows = items.map(i => "<tr><td>" + esc(i.description) + "</td><td class='r'>" + Number(i.quantity) + "</td><td class='r'>" + INR(i.unit_price) + "</td><td class='r'>" + INR(i.line_total) + "</td></tr>").join("");
+    const payHtml = pays.map(p => "<tr><td>" + DATETIME_IST(p.paid_at) + "</td><td>" + (METHOD_LABEL[p.payment_method] || p.payment_method) + "</td><td class='r'>" + INR(p.amount) + "</td></tr>").join("");
+    $("publicBody").innerHTML =
+      "<div class='rc-head'><div class='rc-brand'>THE CLUB VORZA</div><div class='rc-addr'>Puthanathani, Malappuram, Kerala</div><div class='rc-title'>" + (balance <= 0 ? "PAYMENT RECEIPT" : "BILL") + "</div></div>" +
+      "<div class='rc-meta'><div><span>Bill no.</span><strong>#" + d.bill_number + "</strong></div>" +
+      "<div><span>Date</span><strong>" + DATETIME_IST(d.created_at) + "</strong></div>" +
+      "<div><span>Customer</span><strong>" + esc(d.customer_name) + "</strong></div>" +
+      "<div><span>Status</span><strong>" + payState + "</strong></div></div>" +
+      "<table class='rc-table'><thead><tr><th>Item</th><th class='r'>Qty</th><th class='r'>Rate</th><th class='r'>Amount</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+      "<div class='rc-totals'><div><span>Subtotal</span><span>" + INR(d.subtotal) + "</span></div>" +
+      (Number(d.offer_amount) > 0 ? "<div><span>Offer: " + esc(d.offer_name || "") + "</span><span>- " + INR(d.offer_amount) + "</span></div>" : "") +
+      (Number(d.voucher_amount) > 0 ? "<div><span>Free voucher</span><span>- " + INR(d.voucher_amount) + "</span></div>" : "") +
+      (Number(d.discount_amount) - Number(d.offer_amount || 0) - Number(d.voucher_amount || 0) > 0.004
+        ? "<div><span>Discount</span><span>- " + INR(Number(d.discount_amount) - Number(d.offer_amount || 0) - Number(d.voucher_amount || 0)) + "</span></div>" : "") +
+      "<div class='rc-grand'><span>Total</span><span>" + INR(total) + "</span></div><div><span>Paid</span><span>" + INR(paid) + "</span></div>" +
+      "<div class='rc-balance" + (balance <= 0 ? " paid" : "") + "'><span>" + (balance <= 0 ? "Fully paid" : "Balance due") + "</span><span>" + INR(balance) + "</span></div></div>" +
+      (payHtml ? "<div class='rc-sub'>Payments</div><table class='rc-table'><thead><tr><th>Date and time</th><th>Method</th><th class='r'>Amount</th></tr></thead><tbody>" + payHtml + "</tbody></table>" : "") +
+      receiptLoyalty(d.loyalty) +
+      "<div class='rc-foot'><strong>THANK YOU FOR VISITING THE CLUB VORZA</strong><br>Open daily 11:00 AM to 11:00 PM &middot; Booking: 90616 62866</div>";
+    document.title = "Receipt #" + d.bill_number + " \u00b7 The Club Vorza";
+  }
+  $("pubPrint").addEventListener("click", () => window.print());
+
   (async () => {
+    const path = (location.pathname.match(/\/receipt\/([A-Za-z0-9]{4,16})\/?$/) || [])[1];
+    const q = new URLSearchParams(location.search).get("r");
+    if (path) { showPublicReceipt(path.toUpperCase(), true); return; }
+    if (q && /^[0-9a-f-]{36}$/i.test(q)) { showPublicReceipt(q, false); return; }
+    if (q) { showPublicReceipt(q.toUpperCase(), true); return; }
     const saved = localStorage.getItem(STORE_KEY);
     if (!saved) return;
     try {
@@ -1047,20 +1591,824 @@
     } catch (e) { auth = null; localStorage.removeItem(STORE_KEY); }
   })();
 
+
+  // ================= TOASTS, SOUND AND HOUR ALERTS =================
+  function toast(text, ms) {
+    const box = $("toasts"); if (!box) return;
+    const el = document.createElement("div"); el.className = "toast"; el.textContent = text;
+    box.appendChild(el);
+    setTimeout(() => { el.remove(); }, ms || 8000);
+  }
+  let audioCtx = null;
+  function unlockAudio() {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) { audioCtx = null; }
+  }
+  document.addEventListener("click", unlockAudio);
+  document.addEventListener("keydown", unlockAudio);
+  function beep(count) {
+    unlockAudio();
+    if (!audioCtx) return;
+    const n = count || 3;
+    for (let i = 0; i < n; i++) {
+      try {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        const t0 = audioCtx.currentTime + i * 0.45;
+        o.type = "sine"; o.frequency.setValueAtTime(880, t0);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t0); o.stop(t0 + 0.36);
+      } catch (e) { return; }
+    }
+  }
+  let soundOn = true;
+  try { soundOn = localStorage.getItem("vorzaSound") !== "off"; } catch (e) { soundOn = true; }
+  const hourAlerted = {};
+  function initSoundToggle() {
+    const box = $("pgSound"); if (!box) return;
+    box.checked = soundOn;
+    box.addEventListener("change", () => {
+      soundOn = box.checked;
+      try { localStorage.setItem("vorzaSound", soundOn ? "on" : "off"); } catch (e) {}
+      if (soundOn) beep(1);
+    });
+  }
+  function checkHourAlerts() {
+    const live = {};
+    runningCache.forEach(s => {
+      live[s.id] = true;
+      const mins = minutesElapsed(s.started_at);
+      const hours = Math.floor(mins / 60);
+      const card = document.querySelector('.station[data-sid="' + s.id + '"]');
+      if (card) card.classList.toggle("overtime", hours >= 1);
+      if (hours >= 1 && hourAlerted[s.id] !== hours) {
+        hourAlerted[s.id] = hours;
+        const stn = (stationsCache.find(x => x.id === s.station_id) || {}).name || "Station";
+        toast(stn + ": " + hours + " hour" + (hours > 1 ? "s" : "") + " finished · " + (s.customer_name || "Walk-in"));
+        if (soundOn) beep(3);
+      }
+    });
+    Object.keys(hourAlerted).forEach(id => { if (!live[id]) delete hourAlerted[id]; });
+  }
+
+  // ================= CUSTOMER PHONE SEARCH =================
+  let ssSuggTimer = null;
+  function hideSugg() { const b = $("ssSugg"); if (b) { b.classList.add("hidden"); b.innerHTML = ""; } }
+  function setKnown(text) {
+    const k = $("ssKnown"); if (!k) return;
+    k.textContent = text || ""; k.classList.toggle("hidden", !text);
+    if (!text && $("ssLoyal")) $("ssLoyal").classList.add("hidden");
+  }
+  async function searchCustomers(digits) {
+    const box = $("ssSugg"); if (!box) return;
+    let rows = [];
+    try { rows = await rpc("customer_search", { p_q: digits }) || []; }
+    catch (e) { hideSugg(); return; }
+    if (!rows.length) { hideSugg(); return; }
+    box.innerHTML = "";
+    rows.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const visits = Number(c.visits || 0), spent = Number(c.spent || 0);
+      b.innerHTML = "<strong>" + esc(c.full_name || "Customer") + "</strong> &middot; " + esc(c.phone || "") +
+        "<span class='s2'>" + (c.category || "New") + " &middot; " + visits + " visit" + (visits === 1 ? "" : "s") +
+        (spent > 0 ? " &middot; " + INR(spent) + " spent" : "") + "</span>";
+      b.addEventListener("click", () => {
+        $("ssName").value = c.full_name || "";
+        $("ssPhone").value = c.phone || "";
+        $("ssCategory").value = c.category || "New";
+        setKnown("Known customer: " + visits + " visit" + (visits === 1 ? "" : "s") +
+          (spent > 0 ? ", " + INR(spent) + " spent so far" : "") +
+          (c.last_visit ? ", last visit " + DATE_IST(c.last_visit) : ""));
+        showLoyaltyFor(c.id, "ssLoyal");
+        hideSugg();
+      });
+      box.appendChild(b);
+    });
+    box.classList.remove("hidden");
+  }
+  function initPhoneSearch() {
+    const inp = $("ssPhone"); if (!inp) return;
+    inp.addEventListener("input", () => {
+      setKnown("");
+      const q = inp.value.trim();
+      clearTimeout(ssSuggTimer);
+      if (q.length < 3) return hideSugg();
+      ssSuggTimer = setTimeout(() => searchCustomers(q), 250);
+    });
+    inp.addEventListener("blur", () => setTimeout(hideSugg, 200));
+    $("ssName").addEventListener("input", () => setKnown(""));
+  }
+
+  // ================= DAY CLOSE =================
+  let dcData = null;
+  async function loadDayClose() {
+    if (!$("dcDate").value) $("dcDate").value = istDate();
+    await Promise.all([refreshDayClose(), loadRenewals(), loadClosingHistory()]);
+  }
+  $("dcRefresh").addEventListener("click", () => refreshDayClose());
+  $("dcDate").addEventListener("change", () => refreshDayClose());
+
+  async function refreshDayClose() {
+    const day = $("dcDate").value || istDate();
+    setMsg($("dcMsg"), "");
+    $("dcTiles").innerHTML = "<div class='muted'>Loading&hellip;</div>";
+    const from = istStartIso(day), to = istStartIso(addDays(day, 1));
+    try {
+      const [pays, exps, sess, pos, existing] = await Promise.all([
+        api("payments?select=amount,payment_method,paid_at&paid_at=gte." + encodeURIComponent(from) + "&paid_at=lt." + encodeURIComponent(to)),
+        api("expenses?select=amount,payment_method,is_cancelled&expense_date=eq." + day + "&is_cancelled=eq.false"),
+        api("sessions?select=id&started_at=gte." + encodeURIComponent(from) + "&started_at=lt." + encodeURIComponent(to)),
+        rpc("fin_position", { p_date: day }),
+        api("day_closings?select=*&close_date=eq." + day)
+      ]);
+      const cashIn = (pays || []).filter(x => x.payment_method === "cash").reduce((t, x) => t + Number(x.amount), 0);
+      const upiIn = (pays || []).filter(x => x.payment_method !== "cash").reduce((t, x) => t + Number(x.amount), 0);
+      const cashOut = (exps || []).filter(x => x.payment_method === "cash").reduce((t, x) => t + Number(x.amount), 0);
+      const bookCash = N(pos.cash);
+      const saved = (existing && existing[0]) || null;
+      dcData = { day, cashIn, upiIn, cashOut, bookCash, bookUpi: N(pos.upi), sessions: (sess || []).length, saved };
+      const card = (label, value, acc) =>
+        "<div class='card fin-card' style='--acc:" + acc + ";cursor:default'><div class='lbl'>" + label +
+        "</div><div class='val'>" + (typeof value === "number" ? INR(value) : value) + "</div></div>";
+      $("dcTiles").innerHTML =
+        card("Cash Received Today", cashIn, "#22c55e") +
+        card("UPI Received Today", upiIn, "#4ea8ff") +
+        card("Total Collected", cashIn + upiIn, "#19a7c4") +
+        card("Cash Paid Out Today", cashOut, "#f87171") +
+        card("Cash Box Should Have", bookCash, "#a78bfa") +
+        card("Games Played", String(dcData.sessions), "#f59e0b");
+      $("dcCounted").value = saved ? Number(saved.counted_cash) : "";
+      $("dcNotes").value = saved ? (saved.notes || "") : "";
+      $("dcSave").textContent = saved ? "Update Day Close" : "Save Day Close";
+      updateDcDiff();
+      if (saved) setMsg($("dcMsg"), "This day was already closed on " + DATETIME_IST(saved.created_at) + ".", true);
+    } catch (e) {
+      $("dcTiles").innerHTML = "";
+      setMsg($("dcMsg"), "Could not load the day: " + friendly(e.message));
+    }
+  }
+  function updateDcDiff() {
+    const box = $("dcDiffBox"); if (!box || !dcData) return;
+    const raw = $("dcCounted").value;
+    box.className = "dc-diff";
+    if (raw === "" || isNaN(parseFloat(raw))) { box.textContent = "Enter the counted cash to see the difference."; return; }
+    const counted = parseFloat(raw);
+    const diff = Math.round((counted - dcData.bookCash) * 100) / 100;
+    if (Math.abs(diff) < 0.01) {
+      box.className = "dc-diff ok";
+      box.innerHTML = "Cash matches exactly &#10003;<small>Counted " + INR(counted) + " against " + INR(dcData.bookCash) + " in the books.</small>";
+    } else if (diff < 0) {
+      box.className = "dc-diff short";
+      box.innerHTML = "Short by " + INR(Math.abs(diff)) + "<small>Counted " + INR(counted) + ", books say " + INR(dcData.bookCash) + ". Check for a payment not entered, or money taken from the box.</small>";
+    } else {
+      box.className = "dc-diff over";
+      box.innerHTML = "Extra " + INR(diff) + " in the box<small>Counted " + INR(counted) + ", books say " + INR(dcData.bookCash) + ". Check for a bill not recorded.</small>";
+    }
+  }
+  $("dcCounted").addEventListener("input", updateDcDiff);
+
+  $("dcSave").addEventListener("click", guard("dayclose", async () => {
+    if (!dcData) return;
+    const raw = $("dcCounted").value;
+    if (raw === "" || isNaN(parseFloat(raw))) return setMsg($("dcMsg"), "Please enter the cash you counted.");
+    const counted = parseFloat(raw);
+    if (counted < 0) return setMsg($("dcMsg"), "The counted cash cannot be less than zero.");
+    const body = {
+      close_date: dcData.day, book_cash: dcData.bookCash, counted_cash: counted,
+      difference: Math.round((counted - dcData.bookCash) * 100) / 100,
+      cash_received: dcData.cashIn, upi_received: dcData.upiIn, cash_paid_out: dcData.cashOut,
+      sessions_count: dcData.sessions, notes: $("dcNotes").value.trim() || null
+    };
+    $("dcSave").disabled = true;
+    try {
+      if (dcData.saved) await api("day_closings?id=eq." + dcData.saved.id, { method: "PATCH", body: JSON.stringify(body) });
+      else await api("day_closings", { method: "POST", headers: { "Prefer": "return=minimal" }, body: JSON.stringify(body) });
+      setMsg($("dcMsg"), "Day closed and saved.", true);
+      await Promise.all([refreshDayClose(), loadClosingHistory()]);
+    } catch (e) { setMsg($("dcMsg"), "Could not save: " + friendly(e.message)); }
+    finally { $("dcSave").disabled = false; }
+  }));
+
+  $("dcWhats").addEventListener("click", () => {
+    if (!dcData) return showNotice("Closing Balance", "Please choose a date and press Show first.", false);
+    buildClosingSheet();
+    cbCtx = {}; $("cbShare").textContent = "Share Closing Balance";
+    setMsg($("cbHint"), "");
+    $("cbModal").classList.remove("hidden");
+  });
+  $("cbClose").addEventListener("click", () => { $("cbModal").classList.add("hidden"); setMsg($("cbHint"), ""); });
+  $("cbPrint").addEventListener("click", () => window.print());
+
+  function buildClosingSheet() {
+    const d = dcData;
+    const raw = $("dcCounted").value, counted = parseFloat(raw);
+    const hasCount = !(raw === "" || isNaN(counted));
+    const diff = hasCount ? Math.round((counted - d.bookCash) * 100) / 100 : 0;
+    const note = $("dcNotes").value.trim();
+    const line = (l, v, cls) => "<div class='" + (cls || "") + "'><span>" + esc(l) + "</span><span class='amt'>" + (typeof v === "string" ? esc(v) : INR(v)) + "</span></div>";
+    let check = "";
+    if (hasCount) {
+      check = Math.abs(diff) < 0.01
+        ? "<div class='cb-check'>CASH TALLIES EXACTLY<small>Counted " + INR(counted) + " against " + INR(d.bookCash) + " in the books</small></div>"
+        : diff < 0
+          ? "<div class='cb-check short'>SHORT BY " + INR(Math.abs(diff)) + "<small>Counted " + INR(counted) + ", books say " + INR(d.bookCash) + "</small></div>"
+          : "<div class='cb-check over'>EXTRA " + INR(diff) + " IN THE BOX<small>Counted " + INR(counted) + ", books say " + INR(d.bookCash) + "</small></div>";
+    }
+    $("cbSheet").innerHTML =
+      "<div class='cb-head'><div class='cb-brand'>THE CLUB VORZA</div>" +
+      "<div class='cb-addr'>Puthanathani, Malappuram, Kerala</div>" +
+      "<div class='cb-title'>CLOSING BALANCE</div>" +
+      "<div class='cb-date'>" + DATE_IST(d.day) + "</div></div>" +
+      "<div class='cb-hero'>" +
+        "<div class='green'><div class='k'>Collected Today</div><div class='v'>" + INR(d.cashIn + d.upiIn) + "</div></div>" +
+        "<div><div class='k'>Games Played</div><div class='v'>" + d.sessions + "</div></div>" +
+      "</div>" +
+      "<div class='cb-sec'>Money Received</div><div class='cb-rows'>" +
+        line("Cash", d.cashIn) + line("UPI / Bank", d.upiIn) +
+        line("Total collected", d.cashIn + d.upiIn, "tot") +
+      "</div>" +
+      "<div class='cb-sec'>Money Paid Out</div><div class='cb-rows'>" +
+        line("Expenses paid in cash", d.cashOut) +
+      "</div>" +
+      "<div class='cb-sec'>Balances at Close</div><div class='cb-rows'>" +
+        line("Cash box should have", d.bookCash) +
+        (hasCount ? line("Cash actually counted", counted) : "") +
+        line("Bank / UPI balance", d.bookUpi) +
+        line("Total money in hand", d.bookCash + d.bookUpi, "tot") +
+      "</div>" +
+      check +
+      (note ? "<div class='cb-note'><strong>Note:</strong> " + esc(note) + "</div>" : "") +
+      "<div class='cb-foot'><strong>Prepared by The Club Vorza</strong><br>" +
+        DATETIME_IST(new Date().toISOString()) + " &middot; Booking: 90616 62866</div>";
+  }
+
+  async function closingImage() {
+    if (typeof html2canvas === "undefined") throw new Error("The picture maker is still loading. Please try again in a moment.");
+    const canvas = await html2canvas($("cbSheet"), { backgroundColor: "#ffffff", scale: 3, useCORS: true, logging: false });
+    const blob = await new Promise(res => canvas.toBlob(res, "image/png", 0.95));
+    if (!blob) throw new Error("Could not make the picture.");
+    return blob;
+  }
+
+  let cbCtx = {};
+  $("cbShare").addEventListener("click", () => {
+    if (!dcData) return;
+    const name = "Vorza-closing-balance-" + dcData.day + ".png";
+    if (isPhone()) return phoneShare(cbCtx, closingImage, name, $("cbHint"), $("cbShare"));
+    setMsg($("cbHint"), "Making the picture...", true);
+
+    const blobPromise = closingImage();
+    let copyPromise = null;
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        copyPromise = navigator.clipboard.write([new ClipboardItem({ "image/png": blobPromise })]);
+      }
+    } catch (e) { copyPromise = null; }
+
+    blobPromise.then(async blob => {
+      let copied = false;
+      if (copyPromise) { try { await copyPromise; copied = true; } catch (e) { copied = false; } }
+
+      const file = new File([blob], name, { type: "image/png" });
+      if (!copied && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file] });
+          return setMsg($("cbHint"), "Shared. Choose WhatsApp and the chat.", true);
+        } catch (e) {
+          if (e && e.name === "AbortError") return setMsg($("cbHint"), "");
+        }
+      }
+      if (!copied) {
+        const url = URL.createObjectURL(blob);
+        const a2 = document.createElement("a");
+        a2.href = url; a2.download = name;
+        document.body.appendChild(a2); a2.click(); a2.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+      const a = document.createElement("a");
+      a.href = "whatsapp://send";
+      document.body.appendChild(a); a.click(); a.remove();
+      setMsg($("cbHint"), copied
+        ? "Picture copied. In WhatsApp pick the chat, click the message box, press Ctrl + V, then Enter."
+        : "Saved to Downloads as " + name + ". Attach it in WhatsApp.", true);
+    }).catch(e => setMsg($("cbHint"), "Could not make the picture: " + (e && e.message ? e.message : e)));
+  });
+
+  async function loadClosingHistory() {
+    const tbody = $("dcHistRows");
+    let rows = [];
+    try { rows = await api("day_closings?select=close_date,cash_received,upi_received,book_cash,counted_cash,difference,notes&order=close_date.desc&limit=60") || []; }
+    catch (e) { return emptyRow(tbody, 7, "Could not load past closings."); }
+    if (!rows.length) return emptyRow(tbody, 7, "No day closings saved yet.");
+    tbody.innerHTML = "";
+    rows.forEach(r => {
+      const d = Number(r.difference), tr = document.createElement("tr");
+      tr.append(cell(DATE_IST(r.close_date)), cell(INR(r.cash_received), "num"), cell(INR(r.upi_received), "num"),
+        cell(INR(r.book_cash), "num"), cell(INR(r.counted_cash), "num"));
+      tr.appendChild(cellHtml(Math.abs(d) < 0.01 ? "<span class='badge b-ok'>Matched</span>"
+        : d < 0 ? "<span class='badge b-warn'>Short " + INR(Math.abs(d)) + "</span>"
+        : "<span class='badge b-info'>Extra " + INR(d) + "</span>", "num"));
+      tr.appendChild(cell(r.notes || "-"));
+      tbody.appendChild(tr);
+    });
+  }
+
+  // ================= RENEWAL REMINDERS =================
+  let rnEditId = null, rnCache = [];
+  async function loadRenewals() {
+    const tbody = $("rnRows");
+    try { rnCache = await api("renewals?select=id,name,category,due_date,amount,remind_days,notes,is_done,done_on&order=due_date.asc&limit=200") || []; }
+    catch (e) { return emptyRow(tbody, 6, "Could not load reminders."); }
+    renderRenewals();
+    showDueReminders();
+  }
+  function renderRenewals() {
+    const tbody = $("rnRows"), today = istDate();
+    if (!rnCache.length) return emptyRow(tbody, 6, "No reminders yet. Add Wi-Fi, rent or licence renewals here.");
+    tbody.innerHTML = "";
+    rnCache.forEach(r => {
+      const days = Math.round((new Date(r.due_date + "T00:00:00+05:30") - new Date(today + "T00:00:00+05:30")) / 86400000);
+      const tr = document.createElement("tr");
+      tr.append(cell(r.name), cell(r.category || "-"), cell(DATE_IST(r.due_date)),
+        cell(r.amount ? INR(r.amount) : "-", "num"));
+      let st;
+      if (r.is_done) st = "<span class='badge b-ok'>Done</span>";
+      else if (days < 0) st = "<span class='badge b-danger'>Overdue by " + Math.abs(days) + " day" + (Math.abs(days) === 1 ? "" : "s") + "</span>";
+      else if (days === 0) st = "<span class='badge b-warn'>Due today</span>";
+      else if (days <= Number(r.remind_days || 7)) st = "<span class='badge b-warn'>In " + days + " day" + (days === 1 ? "" : "s") + "</span>";
+      else st = "<span class='badge b-info'>In " + days + " days</span>";
+      tr.appendChild(cellHtml(st));
+      const act = document.createElement("td");
+      if (!r.is_done) act.appendChild(btn("Mark Done", () => markRenewalDone(r), "secondary", "need-owner"));
+      act.appendChild(btn("Edit", () => openRenewal(r), "secondary", "need-owner"));
+      tr.appendChild(act);
+      tbody.appendChild(tr);
+    });
+  }
+  function showDueReminders() {
+    const today = istDate();
+    rnCache.filter(r => !r.is_done).forEach(r => {
+      const days = Math.round((new Date(r.due_date + "T00:00:00+05:30") - new Date(today + "T00:00:00+05:30")) / 86400000);
+      if (days <= Number(r.remind_days || 7)) {
+        toast(days < 0 ? r.name + " is overdue by " + Math.abs(days) + " day" + (Math.abs(days) === 1 ? "" : "s")
+          : days === 0 ? r.name + " is due today"
+          : r.name + " is due in " + days + " day" + (days === 1 ? "" : "s"), 9000);
+      }
+    });
+  }
+  function openRenewal(r) {
+    rnEditId = r ? r.id : null;
+    $("rnTitle").textContent = r ? "Edit Reminder" : "Add Reminder";
+    $("rnName").value = r ? r.name : "";
+    $("rnCategory").value = r ? (r.category || "") : "";
+    $("rnDue").value = r ? r.due_date : "";
+    $("rnAmount").value = r && r.amount ? Number(r.amount) : "";
+    $("rnDays").value = r ? Number(r.remind_days || 7) : 7;
+    $("rnNotes").value = r ? (r.notes || "") : "";
+    setMsg($("rnDlgMsg"), "");
+    $("rnModal").classList.remove("hidden"); $("rnName").focus();
+  }
+  $("rnAddBtn").addEventListener("click", () => openRenewal(null));
+  $("rnCancel").addEventListener("click", () => { $("rnModal").classList.add("hidden"); rnEditId = null; });
+  $("rnSave").addEventListener("click", guard("renewal", async () => {
+    const name = $("rnName").value.trim(), due = $("rnDue").value;
+    if (!name) return setMsg($("rnDlgMsg"), "Please enter what is due.");
+    if (!due) return setMsg($("rnDlgMsg"), "Please choose the due date.");
+    const amt = parseFloat($("rnAmount").value);
+    const body = {
+      name, category: $("rnCategory").value.trim() || null, due_date: due,
+      amount: isNaN(amt) ? null : amt,
+      remind_days: Math.max(1, parseInt($("rnDays").value || "7", 10)),
+      notes: $("rnNotes").value.trim() || null
+    };
+    try {
+      if (rnEditId) await api("renewals?id=eq." + rnEditId, { method: "PATCH", body: JSON.stringify(body) });
+      else await api("renewals", { method: "POST", headers: { "Prefer": "return=minimal" }, body: JSON.stringify(body) });
+      $("rnModal").classList.add("hidden"); rnEditId = null;
+      setMsg($("rnMsg"), "Reminder saved.", true);
+      await loadRenewals();
+    } catch (e) { setMsg($("rnDlgMsg"), "Could not save: " + friendly(e.message)); }
+  }));
+  async function markRenewalDone(r) {
+    try {
+      await api("renewals?id=eq." + r.id, { method: "PATCH", body: JSON.stringify({ is_done: true, done_on: istDate() }) });
+      setMsg($("rnMsg"), r.name + " marked as done.", true);
+      await loadRenewals();
+    } catch (e) { setMsg($("rnMsg"), "Could not update: " + friendly(e.message)); }
+  }
+
+
+  // ================= OFFERS =================
+  const OFFER_TYPE = { loyalty: "Loyalty free hour", happy_hour: "Happy hours", date_offer: "Festival / date offer", play_more: "Play more, get free time" };
+  const GAME_LABEL = { ps5: "PS5", vr: "VR", snooker: "Snooker", pool: "Pool" };
+  const DAY_LABEL = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  let offersCache = [], ofEditId = null, isOfferId = null, uvCtx = null;
+
+  function fmtHM(mins) {
+    mins = Math.max(0, Math.round(Number(mins) || 0));
+    const h = Math.floor(mins / 60), m = mins % 60;
+    return h + "h" + (m ? " " + String(m).padStart(2, "0") + "m" : "");
+  }
+  function time12(t) {
+    const [h, m] = String(t || "00:00").split(":").map(Number);
+    return (h % 12 === 0 ? 12 : h % 12) + (m ? ":" + String(m).padStart(2, "0") : "") + " " + (h < 12 ? "AM" : "PM");
+  }
+  function offerRule(o) {
+    const p = o.params || {};
+    if (o.offer_type === "loyalty") return (p.stamps || p.hours) + " stamps (1 per " + (p.stamp_by === "visit" ? "visit" : "hour") + ") → free voucher " + p.free_minutes + " min";
+    if (o.offer_type === "happy_hour") {
+      const d = (p.days || []).map(Number).sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(x => DAY_LABEL[x]).join(", ");
+      return d + " · " + time12(p.from) + "–" + time12(p.to) + " · " + (p.mode === "percent" ? p.value + "% off" : INR(p.value) + "/hour");
+    }
+    if (o.offer_type === "date_offer") return p.mode === "percent" ? p.value + "% off" : INR(p.value) + " off per bill";
+    if (o.offer_type === "play_more") return "Play " + fmtHM(p.play_minutes) + " → " + fmtHM(p.free_minutes) + " free" + (p.repeat === false ? "" : " (repeats)");
+    return "";
+  }
+  function offerGames(o) {
+    const g = o.station_types || [];
+    return !g.length || g.length >= 4 ? "All games" : g.map(x => GAME_LABEL[x] || x).join(", ");
+  }
+  function offerState(o) {
+    const now = Date.now();
+    if (o.status === "draft") return ["Draft", "b-info"];
+    if (o.ends_at && new Date(o.ends_at) <= now) return ["Ended", "b-danger"];
+    if (o.status === "ended") return ["Ended", "b-danger"];
+    if (o.starts_at && new Date(o.starts_at) > now) return ["Starts " + DATETIME_IST(o.starts_at), "b-warn"];
+    return ["Running", "b-ok"];
+  }
+
+  async function loadOffers() {
+    setMsg($("ofMsg"), "");
+    try {
+      offersCache = await api("promo_offers?select=*&order=created_at.desc&limit=200") || [];
+      renderOffers();
+    } catch (e) { emptyRow($("ofRows"), 7, "Could not load offers: " + friendly(e.message)); }
+    loadVouchers();
+    loadDueVouchers();
+  }
+  function renderOffers() {
+    const tbody = $("ofRows");
+    if (!offersCache.length) return emptyRow(tbody, 7, "No offers yet. Press New Offer to make one.");
+    tbody.innerHTML = "";
+    offersCache.forEach(o => {
+      const st = offerState(o), tr = document.createElement("tr");
+      tr.appendChild(cellHtml("<strong>" + esc(o.name) + "</strong><span class='loy-mini' style='color:var(--muted)'>" + OFFER_TYPE[o.offer_type] + "</span>"));
+      tr.append(cell(offerRule(o)), cell(offerGames(o)),
+        cell(o.starts_at ? DATETIME_IST(o.starts_at) : "-"), cell(o.ends_at ? DATETIME_IST(o.ends_at) : "No end"));
+      tr.appendChild(cellHtml("<span class='badge " + st[1] + "'>" + esc(st[0]) + "</span>"));
+      const act = document.createElement("td");
+      if (o.status === "draft") {
+        act.appendChild(btn("Issue", () => openIssue(o), "", "need-entry"));
+        act.appendChild(btn("Edit", () => openOffer(o), "secondary", "need-entry"));
+        act.appendChild(btn("Delete", () => deleteOffer(o), "secondary", "need-entry"));
+      } else if (st[0] !== "Ended") {
+        act.appendChild(btn("End Offer", () => endOffer(o), "danger", "need-entry"));
+      }
+      tr.appendChild(act);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function showOfferSection() {
+    const t = $("ofType").value;
+    $("ofSecLoyalty").classList.toggle("hidden", t !== "loyalty");
+    $("ofSecHappy").classList.toggle("hidden", t !== "happy_hour");
+    $("ofSecDate").classList.toggle("hidden", t !== "date_offer");
+    $("ofSecPlay").classList.toggle("hidden", t !== "play_more");
+    $("ofGames").parentElement && ($("ofGames").style.opacity = t === "loyalty" ? ".5" : "1");
+    updateOfferPreview();
+  }
+  function readOfferForm() {
+    const t = $("ofType").value;
+    const games = [...document.querySelectorAll("#ofGames input:checked")].map(x => x.value);
+    let params = {};
+    if (t === "loyalty") params = { stamps: parseInt($("ofHours").value, 10), stamp_by: $("ofStampBy").value, free_minutes: parseInt($("ofLFree").value, 10) };
+    if (t === "happy_hour") params = { days: [...document.querySelectorAll("#ofDays input:checked")].map(x => Number(x.value)),
+      from: $("ofFrom").value, to: $("ofTo").value, mode: $("ofHMode").value, value: Number($("ofHValue").value) };
+    if (t === "date_offer") params = { mode: $("ofDMode").value, value: Number($("ofDValue").value) };
+    if (t === "play_more") params = { play_minutes: parseInt($("ofPlay").value, 10), free_minutes: parseInt($("ofPFree").value, 10), repeat: $("ofRepeat").checked };
+    const endV = $("ofEnd").value;
+    return { name: $("ofName").value.trim(), type: t, games: t === "loyalty" || games.length >= 4 ? null : games, params,
+      ends_at: endV ? new Date(endV + ":00+05:30").toISOString() : null, notes: $("ofNotes").value.trim() };
+  }
+  function updateOfferPreview() {
+    const f = readOfferForm();
+    const txt = offerRule({ offer_type: f.type, params: f.params });
+    $("ofPreview").textContent = (f.name || OFFER_TYPE[f.type]) + ": " + txt + (f.type === "loyalty" ? "" : " · " + offerGames({ station_types: f.games }));
+  }
+  function openOffer(o) {
+    ofEditId = o ? o.id : null;
+    $("ofTitle").textContent = o ? "Edit Offer" : "New Offer";
+    $("ofName").value = o ? o.name : "";
+    $("ofType").value = o ? o.offer_type : "loyalty";
+    const g = o && o.station_types && o.station_types.length ? o.station_types : ["ps5", "vr", "snooker", "pool"];
+    document.querySelectorAll("#ofGames input").forEach(x => { x.checked = g.includes(x.value); });
+    const p = (o && o.params) || {};
+    $("ofHours").value = p.stamps || p.hours || 10; $("ofStampBy").value = p.stamp_by || "hour";
+    $("ofLFree").value = (o && o.offer_type === "loyalty" && p.free_minutes) || 60;
+    const days = p.days || [1, 2, 3, 4, 5];
+    document.querySelectorAll("#ofDays input").forEach(x => { x.checked = days.map(String).includes(x.value); });
+    $("ofFrom").value = p.from || "11:00"; $("ofTo").value = p.to || "16:00";
+    $("ofHMode").value = (o && o.offer_type === "happy_hour" && p.mode) || "percent";
+    $("ofHValue").value = o && o.offer_type === "happy_hour" ? p.value : "";
+    $("ofDMode").value = (o && o.offer_type === "date_offer" && p.mode) || "percent";
+    $("ofDValue").value = o && o.offer_type === "date_offer" ? p.value : "";
+    $("ofPlay").value = p.play_minutes || 120; $("ofPFree").value = (o && o.offer_type === "play_more" && p.free_minutes) || 30;
+    $("ofRepeat").checked = p.repeat !== false;
+    $("ofEnd").value = o && o.ends_at ? toLocalInput(o.ends_at) : "";
+    $("ofNotes").value = o ? (o.notes || "") : "";
+    setMsg($("ofDlgMsg"), "");
+    showOfferSection();
+    $("ofModal").classList.remove("hidden"); $("ofName").focus();
+  }
+  function toLocalInput(iso) {
+    const d = new Date(new Date(iso).getTime() + 5.5 * 3600000);
+    return d.toISOString().slice(0, 16);
+  }
+  $("ofNewBtn").addEventListener("click", () => openOffer(null));
+  $("ofType").addEventListener("change", showOfferSection);
+  $("ofModal").addEventListener("input", updateOfferPreview);
+  $("ofModal").addEventListener("change", updateOfferPreview);
+  $("ofCancel").addEventListener("click", () => { $("ofModal").classList.add("hidden"); ofEditId = null; });
+  $("ofSave").addEventListener("click", guard("offer", async () => {
+    const f = readOfferForm();
+    if (!f.name) return setMsg($("ofDlgMsg"), "Please give the offer a name.");
+    if (f.type !== "loyalty" && f.games && !f.games.length) return setMsg($("ofDlgMsg"), "Please tick at least one game.");
+    $("ofSave").disabled = true;
+    try {
+      await rpc("save_offer", { p_id: ofEditId, p_name: f.name, p_type: f.type, p_station_types: f.games,
+        p_params: f.params, p_ends_at: f.ends_at, p_notes: f.notes || null });
+      $("ofModal").classList.add("hidden"); ofEditId = null;
+      setMsg($("ofMsg"), "Offer saved as draft. Press Issue when you are ready.", true);
+      await loadOffers();
+    } catch (e) { setMsg($("ofDlgMsg"), friendly(e.message)); }
+    finally { $("ofSave").disabled = false; }
+  }));
+
+  function openIssue(o) {
+    isOfferId = o.id;
+    $("isTitle").textContent = "Issue · " + o.name;
+    $("isStart").value = toLocalInput(new Date().toISOString());
+    setMsg($("isMsg"), "");
+    $("isModal").classList.remove("hidden");
+  }
+  $("isCancel").addEventListener("click", () => { $("isModal").classList.add("hidden"); isOfferId = null; });
+  $("isSave").addEventListener("click", guard("issue-offer", async () => {
+    if (!isOfferId) return;
+    const v = $("isStart").value;
+    const start = v ? new Date(v + ":00+05:30").toISOString() : null;
+    $("isSave").disabled = true;
+    try {
+      await rpc("issue_offer", { p_id: isOfferId, p_starts_at: start });
+      $("isModal").classList.add("hidden"); isOfferId = null;
+      setMsg($("ofMsg"), "Offer issued. Billing applies it automatically from the start time.", true);
+      await loadOffers();
+    } catch (e) { setMsg($("isMsg"), friendly(e.message)); }
+    finally { $("isSave").disabled = false; }
+  }));
+  async function endOffer(o) {
+    if (!confirm("End \"" + o.name + "\" now? New bills will not get it.")) return;
+    try { await rpc("end_offer", { p_id: o.id }); setMsg($("ofMsg"), o.name + " ended.", true); await loadOffers(); }
+    catch (e) { setMsg($("ofMsg"), friendly(e.message)); }
+  }
+  async function deleteOffer(o) {
+    if (!confirm("Delete the draft \"" + o.name + "\"?")) return;
+    try { await rpc("delete_offer", { p_id: o.id }); await loadOffers(); }
+    catch (e) { setMsg($("ofMsg"), friendly(e.message)); }
+  }
+
+  // ---------- vouchers ----------
+  async function loadVouchers() {
+    const tbody = $("ofVouRows");
+    let rows = [];
+    try { rows = await api("loyalty_vouchers?select=code,status,issued_at,valid_until,free_amount,free_minutes,customers(full_name,phone)&order=issued_at.desc&limit=200") || []; }
+    catch (e) { return emptyRow(tbody, 6, "Could not load vouchers."); }
+    if (!rows.length) return emptyRow(tbody, 6, "No vouchers given yet.");
+    const today = istDate();
+    tbody.innerHTML = "";
+    rows.forEach(v => {
+      const c = Array.isArray(v.customers) ? v.customers[0] : v.customers;
+      const expired = v.status === "issued" && v.valid_until < today;
+      const st = v.status === "redeemed" ? ["Used", "b-ok"] : expired ? ["Expired", "b-danger"] : v.status === "void" ? ["Void", "b-danger"] : ["Not used", "b-warn"];
+      const tr = document.createElement("tr");
+      tr.appendChild(cellHtml("<strong>" + esc(v.code) + "</strong>"));
+      tr.append(cell((c && c.full_name) || "-"), cell(DATE_IST(v.issued_at)), cell(DATE_IST(v.valid_until)));
+      tr.appendChild(cellHtml("<span class='badge " + st[1] + "'>" + st[0] + "</span>"));
+      tr.appendChild(cell(v.free_amount ? INR(v.free_amount) : "-", "num"));
+      tbody.appendChild(tr);
+    });
+  }
+  async function loadDueVouchers() {
+    const tbody = $("ofDueRows");
+    try {
+      const sess = await api("sessions?select=customer_id&customer_id=not.is.null&order=started_at.desc&limit=5000") || [];
+      const ids = [...new Set(sess.map(x => x.customer_id))].slice(0, 300);
+      if (!ids.length) return emptyRow(tbody, 5, "No full stamp cards yet.");
+      const loy = await rpc("loyalty_summary", { p_customer_ids: ids }) || [];
+      if (!loy.length) return emptyRow(tbody, 5, "No stamp card offer is running.");
+      const custs = await api("customers?select=id,full_name,phone&id=in.(" + ids.join(",") + ")") || [];
+      const due = loy.filter(l => Number(l.pending) > 0);
+      if (!due.length) return emptyRow(tbody, 5, "No full stamp cards yet.");
+      tbody.innerHTML = "";
+      due.forEach(l => {
+        const c = custs.find(x => x.id === l.customer_id) || {};
+        const tr = document.createElement("tr");
+        tr.append(cell(c.full_name || "-"), cell(c.phone || "-"));
+        tr.appendChild(cellHtml(stampRow(l, "sm")));
+        tr.appendChild(cell(String(l.pending)));
+        const act = document.createElement("td");
+        act.appendChild(btn("Give Voucher", () => giveVoucher(l.customer_id, c.full_name), "", "need-entry"));
+        tr.appendChild(act);
+        tbody.appendChild(tr);
+      });
+    } catch (e) { emptyRow(tbody, 5, "Could not check: " + friendly(e.message)); }
+  }
+  async function giveVoucher(customerId, name) {
+    try {
+      const r = await rpc("issue_loyalty_voucher", { p_customer_id: customerId });
+      showNotice("Voucher " + r.code, (name ? name + " · " : "") + "Free play voucher · valid till " + DATE_IST(r.valid_until) + ". Write this code on the voucher card. A new stamp card starts now.", true);
+      if (!$("view-offers").classList.contains("hidden")) loadOffers();
+      if (!$("view-billing").classList.contains("hidden")) loadPayments();
+      if (!$("view-playground").classList.contains("hidden")) loadPlayground();
+    } catch (e) { showNotice("Voucher", friendly(e.message), false); }
+  }
+  async function openUseVoucher(billId, customerId, label) {
+    uvCtx = { billId };
+    $("uvTitle").textContent = "Use Free Voucher" + (label ? " · " + label : "");
+    $("uvCode").value = ""; setMsg($("uvMsg"), ""); $("uvList").innerHTML = "";
+    $("uvModal").classList.remove("hidden"); $("uvCode").focus();
+    if (customerId) {
+      try {
+        const open = await api("loyalty_vouchers?select=code,valid_until&status=eq.issued&customer_id=eq." + customerId + "&valid_until=gte." + istDate() + "&order=valid_until.asc") || [];
+        open.forEach(v => $("uvList").appendChild(btn(v.code + " · till " + DATE_IST(v.valid_until), () => { $("uvCode").value = v.code; }, "secondary")));
+        if (!open.length) $("uvList").innerHTML = "<div class='hint'>No unused voucher for this customer. Type the code from the card.</div>";
+      } catch (e) {}
+    }
+  }
+  $("uvCode").addEventListener("input", e => { e.target.value = e.target.value.toUpperCase(); });
+  $("uvCancel").addEventListener("click", () => { $("uvModal").classList.add("hidden"); uvCtx = null; });
+  $("uvSave").addEventListener("click", guard("voucher", async () => {
+    if (!uvCtx) return;
+    const code = $("uvCode").value.trim();
+    if (!code) return setMsg($("uvMsg"), "Enter the voucher code.");
+    $("uvSave").disabled = true;
+    try {
+      const total = await rpc("redeem_loyalty_voucher", { p_bill_id: uvCtx.billId, p_code: code });
+      $("uvModal").classList.add("hidden"); uvCtx = null;
+      showNotice("Voucher used", "Free play applied. Bill is now " + INR(total) + ".", true);
+      if (!$("view-billing").classList.contains("hidden")) loadPayments();
+      if (!$("view-playground").classList.contains("hidden")) loadPlayground();
+    } catch (e) { setMsg($("uvMsg"), friendly(e.message)); }
+    finally { $("uvSave").disabled = false; }
+  }));
+  async function useVoucherForSession(s) {
+    try {
+      const billId = await rpc("get_or_create_session_bill", { p_session_id: s.id });
+      openUseVoucher(billId, s.customer_id, s.customer_name);
+    } catch (e) { showNotice("Voucher", "Could not open the bill: " + friendly(e.message), false); }
+  }
+
+  // ---------- stamp card used everywhere ----------
+  function stampRow(l, cls) {
+    const total = Number(l.stamps_total || 10), filled = Math.min(total, Number(l.stamps_filled || 0));
+    let h = "<div class='stamps" + (cls ? " " + cls : "") + "'>";
+    for (let i = 0; i < total; i++) h += "<span class='stp" + (i < filled ? " on" : "") + "'>V</span>";
+    return h + "</div>";
+  }
+  function loyaltyText(l) {
+    if (!l) return "";
+    if (Number(l.pending) > 0) return "Card full · free voucher to give";
+    return l.stamps_filled + " / " + l.stamps_total + " stamps · " + l.to_next + " more for a free voucher";
+  }
+  function loyaltyHtml(l) {
+    if (!l) return "";
+    return stampRow(l) + "<div class='st-txt'>" + esc(loyaltyText(l)) +
+      (Number(l.open_vouchers) > 0 ? " · " + l.open_vouchers + " unused voucher" + (l.open_vouchers > 1 ? "s" : "") : "") + "</div>";
+  }
+  function loyaltyMini(l) {
+    if (!l) return "";
+    return "<span class='loy-mini" + (Number(l.pending) > 0 ? " due" : "") + "' style='display:flex;align-items:center;gap:6px;flex-wrap:wrap'>" +
+      stampRow(l, "sm") + (Number(l.pending) > 0 ? "Card full" : "") + "</span>";
+  }
+  async function showLoyaltyFor(customerId, boxId) {
+    const box = $(boxId); if (!box) return;
+    box.classList.add("hidden"); box.classList.remove("due"); box.innerHTML = "";
+    if (!customerId) return;
+    try {
+      const r = await rpc("loyalty_summary", { p_customer_ids: [customerId] });
+      const l = r && r[0];
+      if (!l) return;
+      box.className = "stamp-card" + (Number(l.pending) > 0 ? " due" : "");
+      box.innerHTML = loyaltyHtml(l);
+    } catch (e) {}
+  }
+  function receiptLoyalty(l) {
+    if (!l) return "";
+    const due = Number(l.pending) > 0;
+    return "<div class='rc-stamps" + (due ? " due" : "") + "'>" + stampRow(l) + "<div class='st-txt'>" + (due
+      ? "CARD FULL · COLLECT YOUR FREE VOUCHER"
+      : "VORZA STAMPS " + l.stamps_filled + " / " + l.stamps_total + " · " + l.to_next + " MORE FOR A FREE VOUCHER") + "</div></div>";
+  }
+  function receiptLoyaltyText(l) {
+    if (!l) return "";
+    return Number(l.pending) > 0 ? "Vorza stamps: card full. Collect your free voucher."
+      : "Vorza stamps: " + l.stamps_filled + "/" + l.stamps_total + " (" + l.to_next + " more for a free voucher)";
+  }
+
+  // ================= PHONE LAYOUT =================
+  const SEC_VIEWS = ["store", "accounts", "dayclose", "backup"];
+  function buildMoreSheet() {
+    const list = $("moreList"); list.innerHTML = "";
+    document.querySelectorAll(".navtabs .nav-sec").forEach(t => {
+      const b = t.cloneNode(true);
+      b.classList.toggle("active", t.dataset.view === currentView);
+      b.addEventListener("click", () => { $("moreSheet").classList.add("hidden"); showView(t.dataset.view); });
+      list.appendChild(b);
+    });
+  }
+  $("navMore").addEventListener("click", () => { buildMoreSheet(); $("moreSheet").classList.remove("hidden"); });
+  $("moreClose").addEventListener("click", () => $("moreSheet").classList.add("hidden"));
+  $("moreSheet").addEventListener("click", e => { if (e.target === $("moreSheet")) $("moreSheet").classList.add("hidden"); });
+
+  // Every table gets its column names on each cell, so a phone can show rows as cards
+  function labelTables() {
+    document.querySelectorAll("table:not(.rc-table)").forEach(t => {
+      const heads = [...t.querySelectorAll("thead th")].map(th => th.textContent.trim());
+      if (!heads.length) return;
+      t.querySelectorAll("tbody tr").forEach(tr => {
+        if (tr.dataset.lbl === "1" && tr.cells.length === heads.length) return;
+        [...tr.cells].forEach((td, i) => {
+          if (td.colSpan > 1) return;
+          const h = heads[i] || "";
+          td.setAttribute("data-label", h);
+          if (!h && td.querySelector("button")) td.classList.add("act-cell");
+        });
+        tr.dataset.lbl = "1";
+      });
+    });
+  }
+  let lblPending = false;
+  new MutationObserver(() => {
+    if (lblPending) return;
+    lblPending = true;
+    requestAnimationFrame(() => { lblPending = false; labelTables(); });
+  }).observe(document.body, { childList: true, subtree: true });
+
+
+  // ================= HOME =================
+  const HOME_INFO = {
+    dashboard: "Today at a glance", playground: "Stations and bookings", billing: "Bills and payments",
+    offers: "Offers and stamps", store: "Snacks and stock", accounts: "Money and reports",
+    dayclose: "Count the cash", backup: "Save your data"
+  };
+  function buildHome() {
+    const grid = $("homeGrid"); grid.innerHTML = "";
+    let i = 0;
+    document.querySelectorAll(".navtabs .navtab[data-view]").forEach(t => {
+      const v = t.dataset.view;
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "home-tile" + (t.classList.contains("need-owner") ? " need-owner" : "");
+      tile.style.setProperty("--d", (i++ * 55) + "ms");
+      const ico = t.querySelector("svg").cloneNode(true);
+      ico.setAttribute("class", "ico");
+      const ring = document.createElement("span"); ring.className = "ht-ico"; ring.appendChild(ico);
+      const lbl = document.createElement("span"); lbl.className = "ht-lbl"; lbl.textContent = t.textContent.trim();
+      const cap = document.createElement("span"); cap.className = "ht-cap"; cap.textContent = HOME_INFO[v] || "";
+      tile.append(ring, lbl, cap);
+      tile.addEventListener("click", () => showView(v));
+      grid.appendChild(tile);
+    });
+    $("homeDate").textContent = new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+  }
+  $("homeBtn").addEventListener("click", () => showView("home"));
+  document.querySelectorAll(".go-home").forEach(el => el.addEventListener("click", () => { if (auth) showView("home"); }));
+
   // ---------- navigation ----------
-  const VIEWS = ["dashboard", "playground", "billing", "store", "accounts", "backup"];
+  const VIEWS = ["home", "dashboard", "playground", "billing", "offers", "store", "accounts", "dayclose", "backup"];
   function showView(name) {
     currentView = name;
     VIEWS.forEach(v => $("view-" + v).classList.toggle("hidden", v !== name));
     document.querySelectorAll(".navtab").forEach(t => t.classList.toggle("active", t.dataset.view === name));
+    if ($("navMore")) $("navMore").classList.toggle("active", SEC_VIEWS.includes(name));
+    document.body.classList.toggle("at-home", name === "home");
+    if (name === "home") buildHome();
+    window.scrollTo(0, 0);
     if (name === "dashboard") loadDashboard();
     if (name === "playground") loadPlayground();
     if (name === "billing") loadPayments();
     if (name === "store") loadStore();
     if (name === "accounts") loadAccounts();
+    if (name === "dayclose") loadDayClose();
+    if (name === "offers") loadOffers();
     if (name === "backup") initBackup();
   }
-  document.querySelectorAll(".navtab").forEach(t => t.addEventListener("click", () => showView(t.dataset.view)));
+  document.querySelectorAll(".navtab[data-view]").forEach(t => t.addEventListener("click", () => showView(t.dataset.view)));
 
   // Sub-tabs: buttons with data-sg, sections with data-g and data-k
   const SEG_LOAD = {
@@ -1101,7 +2449,7 @@
       const ids = runningCache.map(s => s.id);
       let bills = [], items = [], pays = [];
       if (ids.length) {
-        bills = await api("bills?select=id,bill_number,session_id,status&session_id=in.(" + ids.join(",") + ")&status=eq.draft") || [];
+        bills = await api("bills?select=id,bill_number,session_id,status,discount_amount,voucher_amount&session_id=in.(" + ids.join(",") + ")&status=eq.draft") || [];
         const bIds = bills.map(b => b.id);
         if (bIds.length) {
           const both = await Promise.all([
@@ -1116,11 +2464,46 @@
         s._bill = b || null;
         s._items = b ? items.filter(i => i.bill_id === b.id && i.item_type === "product").reduce((t, i) => t + Number(i.line_total), 0) : 0;
         s._paid = b ? pays.filter(p => p.bill_id === b.id).reduce((t, p) => t + Number(p.amount), 0) : 0;
+        s._disc = b ? Number(b.discount_amount || 0) : 0;
+        s._voucher = b ? Number(b.voucher_amount || 0) : 0;
       });
+      await loadLiveExtras();
       renderStationCards();
       await Promise.all([renderEntries(istStartIso(today)), loadBookingSub()]);
     } catch (e) { setMsg($("pgMsg"), "Could not load play ground: " + e.message); }
   }
+
+  function liveBalance(s) {
+    const charge = accruedCharge(s) + (s._items || 0);
+    const off = s._offer ? Number(s._offer.amount) : 0;
+    return Math.max(0, Math.round((charge - (s._disc || 0) - off - (s._paid || 0)) * 100) / 100);
+  }
+  // Loyalty hours and the best running offer for every game in progress
+  async function loadLiveExtras() {
+    const custIds = [...new Set(runningCache.map(s => s.customer_id).filter(Boolean))];
+    const [loy, est] = await Promise.all([
+      custIds.length ? rpc("loyalty_summary", { p_customer_ids: custIds }).catch(() => []) : Promise.resolve([]),
+      runningCache.length ? rpc("offer_estimates", {}).catch(() => []) : Promise.resolve([])
+    ]);
+    runningCache.forEach(s => {
+      s._loy = (loy || []).find(l => l.customer_id === s.customer_id) || null;
+      s._offer = (est || []).find(e => e.session_id === s.id) || null;
+    });
+  }
+  setInterval(async () => {
+    if ($("view-playground").classList.contains("hidden") || !runningCache.length) return;
+    try {
+      const est = await rpc("offer_estimates", {}) || [];
+      runningCache.forEach(s => {
+        const e = est.find(x => x.session_id === s.id) || null;
+        const changed = (e ? e.offer_name + e.amount : "") !== (s._offer ? s._offer.offer_name + s._offer.amount : "");
+        s._offer = e;
+        const el = document.querySelector('.live-offer[data-id="' + s.id + '"]');
+        if (el && e) el.innerHTML = esc(e.offer_name) + " &minus; " + INR(e.amount);
+        else if (changed) renderStationCards();
+      });
+    } catch (e) {}
+  }, 60000);
 
   function stationStatus(st) {
     const s = runningCache.find(x => x.station_id === st.id);
@@ -1138,6 +2521,7 @@
       const status = stationStatus(st);
       const card = document.createElement("div");
       card.className = "station" + (status.kind === "inuse" ? " inuse" : status.kind === "booked" ? " booked" : "");
+      if (status.kind === "inuse") card.dataset.sid = status.s.id;
       const head = document.createElement("div"); head.className = "panel-title";
       const name = document.createElement("div"); name.className = "name"; name.textContent = st.name;
       const label = status.kind === "inuse" ? ["In use", "b-info"] : status.kind === "booked" ? ["Booked", "b-warn"] : ["Available", "b-ok"];
@@ -1152,8 +2536,14 @@
           "<div class='kv'><span>Duration</span><span class='live-dur' data-start='" + s.started_at + "'>" + fmtDuration(s.started_at) + "</span></div>" +
           "<div class='kv'><span>Gaming charge</span><span class='big live-charge' data-id='" + s.id + "'>" + INR(accruedCharge(s)) + "</span></div>" +
           "<div class='kv'><span>Items on bill</span><span>" + INR(s._items) + "</span></div>" +
-          "<div class='kv'><span>Balance (estimate)</span><span class='live-balance' data-id='" + s.id + "'>" + INR(accruedCharge(s) + s._items - s._paid) + "</span></div>");
+          (s._offer ? "<div class='kv'><span>Offer</span><span class='live-offer' data-id='" + s.id + "'>" + esc(s._offer.offer_name) + " &minus; " + INR(s._offer.amount) + "</span></div>" : "") +
+          (s._voucher > 0 ? "<div class='kv'><span>Free voucher</span><span>&minus; " + INR(s._voucher) + "</span></div>" : "") +
+          (s._loy ? "<div class='kv'><span>Stamps</span><span>" + loyaltyMini(s._loy) + "</span></div>" : "") +
+          "<div class='kv'><span>Balance (estimate)</span><span class='live-balance' data-id='" + s.id + "'>" + INR(liveBalance(s)) + "</span></div>");
         row.appendChild(btn("Add Item", () => openItemDialog(s), "secondary", "need-entry"));
+        row.appendChild(btn("Discount", () => openDiscountForSession(s), "secondary", "need-owner"));
+        if (s.customer_id && !(s._voucher > 0)) row.appendChild(btn("Use Voucher", () => useVoucherForSession(s), "secondary", "need-entry"));
+        if (s._loy && Number(s._loy.pending) > 0) row.appendChild(btn("Give Voucher", () => giveVoucher(s.customer_id, s.customer_name), "", "need-entry"));
         row.appendChild(btn("Take Payment", () => openBillForSession(s), "secondary", "need-entry"));
         row.appendChild(btn("End Session & Bill", () => openEndDialog(s), "danger", "need-entry"));
       } else if (status.kind === "booked") {
@@ -1175,7 +2565,7 @@
     document.querySelectorAll(".live-dur").forEach(el => { el.textContent = fmtDuration(el.dataset.start); });
     runningCache.forEach(s => {
       const c = document.querySelector('.live-charge[data-id="' + s.id + '"]'); if (c) c.textContent = INR(accruedCharge(s));
-      const b = document.querySelector('.live-balance[data-id="' + s.id + '"]'); if (b) b.textContent = INR(accruedCharge(s) + s._items - s._paid);
+      const b = document.querySelector('.live-balance[data-id="' + s.id + '"]'); if (b) b.textContent = INR(liveBalance(s));
     });
   }
 
@@ -1209,6 +2599,8 @@
     $("ssCategory").value = booking && booking.customers ? booking.customers.category : "New";
     $("ssEndWrap").classList.toggle("hidden", !booking);
     if (booking) $("ssEnd").value = new Date(booking.ends_at).toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+    $("ssLoyal").classList.add("hidden"); $("ssKnown").classList.add("hidden");
+    if (booking && booking.customer_phone) lookupCustomer("ssName", "ssPhone", "ssCategory", "phone");
     setMsg($("ssMsg"), ""); $("startModal").classList.remove("hidden"); $("ssName").focus();
   }
   $("ssCancel").addEventListener("click", () => { $("startModal").classList.add("hidden"); startCtx = null; });
@@ -1456,6 +2848,7 @@
   $("bkClear").addEventListener("click", () => {
     ["bkName", "bkPhone"].forEach(id => $(id).value = "");
     $("bkCategory").value = "New"; $("bkCheck").textContent = ""; $("bkMsg").textContent = ""; $("custList").innerHTML = "";
+    $("bkLoyal").classList.add("hidden");
     updateBookingCheck();
   });
 
@@ -1524,9 +2917,16 @@
       const bookings = await api("bookings?select=starts_at,ends_at,status,station_id,cancel_type,cancel_reason&customer_id=eq." + c.id + "&order=starts_at.desc&limit=200") || [];
       const sessions = await api("sessions?select=started_at,ended_at,status,station_id&customer_id=eq." + c.id + "&order=started_at.desc&limit=200") || [];
       const bills = await api("bills?select=id,bill_number,total_amount,payment_status,status,created_at&customer_id=eq." + c.id + "&order=created_at.desc&limit=200") || [];
+      const loy = await rpc("loyalty_customer", { p_customer_id: c.id }).catch(() => null);
+      const vous = await api("loyalty_vouchers?select=code,status,issued_at,valid_until,free_amount&customer_id=eq." + c.id + "&order=issued_at.desc&limit=50").catch(() => []) || [];
       const stName = id => (stationsCache.find(s => s.id === id) || {}).name || "-";
       const table = (head, rows) => "<div class='scroll-x'><table><thead><tr>" + head + "</tr></thead><tbody>" + (rows || "<tr><td class='muted' colspan='5'>None</td></tr>") + "</tbody></table></div>";
+      const today = istDate();
       $("cmBody").innerHTML =
+        (loy ? "<h2 style='margin-top:6px'>Vorza Stamps</h2><div class='stamp-card" + (Number(loy.pending) > 0 ? " due" : "") + "'>" + loyaltyHtml(loy) + "</div>" : "") +
+        (vous.length ? "<h2 style='margin-top:14px'>Vouchers</h2>" + table("<th>Code</th><th>Given</th><th>Valid till</th><th>Status</th>",
+          vous.map(v => "<tr><td><strong>" + esc(v.code) + "</strong></td><td>" + DATE_IST(v.issued_at) + "</td><td>" + DATE_IST(v.valid_until) + "</td><td>" +
+            (v.status === "redeemed" ? "Used" + (v.free_amount ? " (" + INR(v.free_amount) + ")" : "") : v.valid_until < today ? "Expired" : "Not used") + "</td></tr>").join("")) : "") +
         "<h2 style='margin-top:14px'>Bookings</h2>" + table("<th>Date</th><th>Time</th><th>Station</th><th>Status</th>",
           bookings.map(b => "<tr><td>" + DATE_IST(b.starts_at) + "</td><td>" + TIME_IST(b.starts_at) + " to " + TIME_IST(b.ends_at) + "</td><td>" + esc(stName(b.station_id)) + "</td><td>" + (b.status === "cancelled" ? "Cancelled (" + (b.cancel_type === "auto" ? "auto" : "manual") + ") · " + esc(b.cancel_reason || "") : (STATUS_LABEL[b.status] || b.status)) + "</td></tr>").join("")) +
         "<h2 style='margin-top:14px'>Sessions</h2>" + table("<th>Date</th><th>Time</th><th>Station</th><th>Status</th>",
@@ -1583,12 +2983,23 @@
   }));
 
   // ---------- BILLING ----------
+  let billLoy = {}, billEst = {};
   async function loadPayments() {
     setMsg($("billMsg"), "");
     try {
       const todayStart = istStartIso(istDate());
-      const open = await api("bills?select=id,bill_number,status,payment_status,session_id,customer_id,total_amount,discount_amount,carried_paid,created_at,replaces_bill_id,sessions(customer_name,hourly_rate_snapshot,minimum_charge_minutes,started_at,status)&status=in.(draft,issued)&order=created_at.desc&limit=300") || [];
-      const paidList = await api("bills?select=id,bill_number,status,payment_status,customer_id,total_amount,discount_amount,carried_paid,created_at,sessions(customer_name)&status=eq.issued&payment_status=eq.paid&order=created_at.desc&limit=300") || [];
+      const open = await api("bills?select=id,bill_number,status,payment_status,session_id,customer_id,total_amount,discount_amount,voucher_amount,offer_amount,offer_name,carried_paid,created_at,replaces_bill_id,sessions(customer_name,customer_id,hourly_rate_snapshot,minimum_charge_minutes,started_at,status)&status=in.(draft,issued)&order=created_at.desc&limit=300") || [];
+      const paidList = await api("bills?select=id,bill_number,status,payment_status,customer_id,total_amount,discount_amount,carried_paid,created_at,sessions(customer_name,customer_id)&status=eq.issued&payment_status=eq.paid&order=created_at.desc&limit=300") || [];
+      const custIds = [...new Set(open.concat(paidList).map(b => {
+        const ss = Array.isArray(b.sessions) ? b.sessions[0] : b.sessions;
+        return b.customer_id || (ss && ss.customer_id);
+      }).filter(Boolean))].slice(0, 150);
+      const [loyRows, estRows] = await Promise.all([
+        custIds.length ? rpc("loyalty_summary", { p_customer_ids: custIds }).catch(() => []) : Promise.resolve([]),
+        rpc("offer_estimates", {}).catch(() => [])
+      ]);
+      billLoy = {}; (loyRows || []).forEach(l => { billLoy[l.customer_id] = l; });
+      billEst = {}; (estRows || []).forEach(e => { billEst[e.session_id] = e; });
       const ids = open.map(b => b.id).concat(paidList.map(b => b.id));
       let items = [], pays = [];
       if (ids.length) {
@@ -1602,11 +3013,12 @@
         let gaming = bi.filter(i => i.item_type === "session").reduce((t, i) => t + Number(i.line_total), 0);
         const live = b.status === "draft" && s && s.status === "running";
         if (live) gaming = accruedCharge({ started_at: s.started_at, hourly_rate_snapshot: s.hourly_rate_snapshot, minimum_charge_minutes: s.minimum_charge_minutes });
-        const total = Math.round((gaming + store - Number(b.discount_amount || 0)) * 100) / 100;
+        const est = live && billEst[b.session_id] ? Number(billEst[b.session_id].amount) : 0;
+        const total = Math.max(0, Math.round((gaming + store - Number(b.discount_amount || 0) - est) * 100) / 100);
         const bp = pays.filter(p => p.bill_id === b.id);
         const paid = bp.reduce((t, p) => t + Number(p.amount), 0) + Number(b.carried_paid || 0);
         const balance = Math.max(0, Math.round((total - paid) * 100) / 100);
-        return { ...b, customer: s ? s.customer_name : null, started_at: s ? s.started_at : null, gaming, store, total, paid, balance, live, payRows: bp };
+        return { ...b, customer: s ? s.customer_name : null, custId: b.customer_id || (s && s.customer_id) || null, started_at: s ? s.started_at : null, gaming, store, total, paid, balance, live, payRows: bp };
       }).filter(b => b.balance > 0 || b.live || b.replaces_bill_id);
 
       const billedToday = open.filter(b => b.created_at >= todayStart).reduce((t, b) => t + billTotal(b, items), 0)
@@ -1629,7 +3041,7 @@
     const rows = billCache.map(b => ({ ...b, _open: true }))
       .concat(paidList.map(b => {
         const sess = Array.isArray(b.sessions) ? b.sessions[0] : b.sessions;
-        return { ...b, _open: false, customer: sess ? sess.customer_name : null,
+        return { ...b, _open: false, customer: sess ? sess.customer_name : null, custId: b.customer_id || (sess && sess.customer_id) || null,
           total: billTotal(b, items), paid: billTotal(b, items), balance: 0, live: false,
           payRows: pays.filter(p => p.bill_id === b.id), gaming: 0, store: 0 };
       }))
@@ -1645,10 +3057,15 @@
       status.appendChild(badge(label, cls));
       const act = document.createElement("td");
       if (b._open && (b.balance > 0 || b.live)) act.appendChild(btn("Record Payment", () => openPayment(b), "danger", "need-entry"));
+      if (b._open) act.appendChild(btn("Discount", () => openDiscount(b.id, null), "secondary", "need-owner"));
+      if (b._open && b.custId && b.session_id && !(Number(b.voucher_amount) > 0)) act.appendChild(btn("Use Voucher", () => openUseVoucher(b.id, b.custId, "Bill #" + b.bill_number), "secondary", "need-entry"));
+      const loy = b.custId ? billLoy[b.custId] : null;
+      if (loy && Number(loy.pending) > 0) act.appendChild(btn("Give Voucher", () => giveVoucher(b.custId, b.customer), "", "need-entry"));
       act.appendChild(btn("Details", () => openBillDetail(b)));
       if (auth && auth.role === "owner") act.appendChild(btn("History", () => openActivity(b.id), "secondary"));
       act.appendChild(btn("Receipt", () => openReceipt(b.id, "reprint")));
-      tr.append(cell("#" + b.bill_number), cell(b.customer || "Walk-in"), cell(DATE_IST(b.created_at)), status,
+      const custCell = cellHtml(esc(b.customer || "Walk-in") + (loy ? loyaltyMini(loy) : ""));
+      tr.append(cell("#" + b.bill_number), custCell, cell(DATE_IST(b.created_at)), status,
         cell(INR(b.total), "num"), cell(INR(b.paid), "num"), cell(INR(b.balance), "num"), act);
       tbody.appendChild(tr);
     });
@@ -1734,13 +3151,23 @@
   async function openReceipt(billId, mode) {
     mode = mode || "reprint";
     try {
-      const bills = await api("bills?select=id,bill_number,status,payment_status,created_at,total_amount,discount_amount,carried_paid,customers(phone,full_name),sessions(customer_name,customer_phone,started_at,hourly_rate_snapshot,minimum_charge_minutes,status)&id=eq." + billId);
+      const bills = await api("bills?select=id,bill_number,receipt_code,status,payment_status,created_at,total_amount,discount_amount,offer_name,offer_amount,voucher_amount,session_id,carried_paid,customers(phone,full_name),sessions(customer_name,started_at,hourly_rate_snapshot,minimum_charge_minutes,status,customers(phone))&id=eq." + billId);
       const b = bills[0];
       const items = await api("bill_items?select=description,quantity,unit_price,line_total,item_type&bill_id=eq." + billId + "&order=created_at.asc") || [];
       const pays = await api("payments?select=amount,payment_method,paid_at&bill_id=eq." + billId + "&order=paid_at.asc") || [];
       const s = Array.isArray(b.sessions) ? b.sessions[0] : b.sessions;
       const live = b.status === "draft" && s && s.status === "running";
-      const discount = Number(b.discount_amount || 0), carried = Number(b.carried_paid || 0);
+      const carried = Number(b.carried_paid || 0);
+      const [loy, ests] = await Promise.all([
+        rpc("loyalty_bill", { p_bill_id: billId }).catch(() => null),
+        (b.status === "draft" ? rpc("offer_estimates", {}).catch(() => []) : Promise.resolve([]))
+      ]);
+      const liveEst = (ests || []).find(e => e.session_id === b.session_id) || null;
+      const offerAmt = Number(b.offer_amount || 0) || (liveEst ? Number(liveEst.amount) : 0);
+      const offerName = b.offer_name || (liveEst ? liveEst.offer_name : "");
+      const voucherAmt = Number(b.voucher_amount || 0);
+      const ownerDisc = Math.max(0, Number(b.discount_amount || 0) - Number(b.offer_amount || 0) - voucherAmt);
+      const discount = ownerDisc + offerAmt + voucherAmt;
       let rows = items.map(i => "<tr><td>" + esc(i.description) + "</td><td class='r'>" + Number(i.quantity) + "</td><td class='r'>" + INR(i.unit_price) + "</td><td class='r'>" + INR(i.line_total) + "</td></tr>");
       let itemsTotal = items.reduce((t, i) => t + Number(i.line_total), 0);
       if (live) {
@@ -1748,11 +3175,11 @@
         rows.unshift("<tr><td>Gaming session (in progress, " + fmtDuration(s.started_at) + ")</td><td class='r'>1</td><td class='r'>" + INR(g) + "</td><td class='r'>" + INR(g) + "</td></tr>");
         itemsTotal += g;
       }
-      const total = Math.round((itemsTotal - discount) * 100) / 100;
+      const total = Math.max(0, Math.round((itemsTotal - discount) * 100) / 100);
       const paid = pays.reduce((t, p) => t + Number(p.amount), 0) + carried;
       const balance = Math.max(0, Math.round((total - paid) * 100) / 100);
       const title = mode === "before" ? "BILL" : mode === "after" ? "PAYMENT RECEIPT" : "RECEIPT (COPY)";
-      const note = mode === "before" ? "Please pay the balance shown below" : mode === "after" ? "Thank you for your payment" : "Copy of receipt";
+      const note = mode === "before" ? "Please pay the balance shown below" : mode === "after" ? "Thank you for your payment" : "";
       const payState = balance <= 0 ? "PAID" : paid > 0 ? "PART PAID" : "UNPAID";
       const payHtml = pays.map(p => "<tr><td>" + DATETIME_IST(p.paid_at) + "</td><td>" + (METHOD_LABEL[p.payment_method] || p.payment_method) + "</td><td class='r'>" + INR(p.amount) + "</td></tr>").join("");
       $("receiptBody").innerHTML =
@@ -1762,22 +3189,31 @@
         "<div><span>Customer</span><strong>" + esc((s && s.customer_name) || "Walk-in") + "</strong></div>" +
         "<div><span>Status</span><strong>" + payState + "</strong></div></div>" +
         "<table class='rc-table'><thead><tr><th>Item</th><th class='r'>Qty</th><th class='r'>Rate</th><th class='r'>Amount</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>" +
-        "<div class='rc-totals'><div><span>Subtotal</span><span>" + INR(itemsTotal) + "</span></div><div><span>Discount</span><span>- " + INR(discount) + "</span></div>" +
+        "<div class='rc-totals'><div><span>Subtotal</span><span>" + INR(itemsTotal) + "</span></div>" +
+        (offerAmt > 0 ? "<div><span>Offer: " + esc(offerName) + "</span><span>- " + INR(offerAmt) + "</span></div>" : "") +
+        (voucherAmt > 0 ? "<div><span>Free voucher</span><span>- " + INR(voucherAmt) + "</span></div>" : "") +
+        (ownerDisc > 0 ? "<div><span>Discount</span><span>- " + INR(ownerDisc) + "</span></div>" : "") +
         (carried > 0 ? "<div><span>Paid on earlier bill</span><span>" + INR(carried) + "</span></div>" : "") +
         "<div class='rc-grand'><span>Total</span><span>" + INR(total) + "</span></div><div><span>Paid</span><span>" + INR(paid) + "</span></div>" +
-        "<div class='rc-balance'><span>Balance due</span><span>" + INR(balance) + "</span></div></div>" +
+        "<div class='rc-balance" + (balance <= 0 ? " paid" : "") + "'><span>" + (balance <= 0 ? "Fully paid" : "Balance due") + "</span><span>" + INR(balance) + "</span></div></div>" +
         (payHtml ? "<div class='rc-sub'>Payments</div><table class='rc-table'><thead><tr><th>Date and time</th><th>Method</th><th class='r'>Amount</th></tr></thead><tbody>" + payHtml + "</tbody></table>" : "") +
-        "<div class='rc-foot'>Thank you for visiting The Club Vorza</div>";
+        receiptLoyalty(loy) +
+        "<div class='rc-foot'><strong>THANK YOU FOR VISITING THE CLUB VORZA</strong><br>Open daily 11:00 AM to 11:00 PM &middot; Booking: 90616 62866</div>";
       const lines = items.map(i => "- " + i.description + " x" + Number(i.quantity) + "  " + INR(i.line_total)).join("\n");
+      $("rcImage").textContent = "Share Receipt";
       receiptCtx = {
-        phone: (b.customers && b.customers.phone) || (s && s.customer_phone) || "",
+        phone: (b.customers && b.customers.phone) || (s && s.customers && (Array.isArray(s.customers) ? (s.customers[0] || {}).phone : s.customers.phone)) || "",
         text: "*THE CLUB VORZA*\nPuthanathani, Malappuram\n\n" +
               (mode === "after" ? "*PAYMENT RECEIPT*" : mode === "before" ? "*BILL*" : "*RECEIPT (COPY)*") +
               "\nBill #" + b.bill_number + "\n" + DATETIME_IST(b.created_at) +
               "\nCustomer: " + ((s && s.customer_name) || "Walk-in") +
               (lines ? "\n\n" + lines : "") +
               "\n\nTotal: " + INR(total) + "\nPaid: " + INR(paid) + "\nBalance due: " + INR(balance) +
-              "\n\nThank you for visiting The Club Vorza"
+              (loy ? "\n" + receiptLoyaltyText(loy) : "") +
+              (b.receipt_code ? "\n\nView or save your receipt:\n" + receiptLink(b.receipt_code) : "") +
+              "\n\nThank you for visiting THE CLUB VORZA" +
+              "\nOpen daily 11:00 AM to 11:00 PM" +
+              "\nBooking: 90616 62866"
       };
       $("receiptModal").classList.remove("hidden");
       // After a payment, WhatsApp opens on its own when a mobile number is saved
@@ -1786,13 +3222,182 @@
       }
     } catch (e) { setMsg($("billMsg"), "Could not open receipt: " + e.message); }
   }
-  $("rcAuto").checked = autoWhatsApp;
-  $("rcAuto").addEventListener("change", () => {
-    autoWhatsApp = $("rcAuto").checked;
-    localStorage.setItem("vorza_auto_whatsapp", autoWhatsApp ? "on" : "off");
+  // Turns the receipt on screen into a picture and shares it, so WhatsApp carries the receipt itself
+  async function receiptImage() {
+    if (typeof html2canvas === "undefined") throw new Error("The picture maker is still loading. Please try again in a moment.");
+    const node = $("receiptBody");
+    const canvas = await html2canvas(node, { backgroundColor: "#ffffff", scale: 3, useCORS: true, logging: false });
+    const blob = await new Promise(res => canvas.toBlob(res, "image/png", 0.95));
+    if (!blob) throw new Error("Could not make the picture.");
+    return blob;
+  }
+  function receiptFileName() {
+    const n = receiptCtx && receiptCtx.number ? receiptCtx.number : "";
+    return "Vorza-receipt" + (n ? "-" + n : "") + ".png";
+  }
+  // Opens the WhatsApp app that is installed on this device
+  function openWhatsAppApp(phone) {
+    let digits = String(phone || "").replace(/\D/g, "");
+    if (digits.length === 10) digits = "91" + digits;
+    if (digits.length < 10) return false;
+    const a = document.createElement("a");
+    a.href = "whatsapp://send?phone=" + digits;
+    document.body.appendChild(a); a.click(); a.remove();
+    return true;
+  }
+
+  function isPhone() {
+    return window.matchMedia("(max-width:760px)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  }
+  // Phone: the picture goes through the phone's share sheet, where WhatsApp is picked.
+  // If the phone needs a second tap to share, the button turns into "Send Picture".
+  async function phoneShare(ctx, makeBlob, name, hint, button) {
+    if (ctx._file) {
+      try { await navigator.share({ files: [ctx._file] }); setMsg(hint, "Shared.", true); }
+      catch (e) { if (!e || e.name !== "AbortError") setMsg(hint, "Could not share: " + (e && e.message ? e.message : e)); }
+      return;
+    }
+    setMsg(hint, "Making the picture...", true);
+    let blob;
+    try { blob = await makeBlob(); }
+    catch (e) { return setMsg(hint, "Could not make the picture: " + (e && e.message ? e.message : e)); }
+    const file = new File([blob], name, { type: "image/png" });
+    if (!(navigator.canShare && navigator.canShare({ files: [file] }))) {
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      return setMsg(hint, "Picture saved to your phone. In WhatsApp, attach it from your gallery or files.", true);
+    }
+    try {
+      await navigator.share({ files: [file] });
+      setMsg(hint, "Shared.", true);
+    } catch (e) {
+      if (e && e.name === "AbortError") return setMsg(hint, "");
+      ctx._file = file;
+      button.textContent = "Send Picture";
+      setMsg(hint, "Picture ready. Tap Send Picture, then choose WhatsApp.", true);
+    }
+  }
+
+  $("rcImage").addEventListener("click", () => {
+    if (!receiptCtx) return;
+    if (isPhone()) return phoneShare(receiptCtx, receiptImage, receiptFileName(), $("rcHint"), $("rcImage"));
+    const phone = receiptCtx.phone, name = receiptFileName();
+    setMsg($("rcHint"), "Making the receipt picture...", true);
+
+    // The copy starts now, while the button press still counts
+    const blobPromise = receiptImage();
+    let copyPromise = null;
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        copyPromise = navigator.clipboard.write([new ClipboardItem({ "image/png": blobPromise })]);
+      }
+    } catch (e) { copyPromise = null; }
+
+    blobPromise.then(async blob => {
+      let copied = false;
+      if (copyPromise) { try { await copyPromise; copied = true; } catch (e) { copied = false; } }
+
+      // Phone: the share sheet sends the picture straight into WhatsApp
+      const file = new File([blob], name, { type: "image/png" });
+      if (!copied && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file] });
+          return setMsg($("rcHint"), "Shared. Choose WhatsApp and the customer.", true);
+        } catch (e) {
+          if (e && e.name === "AbortError") return setMsg($("rcHint"), "");
+        }
+      }
+
+      if (!copied) {
+        const url = URL.createObjectURL(blob);
+        const a2 = document.createElement("a");
+        a2.href = url; a2.download = name;
+        document.body.appendChild(a2); a2.click(); a2.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+
+      const opened = openWhatsAppApp(phone);
+      setMsg($("rcHint"), !opened
+        ? (copied ? "Picture copied. This customer has no mobile number saved, so open WhatsApp yourself and paste it."
+                  : "Saved to Downloads as " + name + ".")
+        : (copied ? "Picture copied. In WhatsApp, click the message box, press Ctrl + V, then Enter."
+                  : "Saved to Downloads as " + name + ". Attach it in WhatsApp."), true);
+    }).catch(e => setMsg($("rcHint"), "Could not make the picture: " + (e && e.message ? e.message : e)));
   });
+
   $("rcClose").addEventListener("click", () => { $("receiptModal").classList.add("hidden"); setMsg($("rcHint"), ""); });
   $("rcPrint").addEventListener("click", () => window.print());
+
+  // ---------- DISCOUNT ----------
+  let discCtx = null;
+  async function openDiscountForSession(s) {
+    try {
+      const billId = await rpc("get_or_create_session_bill", { p_session_id: s.id });
+      await openDiscount(billId, s.hourly_rate_snapshot);
+    } catch (e) { showNotice("Discount", "Could not open the bill: " + friendly(e.message), false); }
+  }
+  async function openDiscount(billId, hourlyRate) {
+    let b, pays = [];
+    try {
+      const rows = await api("bills?select=id,bill_number,subtotal,discount_amount,offer_amount,voucher_amount,tax_amount,total_amount,carried_paid,status,sessions(hourly_rate_snapshot,started_at,minimum_charge_minutes)&id=eq." + billId);
+      b = rows && rows[0];
+      pays = await api("payments?select=amount&bill_id=eq." + billId) || [];
+    } catch (e) { return showNotice("Discount", "Could not load the bill: " + friendly(e.message), false); }
+    if (!b) return showNotice("Discount", "Bill not found.", false);
+    const sess = Array.isArray(b.sessions) ? b.sessions[0] : b.sessions;
+    const rate = Number(hourlyRate || (sess && sess.hourly_rate_snapshot) || 0);
+    const paid = pays.reduce((t, p) => t + Number(p.amount), 0) + Number(b.carried_paid || 0);
+    const auto = Number(b.offer_amount || 0) + Number(b.voucher_amount || 0);
+    const draft = b.status === "draft";
+    const sub = draft && sess && sess.started_at
+      ? Number(b.subtotal) + accruedCharge({ started_at: sess.started_at, hourly_rate_snapshot: sess.hourly_rate_snapshot, minimum_charge_minutes: sess.minimum_charge_minutes })
+      : Number(b.subtotal);
+    discCtx = { id: b.id, number: b.bill_number, subtotal: sub, tax: Number(b.tax_amount || 0), paid, rate, auto, draft };
+    $("discTitle").textContent = "Give Discount · Bill #" + b.bill_number;
+    $("discSubtotal").textContent = INR(sub) + (draft ? " (so far)" : "");
+    $("discPaid").textContent = INR(paid);
+    const ownerNow = Math.max(0, Number(b.discount_amount || 0) - auto);
+    $("discAmount").value = ownerNow > 0 ? ownerNow : "";
+    $("discMinutes").value = ""; $("discReason").value = "";
+    $("discHint").textContent = rate > 0
+      ? "Enter an amount, or enter free minutes (at " + INR(rate) + " per hour) and the amount is worked out for you."
+      : "Enter the discount amount.";
+    discRecalc(); setMsg($("discMsg"), ""); $("discModal").classList.remove("hidden");
+  }
+  function discRecalc() {
+    if (!discCtx) return;
+    const amt = discAmountNow();
+    $("discNewTotal").textContent = INR(Math.max(discCtx.subtotal - amt - discCtx.auto + discCtx.tax, 0));
+  }
+  function discAmountNow() {
+    if (!discCtx) return 0;
+    const mins = parseFloat($("discMinutes").value);
+    if (!isNaN(mins) && mins > 0 && discCtx.rate > 0) return Math.round(discCtx.rate * mins / 60 * 100) / 100;
+    const a = parseFloat($("discAmount").value);
+    return isNaN(a) || a < 0 ? 0 : a;
+  }
+  ["discAmount", "discMinutes"].forEach(id => $(id).addEventListener("input", () => {
+    if (id === "discMinutes" && $("discMinutes").value) $("discAmount").value = discAmountNow().toFixed(2);
+    discRecalc();
+  }));
+  $("discCancel").addEventListener("click", () => { $("discModal").classList.add("hidden"); discCtx = null; });
+  $("discSave").addEventListener("click", guard("discount", async () => {
+    if (!discCtx) return;
+    const amount = discAmountNow();
+    if (amount <= 0) return setMsg($("discMsg"), "Please enter a discount amount or free minutes.");
+    if (!discCtx.draft && amount > discCtx.subtotal - discCtx.auto) return setMsg($("discMsg"), "The discount is more than the bill of " + INR(discCtx.subtotal - discCtx.auto) + ".");
+    $("discSave").disabled = true;
+    try {
+      const newTotal = await rpc("apply_bill_discount", { p_bill_id: discCtx.id, p_amount: amount, p_reason: $("discReason").value.trim() || null });
+      const num = discCtx.number;
+      $("discModal").classList.add("hidden"); discCtx = null;
+      showNotice("Discount applied", "Bill #" + num + " is now " + INR(newTotal) + ".", true);
+      await loadPlayground();
+      if (typeof loadPayments === "function") loadPayments();
+    } catch (e) { setMsg($("discMsg"), friendly(e.message)); }
+    finally { $("discSave").disabled = false; }
+  }));
 
   // ---------- STORE & INVENTORY ----------
   async function loadStore() {
@@ -2186,9 +3791,8 @@
       place("Fixed assets at cost", c.fixed_cost, true); place("Inventory (stock)", c.inventory, true);
       place("Deposits (refundable)", c.deposits, true); place("Prepaid expenses", c.prepaid, true);
       place("Cost of goods sold", c.cogs, true); place("Stock loss or free issue", c.stock_loss, true);
-      place("Working expenses", c.expenses, true); place("Credit purchases (expense)", c.credit_expense, true);
-      place("Depreciation expense", c.depreciation, true); place("Discounts given", c.discounts, true);
-      place("Accumulated depreciation", c.accum_dep, false); place("Customer advances (money not yet applied)", c.advances, false);
+      place("Working expenses", c.expenses, true); place("Credit purchases", c.credit_expense, true);
+      place("Depreciation expense", c.depreciation, true);       place("Accumulated depreciation", c.accum_dep, false); place("Customer advances (money not yet applied)", c.advances, false);
       place("Central credit (owed to suppliers)", c.credit_liab, false); place("Partner capital", c.capital, false);
       place("Revenue: gaming sessions", c.rev_gaming, false); place("Revenue: store sales", c.rev_store, false);
       let dr = 0, cr = 0, html = "";
@@ -2206,10 +3810,10 @@
       const net = N(m.revenue) - N(m.cogs) - N(m.stock_loss) - N(m.expenses) - N(m.credit_expense) - N(m.depreciation);
       $("finPlRows").innerHTML =
         "<tr><td colspan='2' class='muted'>Period " + from + " to " + to + "</td></tr>" +
-        line("Revenue: gaming sessions", m.rev_gaming) + line("Revenue: store sales", m.rev_store) + line("Less: discounts", -N(m.discounts)) +
+        line("Revenue: gaming sessions", m.rev_gaming) + line("Revenue: store sales", m.rev_store) +
         total("Net revenue", m.revenue) + line("Cost of goods sold", -N(m.cogs)) + line("Stock loss or free issue", -N(m.stock_loss)) +
         total("Gross profit", N(m.revenue) - N(m.cogs) - N(m.stock_loss)) +
-        line("Working expenses (share for this period)", -N(m.expenses)) + line("Credit purchases (expense)", -N(m.credit_expense)) + line("Depreciation", -N(m.depreciation)) +
+        line("Working expenses", -N(m.expenses)) + line("Credit purchases", -N(m.credit_expense)) + line("Depreciation", -N(m.depreciation)) +
         total(net >= 0 ? "Net profit" : "Net loss", net);
     } else if (k === "cf") {
       const opening = N(o.cash) + N(o.upi);
@@ -2232,7 +3836,7 @@
         line("Capital introduced or withdrawn: cash", m.cap_cash) + line("Capital introduced or withdrawn: UPI/Bank", m.cap_upi) +
         line("Credit repayments: cash", -N(m.rep_cash)) + line("Credit repayments: UPI/Bank", -N(m.rep_upi)) + total("Net cash from financing", financing) +
         total("Net change in cash", net) + total("Closing cash and UPI/Bank", closing) +
-        line("Closing cash (physical)", c.cash) + line("Closing UPI/Bank", c.upi);
+        line("Closing cash", c.cash) + line("Closing UPI/Bank", c.upi);
       const ok = Math.abs(closing - actual) < 0.01;
       $("cfCheck").className = "msg " + (ok ? "ok" : "err");
       $("cfCheck").textContent = ok ? "Closing balance agrees with the balance sheet." : "Cash flow differs from the balance sheet by " + INR(closing - actual) + ".";
@@ -2244,7 +3848,7 @@
       const equity = N(c.capital) + N(c.retained);
       $("finBsRows").innerHTML =
         "<tr><td colspan='2'><strong>Assets</strong></td></tr>" +
-        line("Cash (physical)", c.cash) + line("UPI/Bank", c.upi) + line("Receivables (unpaid bills)", c.receivable) + line("Inventory (stock)", c.inventory) +
+        line("Cash", c.cash) + line("UPI/Bank", c.upi) + line("Receivables (unpaid bills)", c.receivable) + line("Inventory (stock)", c.inventory) +
         line("Deposits (refundable)", c.deposits) + line("Prepaid expenses", c.prepaid) +
         total("Current assets", cur) +
         line("Fixed assets at cost", c.fixed_cost) + line("Less: accumulated depreciation", -N(c.accum_dep)) + total("Net fixed assets", netFixed) +
@@ -2280,20 +3884,136 @@
     setMsg($("tbLedgerMsg"), rows.length + " transactions. The running total returns to zero when debits and credits match.", true);
   }));
 
+  let finPos = null;
   async function loadDashFinance() {
     const box = $("dFin"); if (!box) return;
     try {
       const c = await rpc("fin_position", { p_date: istDate() });
-      const cashBal = N(c.cash), upiBal = N(c.upi);
-      const tile = (l, v) => "<div class='card tile' style='min-height:92px;'><div class='lbl'>" + l + "</div><div class='val'>" + INR(v) + "</div></div>";
-      box.innerHTML = "<h2>Financial Summary</h2><div class='tiles' style='margin-bottom:0;'>" +
-        tile("Cash Balance", cashBal) +
-        tile("UPI/Bank Balance", upiBal) +
-        tile("Total Cash Balance", cashBal + upiBal) +
-        tile("Total Capital Introduced", N(c.capital)) +
-        tile("Total Working Expenses", N(c.expenses)) + "</div>" +
-        "<div class='hint'>Cash and bank are after asset purchases, stock purchases, deposits and repayments.</div>";
+      finPos = c;
+      const cash = N(c.cash), upi = N(c.upi);
+      const card = (key, label, value, acc) =>
+        "<div class='card fin-card' data-detail='" + key + "' style='--acc:" + acc + "'>" +
+        "<div class='lbl'>" + label + "</div><div class='val'>" + INR(value) + "</div>" +
+        "<div class='sub'>Tap for details</div></div>";
+      box.innerHTML =
+        "<div class='fin-head'><h2>Financial Summary</h2><span class='as-of'>As of " + DATE_IST(istDate()) + "</span></div>" +
+        "<div class='fin-grid'>" +
+        card("finCash", "Cash Balance", cash, "#22c55e") +
+        card("finUpi", "UPI / Bank Balance", upi, "#4ea8ff") +
+        card("finTotal", "Total Balance", cash + upi, "#19a7c4") +
+        card("finCapital", "Capital", N(c.capital), "#a78bfa") +
+        card("finAssets", "Fixed Assets", N(c.fixed_cost), "#f59e0b") +
+        card("finExpenses", "Working Expenses", N(c.expenses), "#f87171") +
+        "</div>";
     } catch (e) { box.innerHTML = "<div class='muted'>Financial summary unavailable: " + esc(e.message) + "</div>"; }
+  }
+
+  // ---------- FINANCIAL SUMMARY DETAILS ----------
+  function moneyRows(rows) {
+    return "<div class='scroll-x'><table><tbody>" + rows.map(r =>
+      "<tr" + (r.strong ? " style='font-weight:700'" : "") + "><td>" + esc(r.label) +
+      "</td><td class='num'>" + (r.value < 0 ? "- " + INR(Math.abs(r.value)) : INR(r.value)) + "</td></tr>").join("") +
+      "</tbody></table></div>";
+  }
+  function columnRows(c, k) {
+    const g = f => N(c[f + "_" + k]);
+    const rows = [
+      { label: "Partner capital brought in", value: g("cap") },
+      { label: "Money received from customers", value: g("receipts") },
+      { label: "Deposits refunded back to us", value: g("dep_back") },
+      { label: "Fixed assets bought", value: -g("asset") },
+      { label: "Stock purchases", value: -g("buy") },
+      { label: "Deposits paid out", value: -g("dep") },
+      { label: "Working expenses paid", value: -g("exp") },
+      { label: "Supplier credit repaid", value: -g("rep") }
+    ].filter(r => Math.abs(r.value) > 0.004);
+    rows.push({ label: "Balance in hand", value: N(c[k === "cash" ? "cash" : "upi"]), strong: true });
+    return rows;
+  }
+  async function showFinDetail(key) {
+    const c = finPos;
+    if (!c) return showNotice("Please wait", "The financial summary is still loading.", false);
+    if (key === "finCash") {
+      openDetail("Cash Balance", moneyRows(columnRows(c, "cash")) +
+        "<p class='muted'>Physical cash in the counter after everything paid and received in cash.</p>");
+    } else if (key === "finUpi") {
+      openDetail("UPI / Bank Balance", moneyRows(columnRows(c, "upi")) +
+        "<p class='muted'>Money in the bank account and UPI after everything settled through the bank.</p>");
+    } else if (key === "finTotal") {
+      openDetail("Total Balance", moneyRows([
+        { label: "Cash in hand", value: N(c.cash) },
+        { label: "UPI / Bank", value: N(c.upi) },
+        { label: "Total money available", value: N(c.cash) + N(c.upi), strong: true }
+      ]) + "<h2 style='margin-top:14px'>Where the money went</h2>" + moneyRows([
+        { label: "Partner capital brought in", value: N(c.capital) },
+        { label: "Fixed assets bought", value: -N(c.fixed_cost) },
+        { label: "Deposits paid out", value: -N(c.deposits) },
+        { label: "Stock in hand", value: -N(c.inventory) },
+        { label: "Working expenses paid", value: -N(c.expenses_paid) },
+        { label: "Money received from customers", value: N(c.receipts_cash) + N(c.receipts_upi) },
+        { label: "Money available now", value: N(c.cash) + N(c.upi), strong: true }
+      ]));
+    } else if (key === "finCapital") {
+      openDetail("Capital", "<p class='muted'>Loading partner entries&hellip;</p>");
+      let rows = [];
+      try { rows = await api("capital_entries?select=partner_name,entry_type,amount,entry_date,payment_method,description&order=entry_date.desc&limit=1000") || []; }
+      catch (e) { return openDetail("Capital", "<div class='muted'>Could not load: " + esc(e.message) + "</div>"); }
+      const names = [...new Set(rows.map(r => r.partner_name))].sort();
+      const sumFor = (n, t) => rows.filter(r => r.partner_name === n && r.entry_type === t).reduce((a, r) => a + Number(r.amount), 0);
+      const body = names.map(n => {
+        const i = sumFor(n, "contribution"), o = sumFor(n, "withdrawal");
+        return "<tr><td>" + esc(n) + "</td><td class='num'>" + INR(i) + "</td><td class='num'>" + INR(o) +
+          "</td><td class='num'>" + INR(i - o) + "</td></tr>";
+      });
+      const tot = rows.filter(r => r.entry_type === "contribution").reduce((a, r) => a + Number(r.amount), 0);
+      const out = rows.filter(r => r.entry_type === "withdrawal").reduce((a, r) => a + Number(r.amount), 0);
+      openDetail("Capital",
+        "<div class='kv'><span>Net capital in the business</span><span class='big'>" + INR(tot - out) + "</span></div>" +
+        tableHtml("<th>Partner</th><th class='num'>Invested</th><th class='num'>Withdrawn</th><th class='num'>Net</th>", body) +
+        "<p class='muted'>Open Financial, then Liabilities, to add an entry or see every line.</p>");
+    } else if (key === "finAssets") {
+      openDetail("Fixed Assets", "<p class='muted'>Loading asset register&hellip;</p>");
+      let rows = [];
+      try { rows = await api("assets?select=name,category,cost,purchase_date,is_active&is_active=eq.true&order=cost.desc&limit=500") || []; }
+      catch (e) { return openDetail("Fixed Assets", "<div class='muted'>Could not load: " + esc(e.message) + "</div>"); }
+      const byCat = {};
+      rows.forEach(r => { const k = r.category || "Other"; byCat[k] = (byCat[k] || 0) + Number(r.cost); });
+      const catRows = Object.keys(byCat).sort((a, b) => byCat[b] - byCat[a])
+        .map(k => "<tr><td>" + esc(k) + "</td><td class='num'>" + INR(byCat[k]) + "</td></tr>");
+      openDetail("Fixed Assets",
+        "<div class='kv'><span>Total cost of assets</span><span class='big'>" + INR(N(c.fixed_cost)) + "</span></div>" +
+        "<div class='kv'><span>Depreciation charged so far</span><span>" + INR(N(c.accum_dep)) + "</span></div>" +
+        "<div class='kv'><span>Book value today</span><span>" + INR(N(c.fixed_cost) - N(c.accum_dep)) + "</span></div>" +
+        "<h2 style='margin-top:14px'>By category</h2>" +
+        tableHtml("<th>Category</th><th class='num'>Cost</th>", catRows) +
+        "<h2 style='margin-top:14px'>Assets (" + rows.length + ")</h2>" +
+        tableHtml("<th>Asset</th><th>Category</th><th>Bought</th><th class='num'>Cost</th>",
+          rows.map(r => "<tr><td>" + esc(r.name) + "</td><td>" + esc(r.category || "-") + "</td><td>" +
+            (r.purchase_date ? DATE_IST(r.purchase_date) : "-") + "</td><td class='num'>" + INR(r.cost) + "</td></tr>")));
+    } else if (key === "finExpenses") {
+      openDetail("Working Expenses", "<p class='muted'>Loading expenses&hellip;</p>");
+      let rows = [];
+      try { rows = await api("expenses?select=expense_date,category,description,amount,payment_method,spread_months,spread_start,is_cancelled&is_cancelled=eq.false&order=expense_date.desc&limit=1000") || []; }
+      catch (e) { return openDetail("Working Expenses", "<div class='muted'>Could not load: " + esc(e.message) + "</div>"); }
+      const today = istDate();
+      const used = rows.map(r => ({ r, u: expenseUsed(r, today) }));
+      const byCat = {};
+      used.forEach(x => { const k = x.r.category || "Other"; byCat[k] = (byCat[k] || 0) + x.u; });
+      const catRows = Object.keys(byCat).sort((a, b) => byCat[b] - byCat[a])
+        .map(k => "<tr><td>" + esc(k) + "</td><td class='num'>" + INR(byCat[k]) + "</td></tr>");
+      openDetail("Working Expenses",
+        "<div class='kv'><span>Charged to profit so far</span><span class='big'>" + INR(N(c.expenses)) + "</span></div>" +
+        "<div class='kv'><span>Actually paid out</span><span>" + INR(N(c.expenses_paid)) + "</span></div>" +
+        "<div class='kv'><span>Paid in advance, not yet used</span><span>" + INR(N(c.prepaid)) + "</span></div>" +
+        "<h2 style='margin-top:14px'>By category</h2>" +
+        tableHtml("<th>Category</th><th class='num'>Charged so far</th>", catRows) +
+        "<h2 style='margin-top:14px'>Entries</h2>" +
+        tableHtml("<th>Date</th><th>Category</th><th>Description</th><th class='num'>Paid</th><th class='num'>Used so far</th>",
+          used.map(x => "<tr><td>" + DATE_IST(x.r.expense_date) + "</td><td>" + esc(x.r.category || "-") + "</td><td>" +
+            esc(x.r.description || "-") + "</td><td class='num'>" + INR(x.r.amount) + "</td><td class='num'>" +
+            INR(x.u) + "</td></tr>")) +
+        "<p class='muted'>Advance payments like Wi-Fi are charged a little each day, so only the used part counts against profit.</p>");
+    }
   }
 
   // ---------- DEPOSITS (refundable assets) ----------
@@ -2374,9 +4094,9 @@
     const sum = t => capCache.filter(x => x.entry_type === t).reduce((a, x) => a + Number(x.amount), 0);
     const contrib = sum("contribution"), withd = sum("withdrawal");
     $("capTiles").innerHTML =
-      "<div class='card tile'><div class='lbl'>Total Investment</div><div class='val'>" + INR(contrib) + "</div><div class='sub'>All partners together</div></div>" +
-      "<div class='card tile'><div class='lbl'>Withdrawals</div><div class='val'>" + INR(withd) + "</div><div class='sub'>Money taken out</div></div>" +
-      "<div class='card tile'><div class='lbl'>Net Capital</div><div class='val'>" + INR(contrib - withd) + "</div><div class='sub'>Investment minus withdrawals</div></div>";
+      "<div class='card tile'><div class='lbl'>Total Investment</div><div class='val'>" + INR(contrib) + "</div></div>" +
+      "<div class='card tile'><div class='lbl'>Withdrawals</div><div class='val'>" + INR(withd) + "</div></div>" +
+      "<div class='card tile'><div class='lbl'>Net Capital</div><div class='val'>" + INR(contrib - withd) + "</div></div>";
     // One row per partner, with their totals
     const names = [...new Set(capCache.map(x => x.partner_name))].sort();
     const tbody = $("capRows");
@@ -2468,9 +4188,9 @@
     const repaid = credCache.reduce((t, c) => t + c.paid, 0);
     const outstanding = credCache.reduce((t, c) => t + c.outstanding, 0);
     $("credTiles").innerHTML =
-      "<div class='card tile'><div class='lbl'>Total Credit</div><div class='val'>" + INR(total) + "</div><div class='sub'>All supplier credit taken</div></div>" +
-      "<div class='card tile'><div class='lbl'>Repaid</div><div class='val'>" + INR(repaid) + "</div><div class='sub'>Cash and UPI/Bank repayments</div></div>" +
-      "<div class='card tile'><div class='lbl'>Outstanding Liability</div><div class='val'>" + INR(outstanding) + "</div><div class='sub'>Still to be paid</div></div>";
+      "<div class='card tile'><div class='lbl'>Total Credit</div><div class='val'>" + INR(total) + "</div></div>" +
+      "<div class='card tile'><div class='lbl'>Repaid</div><div class='val'>" + INR(repaid) + "</div></div>" +
+      "<div class='card tile'><div class='lbl'>Outstanding Liability</div><div class='val'>" + INR(outstanding) + "</div></div>";
     const q = ($("credSearch").value || "").trim().toLowerCase();
     const shown = q ? credCache.filter(c => ((c.supplier_name || "") + " " + (c.description || "")).toLowerCase().includes(q)) : credCache;
     const tbody = $("credRows");
@@ -2535,13 +4255,12 @@
   // ---------- ACCOUNTS: EXPENSES AND ASSETS ----------
   async function loadAccounts() { setSeg("acc", "tb"); }
   function expenseFilter(list) {
-    const q = ($("exSearch").value || "").trim().toLowerCase(), f = $("exFrom").value, t = $("exTo").value;
+    const q = ($("exSearch").value || "").trim().toLowerCase(), f = $("finFrom").value, t = $("finTo").value;
     return list.filter(x =>
       (!f || x.expense_date >= f) && (!t || x.expense_date <= t) &&
       (!q || ((x.description || "") + " " + (x.category || "") + " " + (x.reference_number || "")).toLowerCase().includes(q)));
   }
-  ["exSearch", "exFrom", "exTo"].forEach(id => $(id).addEventListener("input", () => renderExpenses()));
-  $("exClear").addEventListener("click", () => { $("exSearch").value = ""; $("exFrom").value = ""; $("exTo").value = ""; renderExpenses(); });
+  $("exSearch").addEventListener("input", () => renderExpenses());
 
   async function loadExpenses() {
     setMsg($("exListMsg"), "");
@@ -2790,6 +4509,21 @@
     } catch (e) { setMsg($("bkCsvMsg"), "Could not create file: " + friendly(e.message)); }
   }));
 
+  // How much of an expense belongs to a period. A plain expense counts on its own date.
+  const round2 = n => Math.round(n * 100) / 100;
+  function expenseUsed(e, asOf) {
+    const months = Number(e.spread_months || 1), start = e.spread_start || e.expense_date;
+    if (!(months > 1)) return asOf >= e.expense_date ? Number(e.amount) : 0;
+    const s0 = new Date(start + "T00:00:00+05:30");
+    const end = new Date(s0); end.setMonth(end.getMonth() + months);
+    const total = Math.max(1, Math.round((end - s0) / 86400000));
+    const used = Math.min(Math.max(0, Math.round((new Date(asOf + "T00:00:00+05:30") - s0) / 86400000) + 1), total);
+    return Number(e.amount) * used / total;
+  }
+  function expenseShare(e, from, to) {
+    return expenseUsed(e, to) - expenseUsed(e, addDays(from, -1));
+  }
+
   // ---------- DASHBOARD (summary tiles, each opens a details dialog) ----------
   function dashRange() {
     const today = istDate();
@@ -2807,7 +4541,7 @@
       const [items, pays, exp, sessions, bookings, outBills, outPays, products, running, cust] = await Promise.all([
         api("bill_items?select=bill_id,item_type,description,quantity,line_total,session_id,product_id,created_at,bills!inner(status)&bills.status=neq.cancelled" + rng + "&limit=5000"),
         api("payments?select=amount,payment_method,paid_at,bills(bill_number)&paid_at=gte." + encodeURIComponent(R.startIso) + "&paid_at=lt." + encodeURIComponent(R.endIso) + "&order=paid_at.desc&limit=5000"),
-        api("expenses?select=id,amount,category,description,expense_date,payment_method&is_cancelled=eq.false&expense_date=gte." + R.from + "&expense_date=lte." + R.to + "&limit=5000"),
+        api("expenses?select=id,amount,category,description,expense_date,payment_method,spread_months,spread_start&is_cancelled=eq.false&expense_date=lte." + R.to + "&limit=5000"),
         api("sessions?select=id,station_id,started_at,customer_name&started_at=gte." + encodeURIComponent(R.startIso) + "&started_at=lt." + encodeURIComponent(R.endIso) + "&limit=5000"),
         api("bookings?select=id,station_id,starts_at,ends_at,customer_name,status&status=eq.booked&starts_at=gte." + encodeURIComponent(istStartIso(istDate())) + "&starts_at=lt." + encodeURIComponent(istStartIso(addDays(istDate(), 1))) + "&limit=500"),
         api("bills?select=id,bill_number,total_amount,carried_paid,status&status=in.(draft,issued)&limit=1000"),
@@ -2818,7 +4552,10 @@
       ]);
       const gaming = items.filter(i => i.item_type === "session").reduce((t, i) => t + Number(i.line_total), 0);
       const store = items.filter(i => i.item_type === "product").reduce((t, i) => t + Number(i.line_total), 0);
-      const expenses = exp.reduce((t, e) => t + Number(e.amount), 0);
+      // A prepaid expense is shared day by day, so only the part inside this period counts
+      (exp || []).forEach(e => { e._share = round2(expenseShare(e, R.from, R.to)); });
+      const expShown = (exp || []).filter(e => Math.abs(e._share) > 0.0001);
+      const expenses = round2(expShown.reduce((t, e) => t + e._share, 0));
       const paidBy = {}; outPays.forEach(p => { paidBy[p.bill_id] = (paidBy[p.bill_id] || 0) + Number(p.amount); });
       const pendingList = outBills.map(b => ({ ...b, bal: Math.max(0, Number(b.total_amount) - (paidBy[b.id] || 0) - Number(b.carried_paid || 0)) })).filter(b => b.bal > 0);
       const pending = pendingList.reduce((t, b) => t + b.bal, 0);
@@ -2827,13 +4564,13 @@
       const collected = Object.values(byMethod).reduce((a, b) => a + b, 0);
       const lowList = products.filter(p => Number(p.stock_quantity) <= Number(p.low_stock_threshold));
       const lowInv = (await api("inventory_items?select=name,quantity,reorder_level,unit&is_active=eq.true") || []).filter(i => Number(i.quantity) <= Number(i.reorder_level));
-      dash = { R, items, pays, exp, sessions, bookings, pendingList, running, lowList, lowInv, gaming, store, expenses, byMethod, collected, pending, customers: cust.length };
+      dash = { R, items, pays, exp: expShown, sessions, bookings, pendingList, running, lowList, lowInv, gaming, store, expenses, byMethod, collected, pending, customers: cust.length };
 
       const tile = (key, label, value, sub) => "<div class='card hov tile' data-detail='" + key + "'><div class='lbl'>" + label + "</div><div class='val'>" + value + "</div><div class='sub'>" + sub + "</div></div>";
       $("dTiles").innerHTML = [
         tile("revenue", "Total Revenue", INR(gaming + store), "Gaming " + INR(gaming) + " · Store " + INR(store)),
         tile("collections", "Cash Collected", INR(collected), "Cash, UPI, card and bank"),
-        tile("expenses", "Expenses", INR(expenses), exp.length + " active entries"),
+        tile("expenses", "Expenses", INR(expenses), expShown.length + " active entries"),
         tile("net", "Net Balance", INR(gaming + store - expenses), "Revenue minus expenses"),
         tile("pending", "Pending Receipt", INR(pending), pendingList.length + " open bills"),
         tile("activity", "Active Sessions", String(running.length), "Stations in use now"),
@@ -2848,6 +4585,7 @@
 
   function tableHtml(head, rows) { return "<div class='scroll-x'><table><thead><tr>" + head + "</tr></thead><tbody>" + (rows.length ? rows.join("") : "<tr><td class='muted' colspan='6'>Nothing to show</td></tr>") + "</tbody></table></div>"; }
   async function showDetail(key) {
+    if (key.indexOf("fin") === 0) return showFinDetail(key);
     const needsDash = ["revenue", "collections", "expenses", "net", "pending", "activity", "bookingsToday", "lowStock", "customers"].includes(key);
     if (needsDash && !dash) return showNotice("Please wait", "The dashboard is still loading.", false);
     const d = dash || {};
@@ -2871,7 +4609,7 @@
       openDetail("Expenses in Period",
         tableHtml("<th>Category</th><th class='num'>Amount</th>", Object.keys(cats).map(k => "<tr><td>" + esc(k) + "</td><td class='num'>" + INR(cats[k]) + "</td></tr>")) +
         "<h2 style='margin-top:14px'>Entries</h2>" + tableHtml("<th>Date</th><th>Category</th><th>Description</th><th class='num'>Amount</th>",
-          d.exp.map(e => "<tr><td>" + esc(e.expense_date) + "</td><td>" + esc(e.category) + "</td><td>" + esc(e.description) + "</td><td class='num'>" + INR(e.amount) + "</td></tr>")));
+          d.exp.map(e => "<tr><td>" + esc(e.expense_date) + "</td><td>" + esc(e.category) + (Number(e.spread_months || 1) > 1 ? " (over " + Number(e.spread_months) + " months)" : "") + "</td><td>" + esc(e.description) + "</td><td class='num'>" + INR(e._share != null ? e._share : e.amount) + "</td></tr>")));
     } else if (key === "net") {
       openDetail("Net Balance", "<div class='kv'><span>Total revenue</span><span>" + INR(d.gaming + d.store) + "</span></div><div class='kv'><span>Less expenses</span><span>" + INR(d.expenses) + "</span></div><div class='kv'><span><strong>Net balance</strong></span><span class='big'>" + INR(d.gaming + d.store - d.expenses) + "</span></div><p class='hint'>Revenue is the amount billed, excluding cancelled bills. Cancelled expenses are excluded.</p>");
     } else if (key === "pending") {
@@ -2904,7 +4642,9 @@
             "</td><td><button class='secondary' data-receive='" + b.id + "' data-bal='" + b.bal + "' data-num='" + b.bill_number + "'>Receive</button></td></tr>"))
         .replace("<th>Status</th>", "<th>Status</th><th></th>"));
     } else if (key === "activity") {
-      openDetail("Active Sessions", tableHtml("<th>Station</th><th>Customer</th><th>Started</th><th>Duration</th>", d.running.map(s => "<tr><td>" + esc(stName(s.station_id)) + "</td><td>" + esc(s.customer_name || "Walk-in") + "</td><td>" + TIME_IST(s.started_at) + "</td><td>" + fmtDuration(s.started_at) + "</td></tr>")));
+      openDetail("Active Sessions", tableHtml("<th>Station</th><th>Customer</th><th>Started</th><th>Duration</th>", d.running.map(s => "<tr><td>" + esc(stName(s.station_id)) + "</td><td>" + esc(s.customer_name || "Walk-in") + "</td><td>" + TIME_IST(s.started_at) + "</td><td>" + fmtDuration(s.started_at) + "</td></tr>")) +
+        "<div id='actCharts' class='muted' style='margin-top:14px'>Loading usage charts&hellip;</div>");
+      loadActivityCharts();
     } else if (key === "bookingsToday") {
       openDetail("Bookings Today", tableHtml("<th>Time</th><th>Station</th><th>Customer</th><th>Status</th>",
         d.bookings.map(b => "<tr><td>" + TIME_IST(b.starts_at) + " to " + TIME_IST(b.ends_at) + "</td><td>" + esc(stName(b.station_id)) + "</td><td>" + esc(b.customer_name) + "</td><td>Booked</td></tr>")));
@@ -3004,11 +4744,15 @@
 
   // ---------- live updates ----------
   setInterval(tickLive, 1000);
+  setInterval(checkHourAlerts, 1000);
+  initSoundToggle();
+  initPhoneSearch();
   setInterval(() => {
     if (!auth || currentView !== "playground") return;
     if (["startModal", "endModal", "itemModal", "payModal", "reasonModal"].some(id => !$(id).classList.contains("hidden"))) return;
     loadPlayground();
   }, 60000);
 </script>
+<div id="toasts" class="toast-wrap"></div>
 </body>
 </html>
